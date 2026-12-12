@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://hiroiya-blog1.vercel.app/sitemap.xml
