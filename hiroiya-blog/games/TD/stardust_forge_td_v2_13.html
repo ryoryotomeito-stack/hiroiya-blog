@@ -1,0 +1,4106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星屑の工房 TD</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800;900&family=Noto+Sans+JP:wght@500;700;900&family=Shippori+Mincho:wght@800&display=swap">
+<style>
+:root{
+  --bg:#0f1123; --bg2:#181b36; --panel:#1e2242; --panel2:#282d54; --line:#47508a;
+  --fg:#ffffff; --mute:#cbd2f0; --ember:#ff9f43; --ember-d:#c26311; --glow:#ffe07d;
+  --ok:#6be696; --bad:#ff7675; --ink:#070812;
+  --font:'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0;background:#070812;color:var(--fg);font-family:var(--font);font-size:16px;font-weight:500;line-height:1.6;
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -8%, rgba(255, 168, 64, 0.24), transparent 68%),
+    radial-gradient(circle at 12% 28%, rgba(124, 92, 255, 0.20), transparent 52%),
+    radial-gradient(circle at 88% 74%, rgba(255, 94, 148, 0.14), transparent 55%),
+    linear-gradient(rgba(110, 128, 220, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(110, 128, 220, 0.06) 1px, transparent 1px),
+    radial-gradient(#ffffff33 1.2px, transparent 1.5px),
+    radial-gradient(#ffd98a2b 1px, transparent 1.3px);
+  background-size:100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px, 64px 64px, 103px 103px;
+  background-position:0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 29px 41px;
+  background-attachment:fixed;
+  padding-block:18px 96px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  user-select:none;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(circle at 50% 50%, transparent 52%, rgba(3, 4, 10, 0.72) 100%);
+}
+body::after{
+  content:"STARDUST FORGE";position:fixed;top:-14px;left:50%;transform:translateX(-50%);
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(46px,9.5vw,132px);
+  letter-spacing:.14em;white-space:nowrap;pointer-events:none;z-index:0;
+  color:transparent;-webkit-text-stroke:1px rgba(255, 224, 125, 0.07);
+}
+.wrap{max-width:1040px;margin:0 auto;position:relative;z-index:1}
+header{
+  position:relative;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;
+  padding:16px 20px;margin:0 4px 8px;border-radius:12px;
+  background:linear-gradient(135deg, rgba(28, 32, 66, 0.92) 0%, rgba(15, 17, 36, 0.96) 60%, rgba(44, 24, 52, 0.92) 100%);
+  box-shadow:0 0 0 1.5px rgba(255, 210, 115, 0.42), 0 12px 32px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  overflow:hidden;
+}
+header::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg, transparent 0%, #ff9f43 25%, #ffe07d 50%, #ff6bb5 75%, transparent 100%);
+}
+.brand{position:relative;z-index:1}
+.brand-kicker{
+  display:inline-flex;align-items:center;gap:8px;font-family:'Cinzel',serif;font-size:11px;font-weight:900;
+  letter-spacing:.26em;color:#ffbe6b;text-transform:uppercase;margin-bottom:4px;
+}
+.brand-kicker::before,.brand-kicker::after{
+  content:"";display:inline-block;width:18px;height:1.5px;background:linear-gradient(90deg,transparent,#ffbe6b);
+}
+.brand-kicker::after{background:linear-gradient(90deg,#ffbe6b,transparent)}
+.title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{
+  font-family:'Shippori Mincho','Noto Sans JP',serif;
+  font-size:clamp(28px, 4.4vw, 42px);font-weight:800;letter-spacing:.06em;line-height:1.1;margin:0;
+  background:linear-gradient(180deg, #ffffff 0%, #ffe699 48%, #ff9f43 92%, #c95b12 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 #140903) drop-shadow(0 0 18px rgba(255, 175, 64, 0.45));
+}
+.td-emblem{
+  font-family:'Cinzel',serif;font-weight:900;font-size:16px;letter-spacing:.12em;
+  padding:4px 10px;border-radius:6px;color:#1b0c00;
+  background:linear-gradient(135deg, #ffe07d 0%, #ff9f43 100%);
+  box-shadow:0 3px 0 #9e4708, 0 0 14px rgba(255, 159, 67, 0.55);
+  transform:skewX(-8deg);
+}
+.brand p{margin:6px 0 0;color:#dce2ff;font-size:13.5px;font-weight:700;letter-spacing:.02em}
+h2{
+  position:relative;display:flex;align-items:center;gap:10px;
+  font-size:21px;font-weight:900;margin:0 0 12px;padding:6px 12px 6px 14px;
+  color:#fff4cc;letter-spacing:.04em;
+  background:linear-gradient(90deg, rgba(255, 159, 67, 0.22) 0%, rgba(140, 122, 230, 0.12) 55%, transparent 100%);
+  border-left:4px solid var(--ember);border-radius:4px 8px 8px 4px;
+  text-shadow:0 2px 4px rgba(0,0,0,0.85);
+}
+h2::after{
+  content:"◆";font-size:11px;color:var(--glow);opacity:.85;margin-left:auto;
+}
+h3{
+  display:flex;align-items:center;gap:8px;
+  font-size:16px;font-weight:900;margin:16px 0 9px;padding-bottom:5px;
+  color:#ffe699;letter-spacing:.03em;
+  border-bottom:1.5px solid rgba(255, 224, 125, 0.24);
+  text-shadow:0 1px 4px rgba(0,0,0,0.75);
+}
+h3::before{content:"▸";color:var(--ember);font-size:14px}
+p{margin:6px 0}
+small,.mute{color:var(--mute);font-size:14px}
+b{font-weight:700;color:var(--glow)}
+.hud{display:flex;flex-wrap:wrap;gap:8px 16px;background:rgba(12, 14, 30, 0.78);padding:10px 14px;border-radius:10px;box-shadow:0 0 0 1.5px rgba(132, 148, 235, 0.42), inset 0 2px 8px rgba(0,0,0,0.5)}
+.hud div{display:flex;flex-direction:column;min-width:68px}
+.hud b{font-size:19px;font-variant-numeric:tabular-nums;line-height:1.25}
+.hud{display:flex;flex-wrap:wrap;gap:8px 18px;background:var(--panel);padding:8px 14px;border-radius:8px;box-shadow:0 0 0 1.5px var(--line)}
+.hud div{display:flex;flex-direction:column;min-width:72px}
+.hud b{font-size:19px;font-variant-numeric:tabular-nums;line-height:1.25}
+.resbar{display:flex;gap:10px;overflow-x:auto;padding:12px 4px 10px;margin-top:6px}
+.chip{flex:0 0 auto;background:var(--panel);padding:6px 12px;box-shadow:0 0 0 1.5px var(--line);font-variant-numeric:tabular-nums;white-space:nowrap;border-radius:6px;font-size:15px}
+.chip i{display:inline-block;width:11px;height:11px;margin-right:7px;border-radius:2px;box-shadow:0 0 0 1.5px var(--ink)}
+.chip small{margin-left:6px;font-size:13px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:8px 4px 10px}
+nav button{flex:0 0 auto;font:inherit;font-weight:700;font-size:15px;color:var(--fg);background:var(--bg2);border:0;padding:10px 16px;min-height:44px;cursor:pointer;box-shadow:0 0 0 1.5px var(--line);border-radius:8px;transition:background .15s;position:relative}
+nav button[aria-selected="true"]{background:var(--ember);color:#1f0d00;box-shadow:0 0 0 2px var(--ink),0 3px 0 var(--ember-d)}
+.badge-dot{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#ff6b6b;box-shadow:0 0 0 2px var(--bg2)}
+.card{background:linear-gradient(180deg, rgba(32, 37, 72, 0.94) 0%, rgba(22, 26, 52, 0.96) 100%);box-shadow:0 0 0 1.5px var(--line),0 10px 26px rgba(0,0,0,0.58),inset 0 1px 0 rgba(255,255,255,0.08);padding:16px;margin:12px 4px 18px;border-radius:12px}
+.btn{font:inherit;font-weight:700;font-size:15px;background:var(--ember);color:#1f0d00;border:0;padding:9px 15px;min-height:42px;cursor:pointer;box-shadow:0 3px 0 var(--ember-d),0 0 0 1.5px var(--ink);text-align:center;border-radius:7px}
+.btn:disabled{background:#3b416b;color:#8e96c7;box-shadow:0 3px 0 #262b4a,0 0 0 1.5px var(--ink);cursor:not-allowed}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--ember-d),0 0 0 1.5px var(--ink)}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:14px}
+.btn.big{width:100%;padding:13px;font-size:17px}
+.btn.alt{background:#8c7ae6;color:#ffffff;box-shadow:0 3px 0 #574b90,0 0 0 1.5px var(--ink)}
+.btn.danger{background:#ff6b6b;color:#2b0505;box-shadow:0 3px 0 #b33939,0 0 0 1.5px var(--ink)}
+.btn.ok{background:#6be696;color:#062411;box-shadow:0 3px 0 #339957,0 0 0 1.5px var(--ink)}
+.row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 10px}
+.chipbtn{font:inherit;font-weight:700;color:var(--fg);background:var(--bg2);border:0;padding:7px 12px;min-height:38px;cursor:pointer;box-shadow:0 0 0 1.5px var(--line);border-radius:7px;font-size:14px}
+.chipbtn[aria-pressed="true"]{background:var(--glow);color:#1f0d00;box-shadow:0 0 0 2px var(--ink)}
+.td-top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:10px;background:var(--bg2);padding:10px 14px;box-shadow:0 0 0 1.5px var(--line);border-radius:8px}
+.td-stats{display:flex;flex-wrap:wrap;gap:14px;font-variant-numeric:tabular-nums;font-size:15px}
+.canvas-wrap{position:relative;width:100%;aspect-ratio:12/8;background:#0e0c20;box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--line);border-radius:10px;overflow:hidden;touch-action:manipulation}
+canvas#tdCanvas{display:block;width:100%;height:100%;cursor:pointer}
+.idle-banner{
+  position:absolute;top:10px;left:10px;background:rgba(11,13,28,0.88);color:var(--glow);
+  padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;
+  box-shadow:0 0 0 1.5px rgba(255,224,125,0.55);pointer-events:none
+}
+.fever-bar-wrap{
+  position:absolute;top:10px;right:10px;background:rgba(11,13,28,0.88);padding:6px 12px;border-radius:999px;
+  display:flex;align-items:center;gap:8px;font-size:13px;font-weight:900;box-shadow:0 0 0 1.5px rgba(255,159,67,0.6);pointer-events:none
+}
+.fever-track{width:92px;height:8px;background:#1e2242;border-radius:99px;overflow:hidden}
+.fever-fill{height:100%;width:0%;background:linear-gradient(90deg,#ff9f43,#ff6bb5,#ffe07d);transition:width .15s}
+.goal-strip{
+  margin-top:10px;padding:10px 14px;background:linear-gradient(90deg,rgba(140,122,230,0.22),rgba(255,159,67,0.16));
+  border-radius:8px;box-shadow:0 0 0 1.5px rgba(255,224,125,0.45);
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:14px
+}
+.synergy-bar{
+  margin-top:8px;padding:8px 12px;background:var(--bg2);border-radius:8px;box-shadow:0 0 0 1px var(--line);
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px
+}
+.syn-pill{padding:3px 9px;border-radius:999px;background:rgba(107,230,150,0.18);color:#6be696;font-weight:700;box-shadow:0 0 0 1px rgba(107,230,150,0.45)}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:12px}
+.tcard{background:var(--panel2);padding:12px 14px;box-shadow:0 0 0 1.5px var(--line);border-radius:10px;cursor:pointer;text-align:left;color:var(--fg);font:inherit;display:flex;align-items:center;gap:12px;transition:transform .1s, background .15s}
+.tcard[aria-pressed="true"]{background:#343c7a;box-shadow:0 0 0 3px var(--glow)}
+.tcard img{width:56px;height:56px;flex:0 0 auto;background:radial-gradient(circle at 50% 35%, #262c59, #12142b);border-radius:10px;box-shadow:0 0 0 2px var(--ink)}
+.tcard-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.tcard-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.tcard-head b{font-size:17px;color:#ffffff;letter-spacing:.02em}
+.tcard-role{font-size:12px;font-weight:700;padding:2px 7px;border-radius:5px;background:rgba(255,255,255,0.12);color:#e2e8ff;white-space:nowrap}
+.tcard-cost{font-size:15px;font-weight:900;padding:4px 9px;border-radius:6px;background:#13162e;display:inline-flex;align-items:center;gap:6px;width:fit-content;box-shadow:0 0 0 1px rgba(255,255,255,0.12)}
+.tcard-cost.can{color:#6be696;box-shadow:0 0 0 1.5px rgba(107,230,150,0.45)}
+.tcard-cost.cant{color:#ff8a8a;opacity:0.88}
+.tcard-prod{font-size:13px;color:#cbd2f0}
+.tcard.locked{cursor:not-allowed;opacity:.78;filter:saturate(.45);min-height:104px;justify-content:center;background:linear-gradient(135deg,#171a32,#25294b)}
+.tcard.locked .tcard-lock{font-size:30px;font-weight:900;letter-spacing:.18em;color:#d7d9ed;text-shadow:0 0 12px #9aa3d8}
+.tcard.locked .tcard-lock-sub{font-size:12px;color:#aeb7e8}
+.tcard.rare{border:1px solid #ffcf66;box-shadow:0 0 0 2px #ffcf66,0 0 18px #ffb84d55;background:linear-gradient(135deg,#4a2e52,#282d54)}
+.tcard.rare .tcard-head b{color:#ffe07d}
+.tcard-rare-tag{font-size:11px;font-weight:900;color:#251400;background:linear-gradient(90deg,#fff0a6,#ffad43);padding:2px 7px;border-radius:99px}
+#eventPanel{margin:8px 4px 12px}
+#eventChoices .chipbtn{border-color:#ffb84d}
+#eventChoices .chipbtn[aria-pressed="true"]{background:#ffb84d;color:#211000}
+.gather-panel{margin-top:14px;padding:12px;border:1px solid #3c496d;border-radius:12px;background:linear-gradient(135deg,#111a2e,#17152b)}
+.gather-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:10px}
+.gather-card{border:1px solid #435274;border-radius:10px;padding:10px;background:#10182b}
+.gather-card b{display:block;margin-bottom:4px}.gather-card small{display:block;color:var(--muted);margin-bottom:8px}
+.mythic-tag{color:#ffe07d;font-weight:900;text-shadow:0 0 8px #ffb84d}
+.inspector{background:var(--bg2);padding:12px 14px;margin-top:12px;box-shadow:0 0 0 2px var(--ember);border-radius:8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.insp-head{display:flex;align-items:center;gap:12px}
+.insp-head img{width:56px;height:56px;background:radial-gradient(circle at 50% 35%, #262c59, #12142b);border-radius:10px;box-shadow:0 0 0 2px var(--ink)}
+.bar{height:14px;background:var(--bg);box-shadow:0 0 0 1.5px var(--ink);margin:8px 0;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ember)}
+.gslots{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.gslot{background:var(--panel2);padding:12px;box-shadow:0 0 0 1.5px var(--line);display:flex;flex-direction:column;gap:5px;min-width:0;border-radius:8px}
+/* ===== 装備スロット：部位ごとの色分け＋レア度の光り方 ===== */
+.slot0{--sc:#ff7675;--sc-bg:rgba(255,118,117,.20)}
+.slot1{--sc:#74b9ff;--sc-bg:rgba(116,185,255,.20)}
+.slot2{--sc:#ffd166;--sc-bg:rgba(255,209,102,.20)}
+.slot3{--sc:#6be696;--sc-bg:rgba(107,230,150,.20)}
+.slot4{--sc:#d5a6ff;--sc-bg:rgba(213,166,255,.22)}
+.slot5{--sc:#ff9ff3;--sc-bg:rgba(255,159,243,.20)}
+.gslot.eqslot{position:relative;gap:6px;padding:12px 12px 12px 16px;border-left:7px solid var(--sc);
+  background:linear-gradient(135deg,var(--sc-bg) 0%,var(--panel2) 62%);
+  box-shadow:0 0 0 1.5px var(--sc),0 4px 12px rgba(0,0,0,.4)}
+.gs-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gs-title{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px;color:var(--sc)}
+.gs-ico{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;
+  font-size:20px;background:var(--sc-bg);box-shadow:0 0 0 1.5px var(--sc)}
+.gs-badge{font-size:12px;font-weight:900;padding:2px 9px;border-radius:999px;background:#13162e;color:#cbd2f0;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.gslot.eqslot b{font-size:16px;line-height:1.35}
+.gslot.eqslot.empty{border-left-style:dashed;opacity:.82;background:rgba(15,17,35,.55);box-shadow:0 0 0 1.5px var(--line)}
+.gslot.eqslot.empty .gs-ico{filter:grayscale(.8) opacity(.7)}
+.gslot.eqslot.gr1{box-shadow:0 0 0 2px #7fe0a0,0 0 10px rgba(127,224,160,.35)}
+.gslot.eqslot.gr2{box-shadow:0 0 0 2px #6fc3ff,0 0 12px rgba(111,195,255,.45)}
+.gslot.eqslot.gr3{box-shadow:0 0 0 2px #d5a6ff,0 0 14px rgba(213,166,255,.55)}
+.gslot.eqslot.gr4{box-shadow:0 0 0 2.5px #ffd166,0 0 18px rgba(255,209,102,.65)}
+.gslot.eqslot.gr5{box-shadow:0 0 0 2.5px #ff85c0,0 0 22px rgba(255,133,192,.75);animation:gearGlow 2s ease-in-out infinite}
+@keyframes gearGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
+.gr0 .gs-badge{color:#d0cbe8}.gr1 .gs-badge{color:#7fe0a0}.gr2 .gs-badge{color:#6fc3ff}
+.gr3 .gs-badge{color:#d5a6ff}.gr4 .gs-badge{color:#ffd166}.gr5 .gs-badge{color:#ff85c0}
+.chipbtn.slotchip{border-left:5px solid var(--sc)}
+.chipbtn.slotchip[aria-pressed="true"]{background:var(--sc);color:#1f0d00}
+.btn.slotbtn{background:var(--sc);color:#1f0d00;box-shadow:0 3px 0 rgba(0,0,0,.4),0 0 0 1.5px var(--ink)}
+.btn.slotbtn:disabled{background:#3b416b;color:#8e96c7;box-shadow:0 3px 0 #262b4a,0 0 0 1.5px var(--ink)}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{background:var(--panel2);padding:10px 8px;text-align:center;box-shadow:0 0 0 1.5px var(--line);min-width:0;border-radius:8px}
+.tile img,.res img{width:64px;height:64px;display:block;margin:0 auto 6px;border-radius:8px}
+.tile.off img{filter:brightness(0) opacity(.45)}
+.tile span{display:block;font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.results{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.res{background:var(--panel2);padding:8px;text-align:center;width:108px;box-shadow:0 0 0 1.5px var(--line);border-radius:8px}
+.res span{font-size:13px;font-weight:700;display:block;overflow-wrap:anywhere}
+.new{color:var(--ok)}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:12px}
+.shopi{background:var(--panel2);padding:12px;box-shadow:0 0 0 1.5px var(--line);display:flex;flex-direction:column;gap:7px;min-width:0;border-radius:8px}
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.achi{background:var(--panel2);padding:10px 12px;box-shadow:0 0 0 1.5px var(--line);min-width:0;border-radius:8px}
+.achi.done{box-shadow:0 0 0 2px var(--ember)}
+.achi .bar{height:9px;margin:6px 0 0}
+.achi.done .bar i{background:var(--ok)}
+textarea{width:100%;min-height:84px;background:var(--bg);color:var(--fg);border:0;box-shadow:0 0 0 1.5px var(--line);font:13px/1.5 monospace;padding:10px;resize:vertical;border-radius:8px}
+label.chk{display:inline-flex;gap:7px;align-items:center;cursor:pointer;font-size:14px;font-weight:700}
+label.chk input{width:18px;height:18px;accent-color:var(--ember)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom,0px));background:#0b0d1c;color:var(--glow);font-weight:700;font-size:15px;padding:12px 20px;box-shadow:0 0 0 2px var(--ember),0 6px 18px rgba(0,0,0,0.6);max-width:min(92vw,540px);text-align:center;z-index:30;pointer-events:none;border-radius:8px}
+/* ローグライト3択モーダル（WAVE節目ごとに報酬カードを選ぶ） */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(7,8,18,0.82);display:flex;align-items:center;justify-content:center;
+  padding:16px;z-index:50;backdrop-filter:blur(4px)
+}
+.modal-backdrop[hidden]{display:none}
+.modal-box{
+  background:var(--panel);max-width:780px;width:100%;padding:20px;border-radius:14px;
+  box-shadow:0 0 0 2px var(--glow),0 16px 40px rgba(0,0,0,0.8)
+}
+.boon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.boon-card{
+  background:var(--panel2);padding:16px;border-radius:10px;border:0;color:var(--fg);font:inherit;text-align:left;cursor:pointer;
+  box-shadow:0 0 0 2px var(--line);display:flex;flex-direction:column;gap:8px;transition:transform .12s,box-shadow .12s
+}
+.boon-card:hover{transform:translateY(-3px);box-shadow:0 0 0 2.5px var(--glow)}
+.boon-tag{font-size:12px;font-weight:900;padding:2px 8px;border-radius:5px;width:fit-content;background:#13162e;color:var(--glow)}
+.r0{box-shadow:0 0 0 2px #b9b3d6}.r1{box-shadow:0 0 0 2px #6fc3ff}.r2{box-shadow:0 0 0 2px #c78bff}.r3{box-shadow:0 0 0 2px #ffc857}.r4{box-shadow:0 0 0 2px #ff6bb5}
+.c0{color:#d0cbe8}.c1{color:#7fe0a0}.c2{color:#6fc3ff}.c3{color:#d5a6ff}.c4{color:#ffd166}.c5{color:#ff85c0}
+
+/* ===== スタート画面（タイトルオーバーレイ） ===== */
+.title-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255, 176, 72, 0.26), transparent 58%),
+    radial-gradient(circle at 20% 80%, rgba(114, 92, 255, 0.25), transparent 55%),
+    rgba(6, 8, 18, 0.94);
+  backdrop-filter: blur(10px);
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+.title-screen.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.title-card {
+  max-width: 540px;
+  width: 100%;
+  text-align: center;
+  padding: 36px 28px 32px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(34, 40, 82, 0.96), rgba(16, 19, 40, 0.98));
+  box-shadow:
+    0 0 0 2px rgba(255, 214, 122, 0.55),
+    0 24px 60px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+.title-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, transparent, #ff9f43, #ffe07d, #ff6bb5, transparent);
+}
+.title-sub {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.28em;
+  color: #ffbe6b;
+  margin-bottom: 8px;
+}
+.title-main {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(34px, 7vw, 52px);
+  font-weight: 800;
+  margin: 0 0 6px;
+  background: linear-gradient(180deg, #ffffff 15%, #ffe07d 75%, #ff9f43 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 12px rgba(255, 168, 64, 0.35));
+}
+.title-badge {
+  display: inline-block;
+  padding: 3px 14px;
+  border-radius: 999px;
+  font-family: 'Cinzel', serif;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  background: #ff9f43;
+  color: #1f0d00;
+  margin-bottom: 18px;
+}
+.title-hero-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 14px 0 22px;
+}
+.title-hero-row img {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: rgba(12, 15, 34, 0.8);
+  padding: 4px;
+  box-shadow: 0 0 0 1.5px rgba(255, 224, 125, 0.35);
+  animation: heroFloat 2.4s ease-in-out infinite;
+}
+.title-hero-row img:nth-child(2) { animation-delay: 0.35s; }
+.title-hero-row img:nth-child(3) { animation-delay: 0.7s; }
+.title-hero-row img:nth-child(4) { animation-delay: 1.05s; }
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.title-desc {
+  color: #d6ddf8;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0 0 24px;
+}
+.title-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+.btn-start-main {
+  width: 100%;
+  max-width: 320px;
+  padding: 15px 24px;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #1f0d00;
+  background: linear-gradient(180deg, #ffe07d 0%, #ff9f43 100%);
+  box-shadow: 0 5px 0 #b85809, 0 12px 26px rgba(255, 159, 67, 0.45);
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.btn-start-main:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.btn-start-main:active { transform: translateY(3px); box-shadow: 0 2px 0 #b85809; }
+.btn-start-sub {
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd2f0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ===== 素材バー・素材アイコンの大型イラスト化 ===== */
+.resbar {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  padding: 10px 4px;
+  margin-top: 6px;
+}
+.chip {
+  display: flex !important;
+  align-items: center;
+  gap: 9px;
+  background: linear-gradient(180deg, #242952 0%, #191d3d 100%);
+  padding: 7px 10px;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1.5px var(--line), 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+.res-ico {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 8px;
+  background: rgba(9, 11, 24, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  object-fit: contain;
+}
+.res-ico-sm {
+  width: 22px;
+  height: 22px;
+  vertical-align: middle;
+  margin-right: 5px;
+  border-radius: 5px;
+  background: rgba(9, 11, 24, 0.65);
+  object-fit: contain;
+}
+.res-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+.res-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #cbd2f0;
+}
+.chip b {
+  font-size: 16px;
+  font-weight: 900;
+  color: #ffffff;
+}
+.chip small {
+  margin-left: 0;
+  font-size: 11px;
+  color: #7bd96b;
+}
+
+
+/* ===== V2.11 VISUAL REMASTER ===== */
+.title-screen{
+  overflow-y:auto;
+  background:
+    radial-gradient(ellipse at 50% 44%,rgba(255,183,76,.22),transparent 32%),
+    radial-gradient(ellipse at 18% 75%,rgba(86,112,255,.22),transparent 40%),
+    radial-gradient(ellipse at 85% 25%,rgba(176,80,255,.19),transparent 38%),
+    linear-gradient(145deg,#050713 0%,#111735 48%,#080a18 100%);
+}
+.title-screen::before,.title-screen::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+}
+.title-screen::before{
+  opacity:.65;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ffd987 1px,transparent 1.5px);
+  background-size:83px 83px,137px 137px;background-position:12px 18px,47px 66px;
+  animation:titleStars 24s linear infinite;
+}
+.title-screen::after{
+  inset:auto 0 0;height:34%;opacity:.5;
+  background:linear-gradient(transparent,rgba(4,7,19,.92)),repeating-linear-gradient(110deg,transparent 0 48px,rgba(139,157,255,.08) 49px 50px);
+}
+@keyframes titleStars{to{background-position:95px 101px, -90px 160px}}
+.title-card{
+  z-index:1;max-width:760px;padding:clamp(26px,5vw,52px) clamp(20px,5vw,56px) 34px;
+  border-radius:26px;border:1px solid rgba(255,222,145,.42);
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,183,76,.16),transparent 52%),
+    linear-gradient(155deg,rgba(34,43,88,.96),rgba(10,14,34,.98) 72%);
+  box-shadow:0 0 0 5px rgba(255,215,128,.055),0 30px 90px #000c,inset 0 1px #fff3;
+}
+.title-card::after{
+  content:"✦";position:absolute;right:22px;top:22px;color:#ffe49b;font-size:24px;text-shadow:0 0 22px #ffbd56;
+}
+.title-sub{font-size:clamp(11px,2vw,14px);letter-spacing:.32em;text-shadow:0 0 18px #ffbd56}
+.title-main{font-size:clamp(46px,9vw,76px);letter-spacing:.12em;margin:7px 0 12px;filter:drop-shadow(0 5px 0 #321808) drop-shadow(0 0 25px #ffad4e88)}
+.title-badge{padding:6px 19px;letter-spacing:.18em;box-shadow:0 0 22px #ffad4e55,0 3px 0 #9c4b0b}
+.title-hero-row{align-items:center;gap:clamp(9px,2.5vw,22px);margin:22px 0 24px;position:relative}
+.title-hero-row::before{content:"";position:absolute;width:min(78%,460px);height:2px;background:linear-gradient(90deg,transparent,#ffdf91,transparent);bottom:-12px}
+.title-hero-row img{width:clamp(66px,12vw,104px);height:clamp(66px,12vw,104px);border-radius:20px;padding:7px;background:linear-gradient(145deg,#394477,#11162f);box-shadow:0 0 0 1px #ffe09b88,0 10px 25px #0008,0 0 24px #ffbe5a22}
+.title-desc{font-size:clamp(14px,2vw,17px);margin:0 0 18px}
+.title-feature-row{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.title-feature-row span{padding:7px 12px;border:1px solid #aebdff35;border-radius:999px;background:#0a1029aa;color:#e6eaff;font-size:13px;font-weight:800}
+.btn-start-main{max-width:380px;padding:17px 24px;font-size:20px;letter-spacing:.14em;border-radius:14px;box-shadow:0 6px 0 #a94c0a,0 0 30px #ff9f4366;position:relative;overflow:hidden}
+.btn-start-main::after{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(110deg,transparent 30%,#fff8 50%,transparent 70%);animation:startShine 3.6s ease-in-out infinite}
+@keyframes startShine{55%,100%{transform:translateX(120%)}}
+
+/* Large leader portraits and readable stat badges */
+#leaderList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.leader-card{display:grid;grid-template-columns:minmax(112px, .78fr) minmax(0,1.45fr);gap:13px;align-items:stretch;padding:12px;border:1px solid #7f8bc455;border-radius:16px;background:linear-gradient(145deg,#252d55,#12182f 78%);box-shadow:0 8px 20px #0005;min-width:0;overflow:hidden;position:relative}
+.leader-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#fff08 50%,transparent 68%);opacity:.35}
+.leader-card.is-active{border:2px solid #ffdf82;box-shadow:0 0 0 2px #ffdf8222,0 0 28px #ffbf4c33,0 10px 25px #0008}
+.leader-art{min-height:180px;border-radius:12px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 38%,#ffffff2b,transparent 48%),linear-gradient(150deg,#44517c,#151a39 75%);box-shadow:inset 0 0 0 1px #ffffff20}
+.leader-art::before,.leader-art::after{content:"";position:absolute;border:1px solid #ffffff35;border-radius:50%;width:145px;height:145px;transform:rotate(-25deg) scaleX(.72)}
+.leader-art::after{width:112px;height:112px;transform:rotate(55deg) scaleX(.72);border-color:#ffdf8255}
+.leader-portrait{font-size:clamp(66px,9vw,94px);filter:drop-shadow(0 8px 9px #0009);z-index:1;animation:portraitFloat 4s ease-in-out infinite}
+@keyframes portraitFloat{50%{transform:translateY(-5px) scale(1.035)}}
+.leader-rank{position:absolute;bottom:8px;left:7px;right:7px;text-align:center;font:900 10px Cinzel,serif;letter-spacing:.13em;color:#ffe9ad;text-shadow:0 2px 4px #000;background:#070b1bbd;padding:5px;border-radius:999px;z-index:2}
+.leader-info{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px;z-index:1}
+.leader-name{font-size:clamp(16px,2.2vw,20px);font-weight:900;color:#fff2c8;line-height:1.35}
+.leader-type{font-size:11px;font-weight:900;letter-spacing:.12em;color:#aebdff}
+.leader-info p{font-size:12px;color:#d5dcf8;margin:2px 0 4px}
+.leader-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%;margin:auto 0 5px}
+.leader-stat{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px 3px;border-radius:8px;background:#080d20a8;border:1px solid #ffffff12;min-width:0}
+.leader-stat small{font-size:10px;white-space:nowrap;color:#c5cdec}
+.leader-stat b{font-size:15px;line-height:1.3}
+.leader-stat.up b{color:#78efa4}.leader-stat.down b{color:#ff9292}.leader-stat.neutral b{color:#dbe2ff}
+.leader-select{width:100%;margin-top:3px}
+.theme-flame .leader-art{background:radial-gradient(circle at 50% 35%,#ffb04c66,transparent 54%),linear-gradient(145deg,#753b36,#25152d)}
+.theme-wind .leader-art{background:radial-gradient(circle at 50% 35%,#80dfff66,transparent 54%),linear-gradient(145deg,#24516c,#151b3a)}
+.theme-forest .leader-art{background:radial-gradient(circle at 50% 35%,#85e58b66,transparent 54%),linear-gradient(145deg,#285c4c,#142c32)}
+.theme-star .leader-art{background:radial-gradient(circle at 50% 35%,#fff0a566,transparent 54%),linear-gradient(145deg,#65518e,#1b1d46)}
+.theme-guard .leader-art{background:radial-gradient(circle at 50% 35%,#a8c7ff66,transparent 54%),linear-gradient(145deg,#465b80,#1b203d)}
+.theme-rage .leader-art{background:radial-gradient(circle at 50% 35%,#ff766c77,transparent 54%),linear-gradient(145deg,#78333d,#251329)}
+.theme-forge .leader-art{background:radial-gradient(circle at 50% 35%,#ffc36b77,transparent 54%),linear-gradient(145deg,#79533b,#28203a)}
+
+/* Boss exclusive gear / allies: item art is visually separated from recipes */
+#bossCraftShop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.boss-recipe-card{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:11px;border-radius:14px;border:1px solid #8d9bd055;background:linear-gradient(145deg,#252d55,#12172f);box-shadow:0 7px 18px #0005;min-width:0}
+.boss-recipe-card.is-owned{border-color:#75d99a88;background:linear-gradient(145deg,#234d49,#142b35)}
+.recipe-art{min-height:132px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle,#ffffff22,transparent 60%),linear-gradient(145deg,#4a4e83,#15182f);box-shadow:inset 0 0 0 1px #ffffff20}
+.recipe-art span{font-size:52px;line-height:1.2;filter:drop-shadow(0 5px 7px #0009)}
+.recipe-art small{font:900 9px Cinzel,serif;letter-spacing:.08em;color:#ffe3a0;text-align:center}
+.recipe-character .recipe-art{background:radial-gradient(circle,#85dfff33,transparent 62%),linear-gradient(145deg,#28556c,#151b37)}
+.recipe-info{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.recipe-info>b{font-size:15px;color:#fff0bd}
+.recipe-info>small{font-size:12px}
+.recipe-costs{display:flex;flex-wrap:wrap;gap:5px;margin:auto 0 2px}
+.recipe-cost{font-size:10px;padding:3px 6px;border-radius:6px;background:#090e22;border:1px solid #ffffff19;color:#cbd5f5}
+.recipe-cost b{color:#ffe18a}
+
+/* Top Dashboard & Scenic Stage Selector (Compact & Clear) */
+.top-dash-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:rgba(13,16,36,0.72);padding:10px 12px;border-radius:10px;border:1px solid rgba(130,145,194,0.28);margin-bottom:8px}
+.stage-bar-wrap{margin-bottom:8px}
+.stage-bar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.stage-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:7px;max-height:152px;overflow-y:auto;padding:3px 4px 3px 2px}
+.stage-grid.is-expanded{max-height:360px}
+.stage-card{font:inherit;color:#fff;text-align:left;display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;align-items:center;position:relative;min-height:56px;padding:6px 9px;border:1px solid #8291c255;border-radius:10px;background:linear-gradient(135deg,#26345a,#121a35);cursor:pointer;box-shadow:0 3px 8px #0004;transition:transform .15s,border-color .15s,filter .15s}
+.stage-art{grid-row:1/3;width:38px!important;height:38px!important;border-radius:8px!important;font-size:22px!important}
+.compact-strips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:8px;margin-bottom:8px}
+.compact-strips .goal-strip{margin-top:0!important;flex-direction:column;align-items:stretch;gap:7px;padding:10px 12px}
+.ta-strip{background:linear-gradient(135deg,rgba(255,159,67,0.22),rgba(107,230,150,0.14))!important;box-shadow:0 0 0 1.5px rgba(255,209,102,0.58)!important}
+.ta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:6px}
+.ta-card{background:rgba(12,15,34,0.84);border:1px solid rgba(255,224,125,0.3);border-radius:8px;padding:7px 9px;display:flex;flex-direction:column;gap:3px;font-size:12.5px}
+.ta-card.is-done{border-color:#6be696;background:rgba(18,46,38,0.85)}
+.ta-card b{font-size:13.5px;color:#ffe07d}
+.boss-details{background:rgba(13,16,36,0.68);border:1px solid rgba(130,145,194,0.32);border-radius:9px;padding:7px 12px;margin-bottom:10px}
+.boss-details summary{cursor:pointer;font-weight:800;font-size:14px;color:#ffe699;list-style:none;display:flex;align-items:center;justify-content:space-between}
+.boss-details summary::-webkit-details-marker{display:none}
+.boss-details summary::after{content:"▼ 開閉";font-size:11px;color:#cbd2f0;font-weight:700}
+.boss-details[open] summary::after{content:"▲ 閉じる"}
+.boss-details .chips{gap:5px;margin:8px 0 4px}
+.boss-details .chip{padding:4px 9px;font-size:12.5px;border-radius:7px}
+.stage-card:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.12);border-color:#ffe08d}
+.stage-card.is-current{border:2px solid #ffdc7b;background:linear-gradient(135deg,#65502e,#252343);box-shadow:0 0 18px #ffce5a33,0 5px 14px #0005}
+.stage-card:disabled{cursor:not-allowed;filter:saturate(.55);opacity:.68}
+.stage-art{grid-row:1/3;width:46px;height:46px;border-radius:10px;display:grid;place-items:center;font-size:28px;background:radial-gradient(circle at 50% 30%,#ffffff2c,transparent 65%),#0a1028;border:1px solid #ffffff22}
+.stage-card-copy{display:flex;flex-direction:column;min-width:0}
+.stage-card-copy b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff1c8}
+.stage-card-copy small{font-size:10px;color:#bfcaf0}
+.stage-mark{font:900 8px Cinzel,serif;letter-spacing:.13em;color:#9fe8b4;grid-column:2;align-self:end}
+.stage-card.is-current .stage-mark{color:#ffe18b}
+.stage-card.is-locked .stage-mark{color:#ff9999}
+@media(max-width:520px){
+  .title-card{padding:28px 17px 25px}
+  .leader-card{grid-template-columns:92px minmax(0,1fr);gap:9px;padding:8px}
+  .leader-art{min-height:166px}
+  .leader-portrait{font-size:60px}
+  .leader-stats{gap:3px}
+  .leader-stat small{font-size:9px}
+  .leader-stat b{font-size:13px}
+  .boss-recipe-card{grid-template-columns:82px minmax(0,1fr);gap:8px;padding:8px}
+  .recipe-art{min-height:120px}
+  .recipe-art span{font-size:42px}
+}
+
+</style>
+</head>
+<body>
+<div id="titleScreen" class="title-screen" role="dialog" aria-modal="true" aria-label="タイトル画面">
+  <div class="title-card">
+    <div class="title-sub">✦ ASTRAL FORGE TOWER DEFENSE ✦</div>
+    <h1 class="title-main">星屑の工房</h1>
+    <div class="title-badge">TOWER DEFENSE ・ GATHER ・ FORGE</div>
+    <div class="title-hero-row" id="titleHeroPreview"></div>
+    <p class="title-desc">
+      採集隊を配置して魔物の進軍から星屑コアを守り抜け！<br>
+      採集と防衛を極め、伝説の装備と仲間を鍛え上げよう。
+    </p>
+    <div class="title-feature-row"><span>⚔️ 戦略バトル</span><span>⛏️ 素材採集</span><span>👑 伝説のリーダー</span></div>
+    <div class="title-actions">
+      <button type="button" id="startGameBtn" class="btn-start-main">✦ 冒険を始める ✦</button>
+      <button type="button" id="startContinueBtn" class="btn-start-sub" hidden>前回の続きから再開</button>
+    </div>
+  </div>
+</div>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="brand-kicker">ASTRAL FORGE TOWER DEFENSE</div>
+      <div class="title-row">
+        <h1>星屑の工房</h1>
+        <span class="td-emblem">TD</span>
+      </div>
+      <p>採集隊を配置して星屑のコアを守り、装備・魔物・遺物・星座盤で無限に強くなれ！</p>
+    </div>
+    <div class="hud">
+      <div><small>魂</small><b id="hSouls">0</b><small id="hSoulRate"></small></div>
+      <div><small>星のかけら</small><b id="hStars">0</b></div>
+      <div><small>神位</small><b id="hDiv">0</b></div>
+      <div><small>図鑑</small><b id="hDex">0/64</b></div>
+      <div><small>プレイ時間</small><b id="hPlay">0分</b></div>
+    </div>
+  </header>
+
+  <div id="resbar" class="resbar" aria-label="保有素材"></div>
+
+  <nav id="tabs" role="tablist">
+    <button role="tab" data-tab="defense" aria-selected="true">防衛戦 (TD)</button>
+    <button role="tab" data-tab="forge" aria-selected="false">工房・装備<span class="badge-dot" id="bdForge" hidden></span></button>
+    <button role="tab" data-tab="relic" aria-selected="false">遺物・星座盤<span class="badge-dot" id="bdRelic" hidden></span></button>
+    <button role="tab" data-tab="summon" aria-selected="false">召喚・図鑑<span class="badge-dot" id="bdSummon" hidden></span></button>
+    <button role="tab" data-tab="prestige" aria-selected="false">転生・昇天<span class="badge-dot" id="bdPrestige" hidden></span></button>
+    <button role="tab" data-tab="records" aria-selected="false">実績・記録</button>
+  </nav>
+
+  <!-- ===== 1. タワーディフェンス防衛戦 ===== -->
+  <section id="p-defense">
+    <div class="card">
+      <div class="top-dash-row">
+        <div class="row2">
+          <button class="btn sm ok" id="dailyBtn">今日の星屑ギフト受取</button>
+          <button class="btn sm" id="abyssBtn">深淵試練: OFF</button>
+          <span id="weatherBadge" style="font-size:13px;font-weight:700">天候: 晴天</span>
+        </div>
+        <div class="row2" style="font-size:13px">
+          <span>最高WAVE: <b id="topMaxWave">1</b></span>
+          <span>開放エリア: <b id="topAreaCount">1/16</b></span>
+        </div>
+      </div>
+
+      <div class="stage-bar-wrap">
+        <div class="stage-bar-head">
+          <small class="mute">🗺️ 出撃エリア選択（最高WAVE到達で順次開放）</small>
+          <button type="button" class="btn sm" id="toggleStageGridBtn">全エリア一覧を展開</button>
+        </div>
+        <div class="stage-grid" id="stageSel"></div>
+      </div>
+
+      <div class="compact-strips">
+        <div class="goal-strip ta-strip" id="timeAttackPanel">
+          <div class="row2" style="justify-content:space-between">
+            <span><b>⏱️ タイムアタックミッション</b> <small id="taTimerBadge" style="color:#ffe07d;font-weight:900"></small></span>
+            <button type="button" class="btn sm alt" id="taResetBtn" title="新しい周回計測としてタイムアタックを最初から挑戦">TA再挑戦 (0秒から)</button>
+          </div>
+          <div class="ta-grid" id="taMissionList"></div>
+        </div>
+
+        <div class="goal-strip" id="eventPanel">
+          <span><b>⚔️ 期間限定イベント：</b><span id="eventInfo">最高WAVEに応じた強敵が出現！</span></span>
+          <div class="row2" id="eventChoices"></div>
+        </div>
+      </div>
+
+      <details class="boss-details" id="bossLootPanel">
+        <summary><span>👑 ボス素材コレクション（5WAVEごとのボス撃破で入手・工房で伝説装備製造）</span></summary>
+        <div id="bossLootList" class="chips"></div>
+        <small class="mute">5WAVEごとのボスを倒すと専用素材を確定入手。さらに低確率で「神秘の残光」もドロップ！</small>
+      </details>
+
+      <div class="td-top">
+        <div class="td-stats">
+          <span>WAVE <b id="tdWave">1</b></span>
+          <span>拠点HP <b id="tdLife" style="color:var(--ok)">20</b></span>
+          <span>残り敵 <b id="tdRem">0</b></span>
+          <span>このWAVEの推定時間 <b id="tdEta">約--秒</b></span>
+          <span>コンボ <b id="tdCombo" style="color:var(--glow)">0</b></span>
+        </div>
+        <div class="row2">
+          <button class="btn sm ok" id="waveBtn">WAVE開始</button>
+          <button class="btn sm" id="speedBtn">速度: 1x</button>
+          <button class="btn sm alt" id="idleWatchBtn">放置観戦: OFF</button>
+          <label class="chk"><input type="checkbox" id="autoWave"> 自動WAVE</label>
+          <label class="chk" id="autoUpWrap" hidden><input type="checkbox" id="autoUp"> 自動強化</label>
+          <button class="btn sm" id="bgmBtn">BGM: ON</button>
+          <button class="btn sm alt" id="soundBtn">SE: ON</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="tdCanvas" width="960" height="640"></canvas>
+        <div class="idle-banner" id="idleBanner" hidden>放置観戦中：自動迎撃＆強化で戦況を配信中！</div>
+        <div class="fever-bar-wrap">
+          <span id="feverLabel">FEVER</span>
+          <div class="fever-track"><div class="fever-fill" id="feverFill"></div></div>
+        </div>
+      </div>
+
+      <!-- 次の目標＆報酬付きミニミッション（やめどきをなくす脳汁ループ） -->
+      <div class="goal-strip">
+        <span><b>依頼ミッション:</b> <span id="missionTxt">最初の採集隊を配置しよう！</span></span>
+        <div class="row2">
+          <button class="btn sm ok" id="claimMissionBtn" hidden>報酬を受け取る！</button>
+          <button class="btn sm" id="meteorSkillBtn">星屑メテオ砲 (準備中)</button>
+        </div>
+      </div>
+
+      <!-- 配置シナジー表示（組み合わせでボーナス発動） -->
+      <div class="synergy-bar" id="synergyBar">
+        <b>発動シナジー:</b> <span class="mute">ユニットを並べると職種シナジーが発動します！</span>
+      </div>
+
+      <div id="towerInspector" class="inspector" hidden>
+        <div class="insp-head">
+          <img id="inspImg" alt="">
+          <div>
+            <b id="inspTitle"></b>
+            <div class="mute" id="inspStats" style="font-size:13px"></div>
+          </div>
+        </div>
+        <div class="row2">
+          <button class="btn sm" id="inspUp1">Lv+1</button>
+          <button class="btn sm" id="inspUp10">Lv+10</button>
+          <button class="btn sm" id="inspUpMax">買えるだけ強化</button>
+          <button class="btn sm danger" id="inspSell">撤去(50%返還)</button>
+        </div>
+      </div>
+
+      <h3>配置する採集隊ユニット（空きマスをタップで配置 / 画面上の流れ星タップでボーナス！）</h3>
+      <div class="row2" style="margin-bottom:6px">
+        <button class="btn sm" id="handBtn">手作業で木を拾う</button>
+        <small class="mute">配置した採集隊は攻撃と同時に毎秒素材も採集！Lv25ごとに攻撃＆生産が2倍！</small>
+      </div>
+      <div class="deck" id="towerDeck"></div>
+      <div class="gather-panel">
+        <h3>⛏️ 採集専門の仲間</h3>
+        <p class="mute">採集員は戦闘に参加しません。その代わり、雇ったエリアの素材を毎秒自動で集めます。攻撃専門ユニットと組み合わせよう！</p>
+        <div id="gathererArea"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. 工房・装備 ===== -->
+  <section id="p-forge" hidden>
+    <div class="card">
+      <h2>装備（全タワー攻撃力＆生産効率を大幅強化）</h2>
+      <div id="gslots" class="gslots"></div>
+      <p class="mute">鍛冶粉 <b id="dust">0</b>　強化レベルはスロットに刻まれるため、装備を新調しても引き継がれます。</p>
+    </div>
+    <div class="card">
+      <h2>装備クラフト</h2>
+      <small>装備部位</small>
+      <div class="chips" id="slotSel"></div>
+      <small>素材ランク</small>
+      <div class="chips" id="tierSel"></div>
+      <button class="btn big" id="craftBtn"></button>
+      <div class="bar"><i id="craftBar"></i></div>
+      <p class="mute" id="craftMsg">完成時にレアリティが決まります。</p>
+      <label class="chk" id="acraftWrap" hidden><input type="checkbox" id="acraft"> 自動工房</label>
+    </div>
+    <div class="card">
+      <h2>👑 リーダー選択</h2>
+      <p class="mute">リーダーは1体だけ編成できます。それぞれ異なる長所と弱点があり、選択中のリーダー効果は常時発動します。</p>
+      <div id="leaderList" class="shop"></div>
+    </div>
+    <div class="card">
+      <h2>👑 ボス専用装備・仲間の製造</h2>
+      <p class="mute">ボスから集めた専用素材で伝説装備を作成！新たな仲間も素材交換で迎えられる。作成した装備は自動で効果を発揮します。</p>
+      <div id="bossCraftShop" class="shop"></div>
+    </div>
+  </section>
+
+  <!-- ===== 2.5 遺物（アーティファクト）＆星屑の星座盤 ===== -->
+  <section id="p-relic" hidden>
+    <div class="card">
+      <h2>遺物（アーティファクト）ハクスラ厳選</h2>
+      <p class="mute">各ステージのボス（5Waveごと）や深淵試練ボスがランダム効果付きの遺物をドロップします。最大3つまで装備可能！</p>
+      <div class="gslots" id="relicEquipped" style="margin-top:8px"></div>
+      <h3>所持遺物インベントリ（最大30個 / 不要な遺物は分解して星屑結晶へ）</h3>
+      <p class="mute">星屑結晶: <b id="crystals">0</b></p>
+      <div class="gslots" id="relicBag" style="margin-top:8px;max-height:280px;overflow-y:auto"></div>
+    </div>
+    <div class="card">
+      <h2>星屑の星座盤（無限パッシブツリー）</h2>
+      <p class="mute">「星屑結晶」を注ぎ込み、全12星座のノードをどこまでも覚醒させられます。</p>
+      <div class="shop" id="constellationShop" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <!-- ===== 3. 召喚・魔物図鑑 ===== -->
+  <section id="p-summon" hidden>
+    <div class="card">
+      <h2>魔物召喚</h2>
+      <p>敵の撃破や時間経過で「魂」が集まります。魔物を集めると対応エリアのタワー攻撃力と採集効率が上昇します。</p>
+      <div class="row2">
+        <button class="btn alt" id="pull1">召喚 ×1（魂5）</button>
+        <button class="btn alt" id="pull10">召喚 ×10（魂50）</button>
+        <span class="mute" id="pityTxt"></span>
+      </div>
+      <div class="results" id="results"></div>
+    </div>
+    <div class="card">
+      <h2>魔物図鑑（全64種・高精細イラスト）</h2>
+      <p class="mute">防衛戦のレア敵・ボス撃破でも図鑑が埋まります。転生しても魔物レベルは永遠に引き継がれます。</p>
+      <div id="mons"></div>
+    </div>
+  </section>
+
+  <!-- ===== 4. 転生・昇天 ===== -->
+  <section id="p-prestige" hidden>
+    <div class="card">
+      <h2>転生</h2>
+      <p>累計採集量と到達WAVEに応じて「星のかけら」を獲得し、配置タワー・素材・装備をリセットして最初から強くなります。</p>
+      <p>今回の転生で獲得できる星のかけら: <b id="rbGain">0</b></p>
+      <button class="btn big danger" id="rbBtn">転生する</button>
+      <h3>星のかけら強化</h3>
+      <p class="mute">所持する累計星のかけら1個につき全タワー攻撃力＆生産が +8% されます。</p>
+      <div class="shop" id="suShop"></div>
+    </div>
+    <div class="card" id="ascCard" hidden>
+      <h2>昇天</h2>
+      <p>星のかけらと強化をすべて手放し、「神位」を獲得します。神位1つごとに全攻撃力＆生産 +50%。</p>
+      <p>今回の昇天で獲得できる神位: <b id="ascGain">0</b></p>
+      <button class="btn big danger" id="ascBtn">昇天する</button>
+      <div class="shop" id="duShop" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- ===== 5. 実績・記録 ===== -->
+  <section id="p-records" hidden>
+    <div class="card">
+      <h2>星屑ランキング（スコアコード共有）</h2>
+      <p class="mute">サーバーなしのランキングです。自分のスコアコードを友達に送り、もらったコードを貼り付けると、あなたの端末のランキングに表示されます。</p>
+      <div class="row2" style="margin-top:8px">
+        <input id="playerName" maxlength="12" placeholder="ニックネーム（12文字まで）" aria-label="ニックネーム"
+          style="flex:1;min-width:180px;background:var(--bg);color:var(--fg);border:0;box-shadow:0 0 0 1.5px var(--line);font:inherit;padding:10px;border-radius:8px">
+        <button class="btn sm ok" id="scoreMake">自分のスコアコードを作る</button>
+      </div>
+      <textarea id="scoreOut" readonly aria-label="自分のスコアコード" placeholder="ここにあなたのスコアコードが表示されます（自動でコピーします）" style="margin-top:8px;min-height:60px"></textarea>
+      <textarea id="scoreIn" aria-label="フレンドのスコアコード" placeholder="フレンドのスコアコードをここに貼り付け" style="margin-top:8px;min-height:60px"></textarea>
+      <div class="row2" style="margin-top:8px"><button class="btn sm alt" id="scoreAdd">ランキングに追加</button></div>
+      <h3>ランキング</h3>
+      <div class="chips" id="rankSort">
+        <button class="chipbtn" data-rsort="wave" aria-pressed="true">最高WAVE</button>
+        <button class="chipbtn" data-rsort="abyss" aria-pressed="false">深淵試練記録</button>
+        <button class="chipbtn" data-rsort="rb" aria-pressed="false">転生回数</button>
+        <button class="chipbtn" data-rsort="gm" aria-pressed="false">総合倍率</button>
+      </div>
+      <div id="rankBoard" class="shop"></div>
+    </div>
+    <div class="card">
+      <h2>実績（達成ごとに全攻撃力＆生産 +2%）</h2>
+      <p class="mute">達成数: <b id="achN">0</b> / <span id="achT">0</span></p>
+      <div class="ach" id="achList"></div>
+    </div>
+    <div class="card">
+      <h2>セーブ・引き継ぎ</h2>
+      <p class="mute" id="saveSt">10秒ごとに自動保存します。</p>
+      <div class="row2">
+        <button class="btn sm" id="saveNow">いま保存</button>
+        <button class="btn sm" id="exportBtn">コードを書き出す</button>
+        <button class="btn sm" id="importBtn">コードを読み込む</button>
+        <button class="btn sm danger" id="resetBtn">データ初期化</button>
+      </div>
+      <textarea id="saveBox" aria-label="セーブコード" spellcheck="false" style="margin-top:8px"></textarea>
+    </div>
+  </section>
+</div>
+
+<!-- ローグライト3択祝福モーダル -->
+<div class="modal-backdrop" id="boonModal" hidden>
+  <div class="modal-box">
+    <h2>星屑の祝福を選択！</h2>
+    <p class="mute">WAVE突破ボーナス！今回の周回を劇的に強化する祝福を1つ選んでください。</p>
+    <div class="boon-grid" id="boonChoices"></div>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   1. 基本データ定義（全16ステージ・全16種の味方タワー＆全64種の魔物図鑑）
+   ===================================================================== */
+const KEY = 'stardust-forge-td-v8';
+const ZN = [
+  '1.はじまりの森','2.ひんやり洞窟','3.くろがね鉱山','4.きらめき水晶谷',
+  '5.ようがん火山','6.しずむ海底都市','7.そらの浮島','8.星屑の虚空',
+  '9.常闇の樹海','10.白銀の氷河宮','11.古代の機巧城','12.虹彩の結晶界',
+  '13.紅蓮の業火獄','14.深淵の海溝神殿','15.天界の黄金回廊','16.創世の終焉空間'
+];
+const RN = ['木材','石材','鉄鉱','水晶','溶岩核','真珠','雲糸','星砂'];
+const RES_SVG_ICONS = [
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g stroke="#1b0f08" stroke-width="2.5" stroke-linejoin="round"><path d="M12 34 L34 22 Q42 26 40 36 L18 48 Z" fill="#7a4622"/><ellipse cx="15" cy="41" rx="6.5" ry="8" fill="#f3cfa0"/><ellipse cx="15" cy="41" rx="3.2" ry="4" fill="none" stroke="#b97a45" stroke-width="1.6"/><path d="M26 42 L48 30 Q56 34 54 44 L32 56 Z" fill="#8f542a"/><ellipse cx="29" cy="49" rx="6.5" ry="8" fill="#f7dab2"/><ellipse cx="29" cy="49" rx="3.2" ry="4" fill="none" stroke="#b97a45" stroke-width="1.6"/><path d="M19 23 L41 11 Q49 15 47 25 L25 37 Z" fill="#a46334"/><ellipse cx="22" cy="30" rx="6.5" ry="8" fill="#ffe4be"/><ellipse cx="22" cy="30" rx="3.2" ry="4" fill="none" stroke="#c2834c" stroke-width="1.6"/><path d="M29 19 L39 14 M33 25 L43 20" stroke="#5b3116" stroke-width="2" stroke-linecap="round"/></g></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g stroke="#141c29" stroke-width="2.5" stroke-linejoin="round"><polygon points="10,44 22,22 44,20 54,38 42,52 18,52" fill="#7b93ad"/><polygon points="22,22 44,20 38,34 16,35" fill="#b7cde3"/><polygon points="38,34 54,38 42,52 32,46" fill="#546a82"/><path d="M24 38 L30 43 L27 48" fill="none" stroke="#3b4d61" stroke-width="2"/></g></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g stroke="#1a1715" stroke-width="2.5" stroke-linejoin="round"><polygon points="8,44 20,26 46,24 56,40 42,52 14,52" fill="#9c8e80"/><polygon points="20,26 46,24 40,34 15,36" fill="#ebe2d8"/><polygon points="40,34 56,40 42,52 34,44" fill="#6e6257"/><line x1="23" y1="30" x2="38" y2="29" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></g></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g stroke="#0b2233" stroke-width="2.4" stroke-linejoin="round"><polygon points="32,8 42,24 39,52 25,52 22,24" fill="#4ad8ff"/><polygon points="32,8 32,52 25,52 22,24" fill="#a8f0ff"/><polygon points="16,24 23,32 22,52 12,48" fill="#29b6e6"/><polygon points="48,22 52,48 41,52 40,30" fill="#1b95c7"/><circle cx="29" cy="19" r="2.2" fill="#ffffff" stroke="none"/></g></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="33" r="22" fill="#ff5722" opacity="0.35"/><g stroke="#1f0905" stroke-width="2.5" stroke-linejoin="round"><polygon points="32,10 50,20 53,40 37,54 17,50 11,30" fill="#3a1c1a"/><path d="M24 20 L32 31 L43 24 M32 31 L29 46 M20 38 L32 31 L44 41" fill="none" stroke="#ff9800" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="31" r="5" fill="#fff176" stroke="#ff5722" stroke-width="2"/></g></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="pGrad" cx="36%" cy="32%" r="65%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#f5e3ff"/><stop offset="100%" stop-color="#b894d6"/></radialGradient></defs><circle cx="32" cy="33" r="20" fill="url(#pGrad)" stroke="#241633" stroke-width="2.5"/><ellipse cx="25" cy="24" rx="5.5" ry="3.2" transform="rotate(-28 25 24)" fill="#ffffff"/><path d="M18 42 Q32 50 46 41" fill="none" stroke="#9cf6ff" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g stroke="#292112" stroke-width="2.4" stroke-linejoin="round"><rect x="16" y="10" width="32" height="6" rx="3" fill="#e6b450"/><rect x="16" y="48" width="32" height="6" rx="3" fill="#e6b450"/><rect x="20" y="16" width="24" height="32" rx="8" fill="#fff9db"/><path d="M20 24 Q32 28 44 22 M20 32 Q32 36 44 30 M20 40 Q32 44 44 38" fill="none" stroke="#d9c682" stroke-width="2.2"/><path d="M44 38 Q55 40 52 50 Q49 56 42 54" fill="none" stroke="#fff9db" stroke-width="3" stroke-linecap="round"/></g></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g stroke="#191130" stroke-width="2.4" stroke-linejoin="round"><rect x="25" y="9" width="14" height="7" rx="2" fill="#c78b4e"/><path d="M23 16 H41 L47 26 V49 A6 6 0 0 1 41 55 H23 A6 6 0 0 1 17 49 V26 Z" fill="#46327d"/><path d="M18 35 Q32 31 46 35 V49 A5 5 0 0 1 41 54 H23 A5 5 0 0 1 18 49 Z" fill="#c79eff"/><polygon points="32,25 34,30 39,30 35,33 36,38 32,35 28,38 29,33 25,30 30,30" fill="#fff59d" stroke="none"/><circle cx="25" cy="45" r="2" fill="#ffffff" stroke="none"/><circle cx="38" cy="43" r="1.8" fill="#ffe07d" stroke="none"/></g></svg>`
+];
+const RES_ICONS = RES_SVG_ICONS.map(svg => 'data:image/svg+xml;utf8,' + encodeURIComponent(svg.trim()));
+function resIconHtml(idx, large = false) {
+  return `<img class="${large ? 'res-ico' : 'res-ico-sm'}" src="${RES_ICONS[idx]}" alt="${RN[idx]}">`;
+}
+const WN = [
+  '木こり','石工','鉱夫','研磨師','溶岩掘り','海女','雲つむぎ','星拾い',
+  '結晶騎士','星詠み司祭','竜騎士','虚空魔導士','時空観測者','月光巫女','銀河鍛冶師','創世の守護者'
+];
+const ZC = [
+  '#7bd96b','#8fb4d9','#c4b8a8','#6fe3ff','#ff6a3d','#f4e3ff','#fff6c8','#b490ff',
+  '#4ce08a','#70d6ff','#d9a066','#ff85e4','#ff4d4d','#4d79ff','#ffe066','#ffffff'
+];
+const ZH = [115, 205, 28, 185, 12, 300, 50, 265, 140, 195, 35, 310, 5, 225, 45, 280];
+
+const WB = [
+  15, 1200, 1.8e4, 2.5e5, 3.6e6, 5.2e7, 7.5e8, 1.1e10,
+  1.6e11, 2.4e12, 3.6e13, 5.5e14, 8.2e15, 1.2e17, 1.8e18, 2.8e19
+];
+const WP = [
+  1, 7, 50, 360, 2600, 1.9e4, 1.4e5, 1e6,
+  8e6, 6.4e7, 5.2e8, 4.2e9, 3.5e10, 2.8e11, 2.3e12, 1.9e13
+];
+const GRW = 1.22;
+
+const TOWER_SPEC = [
+  { role:'単体連射', range:2.6, cd:0.55, dmg:14, color:'#7bd96b', type:'fast', projSpd:9.5 },
+  { role:'範囲岩投', range:2.4, cd:1.35, dmg:38, color:'#a8c4e0', type:'splash', radius:1.15, projSpd:6.5 },
+  { role:'装甲貫通', range:2.8, cd:1.05, dmg:52, color:'#e0c8a0', type:'heavy', projSpd:8.0 },
+  { role:'冷気光線', range:3.2, cd:0.80, dmg:46, color:'#6fe3ff', type:'beam', slow:0.55 },
+  { role:'燃焼爆発', range:2.7, cd:1.45, dmg:95, color:'#ff6a3d', type:'burn', burn:0.45, radius:1.25, projSpd:6.8 },
+  { role:'渦潮足止', range:3.0, cd:1.10, dmg:78, color:'#94d8ff', type:'tide', slow:0.35, chain:2 },
+  { role:'連鎖電撃', range:3.4, cd:0.70, dmg:88, color:'#fff078', type:'chain', chain:4 },
+  { role:'星屑隕石', range:3.8, cd:1.65, dmg:240, color:'#d09eff', type:'meteor', radius:1.65, projSpd:5.8 },
+  { role:'聖剣斬撃', range:2.6, cd:0.65, dmg:420, color:'#5ce1e6', type:'slash', radius:1.35 },
+  { role:'星詠み祝福', range:3.3, cd:1.20, dmg:380, color:'#ffdf80', type:'buff', buffSpd:1.28, buffDmg:1.25 },
+  { role:'竜炎ブレス', range:3.1, cd:0.90, dmg:760, color:'#ff5252', type:'dragon', burn:0.65, radius:1.5, projSpd:7.5 },
+  { role:'虚空重力', range:3.5, cd:1.35, dmg:1250, color:'#b366ff', type:'void', slow:0.25, radius:1.75, projSpd:6.2 },
+  { role:'時空停止', range:3.7, cd:1.15, dmg:1950, color:'#70f3ff', type:'chrono', slow:0.15, chain:4 },
+  { role:'月光乱舞', range:3.9, cd:0.45, dmg:1600, color:'#ffe6ff', type:'moon', projSpd:11.5 },
+  { role:'銀河超電導', range:4.1, cd:0.75, dmg:3800, color:'#ffb84d', type:'chain', chain:6 },
+  { role:'創世神罰', range:4.8, cd:1.25, dmg:8500, color:'#ffffff', type:'genesis_laser', radius:2.0 }
+];
+// 0〜7番は戦闘＋採集の兼業型、8〜15番は攻撃専門。
+const TOWER_JOB = i => i < 8 ? '戦闘＋採集' : '攻撃専門';
+const GATHERER_SPEC = [
+  {name:'木こり見習い', desc:'小さな素材袋をコツコツ集める', rate:1, cost:80},
+  {name:'熟練採掘師', desc:'効率よく素材を掘り出す', rate:6, cost:650},
+  {name:'星脈調査隊', desc:'星脈を見つけて大量採集', rate:30, cost:5200}
+];
+const STAGE_UNLOCK_WAVES = [1,4,8,12,16,22,28,35,43,52,62,73,85,98,112,130];
+
+const MON = [
+  ['ぷるりん','きのこ丸','どんぐり兵','森のフクロウ','大樹トレント','妖精シルフ','狼王フェンリル','世界樹の精'],
+  ['コウモリン','いわころ','つらら蜘蛛','洞窟ワーム','水晶ゴーレム','地底トロール','闇のガーゴイル','深淵バジリスク'],
+  ['ツルハシ鬼','テツカブト','ゴーレム坊','火花リス','鋼鉄の騎士','溶鉱炉の番人','ミスリル竜','機巧巨神兵'],
+  ['クリスタル猫','光る蝶','水晶の仔竜','ガラス魚','虹色ユニコーン','プリズム精霊','宝石フェニックス','星晶の女帝'],
+  ['ラーヴァ犬','ほのお鳥','マグマ亀','灰の精','イフリート','黒曜石の魔人','サラマンダー王','煉獄の炎竜'],
+  ['タコ博士','貝の騎士','クラゲ灯','古代ウミガメ','人魚の歌姫','深海リヴァイア','クラーケン','海神ポセイドン'],
+  ['雲羊','風ガラス','雷ネコ','天空クジラ','グリフォン','雷神ライジン','聖天使セラフ','天空の覇王竜'],
+  ['星くず魚','月のウサギ','虚空の目玉','銀河ドラゴン','彗星の使者','ブラックホール魔','星雲の守護神','創世神アストライア']
+];
+const MRN = ['N','R','SR','SSR','UR'];
+const MW = [60, 27, 9.5, 3, 0.5];
+const MP = [1, 4, 16, 64, 320];
+
+const SN = ['つるぎ','よろい','かぶと','くつ','ゆびわ','おまもり'];
+const SLOT_ICO = ['⚔️','🛡️','⛑️','👢','💍','🔮'];
+const TP = ['木の','石の','鉄の','水晶の','溶岩の','真珠の','雲の','星の'];
+const GRN = ['コモン','良品','希少','英雄','伝説','神話'];
+const GRP = ['','上質な','希少な','英雄の','伝説の','神話の'];
+const GW = [60, 25, 10, 4, 0.9, 0.1];
+const GRM = [1, 1.6, 2.6, 4.5, 9, 25];
+
+const SU = [
+  { id:'prod', n:'生産の極意', d:l=>`全生産＆全攻撃 +30%/Lv（現在 +${l*30}%）`, b:2, g:1.8, max:999 },
+  { id:'disc', n:'値切り上手', d:l=>`配置＆強化コスト -3%/Lv（現在 -${(100*(1-Math.pow(0.97,l))).toFixed(0)}%）`, b:3, g:1.7, max:40 },
+  { id:'souls', n:'魂の泉', d:l=>`魂の獲得量 +25%/Lv（現在 +${l*25}%）`, b:2, g:1.7, max:999 },
+  { id:'luck', n:'幸運の星', d:l=>`装備・召喚・遺物のレア率UP（Lv${l}）`, b:4, g:1.8, max:40 },
+  { id:'craft', n:'匠の手', d:l=>`装備クラフト速度 +20%/Lv（現在 +${l*20}%）`, b:3, g:1.7, max:30 },
+  { id:'head', n:'旅立ちの贈り物', d:l=>`転生後に木材 +${l*500} を所持して開始`, b:2, g:1.9, max:60 },
+  { id:'off', n:'夢の時計', d:l=>`オフライン放置上限 +2時間/Lv（現在 ${8+2*l}時間）`, b:4, g:1.8, max:40 },
+  { id:'auto', n:'自動強化隊', d:()=>'防衛戦画面でタワーの自動レベルアップを解放', b:12, g:1, max:1 },
+  { id:'acraft', n:'自動工房', d:()=>'装備の自動クラフトを解放', b:25, g:1, max:1 }
+];
+const DU = [
+  { id:'dstar', n:'星の祝福', d:l=>`転生星のかけら +25%/Lv（現在 +${l*25}%）`, b:1, g:2, max:99 },
+  { id:'dmon', n:'魔物の絆', d:l=>`魔物図鑑ボーナス +30%/Lv（現在 +${l*30}%）`, b:1, g:2, max:99 },
+  { id:'dkeep', n:'神の鍛冶', d:l=>`装備パワー +20%/Lv（現在 +${l*20}%）`, b:1, g:2, max:99 }
+];
+
+const CONSTELLATIONS = [
+  { id:'aries', n:'白羊宮（猛攻の星）', d:l=>`全タワー最終攻撃力 +15%/Lv（現在 +${l*15}%）`, b:5, g:1.35, max:9999 },
+  { id:'taurus', n:'金牛宮（豊穣の星）', d:l=>`全素材自動生産量 +20%/Lv（現在 +${l*20}%）`, b:5, g:1.35, max:9999 },
+  { id:'gemini', n:'双児宮（連撃の星）', d:l=>`全タワー攻撃速度 +4%/Lv（現在 +${l*4}%）`, b:12, g:1.5, max:250 },
+  { id:'cancer', n:'巨蟹宮（守護の星）', d:l=>`拠点最大HP +5/Lv（現在 +${l*5}）`, b:10, g:1.45, max:200 },
+  { id:'leo', n:'獅子宮（覇王の星）', d:l=>`ボス・深淵敵への特効ダメージ +25%/Lv（現在 +${l*25}%）`, b:15, g:1.4, max:9999 },
+  { id:'virgo', n:'処女宮（精錬の星）', d:l=>`鍛冶粉＆星屑結晶獲得量 +15%/Lv（現在 +${l*15}%）`, b:15, g:1.45, max:500 },
+  { id:'libra', n:'天秤宮（均衡の星）', d:l=>`配置＆強化コスト割引 +1.5%/Lv（現在 -${(100*(1-Math.pow(0.985,l))).toFixed(1)}%）`, b:20, g:1.55, max:120 },
+  { id:'scorpio', n:'天蠍宮（劇毒の星）', d:l=>`状態異常（炎上・鈍化）効果時間＆威力 +20%/Lv（現在 +${l*20}%）`, b:18, g:1.45, max:500 },
+  { id:'sagittarius', n:'人馬宮（貫通の星）', d:l=>`クリティカル発生率 +1.5%/Lv（現在 ${(l*1.5).toFixed(1)}%）`, b:25, g:1.6, max:60 },
+  { id:'capricorn', n:'磨羯宮（魂魄の星）', d:l=>`敵撃破＆Waveクリア魂獲得 +20%/Lv（現在 +${l*20}%）`, b:15, g:1.4, max:9999 },
+  { id:'aquarius', n:'宝瓶宮（奇跡の星）', d:l=>`遺物ドロップ率 +8%/Lv（現在 +${l*8}%）`, b:30, g:1.5, max:200 },
+  { id:'pisces', n:'双魚宮（輪廻の星）', d:l=>`転生時の星のかけら獲得量 +15%/Lv（現在 +${l*15}%）`, b:40, g:1.5, max:9999 }
+];
+
+const RELIC_PREFIX = ['古代の','星屑の','深淵の','黄金の','虚空の','創世の','月光の','竜神の'];
+const RELIC_NAMES = ['羅針盤','砂時計','王冠','魔導書','竜鱗','星結晶','聖杯','天球儀'];
+const RELIC_STATS = [
+  { key:'atk', label:'全タワー攻撃力', unit:'%', min:15, max:80 },
+  { key:'spd', label:'全タワー攻撃速度', unit:'%', min:8, max:35 },
+  { key:'prod', label:'全素材生産量', unit:'%', min:20, max:100 },
+  { key:'crit', label:'クリティカル率', unit:'%', min:4, max:20 },
+  { key:'boss', label:'ボス特効ダメージ', unit:'%', min:25, max:120 },
+  { key:'soul', label:'魂獲得ボーナス', unit:'%', min:15, max:75 }
+];
+
+// エリアごとに系統が変わるボスと専用ドロップ
+const BOSS_TYPES = [
+  { id:'meteor', name:'星喰いの巨獣', material:'星喰いの核', icon:'☄️', color:'#ff8b65' },
+  { id:'abyss', name:'深淵の番人', material:'深淵の牙', icon:'🌑', color:'#b58cff' },
+  { id:'dragon', name:'古竜王ヴァルガ', material:'竜王の鱗', icon:'🐉', color:'#ffcf69' },
+  { id:'genesis', name:'創世の守護者', material:'創世の心臓', icon:'🌟', color:'#76e6ff' },
+  { id:'frost', name:'氷獄の白狼', material:'氷晶の心', icon:'❄️', color:'#8ceaff' },
+  { id:'thunder', name:'雷鳴の巨鳥', material:'雷鳥の羽', icon:'⚡', color:'#ffe36d' },
+  { id:'void', name:'虚空の捕食者', material:'虚空の糸', icon:'🕳️', color:'#c28cff' },
+  { id:'nature', name:'世界樹の古竜', material:'世界樹の雫', icon:'🌳', color:'#8be69a' }
+];
+const BOSS_MATERIAL_KEYS = ['meteor','abyss','dragon','genesis','essence','frost','thunder','void','nature'];
+const BOSS_MATERIAL_NAMES = { meteor:'星喰いの核', abyss:'深淵の牙', dragon:'竜王の鱗', genesis:'創世の心臓', essence:'神秘の残光', frost:'氷晶の心', thunder:'雷鳥の羽', void:'虚空の糸', nature:'世界樹の雫' };
+
+const WEATHERS = [
+  { name:'晴天', mul:1.0, rare:1.0, color:'#ffd98a' },
+  { name:'流星雨 (ドロップ1.5倍)', mul:1.5, rare:1.3, color:'#6fe3ff' },
+  { name:'星嵐 (レア魔物出現率2倍)', mul:1.25, rare:2.0, color:'#ff6bb5' }
+];
+
+/* ローグライト周回祝福プール（WAVE 3の倍数ごとに3択提示） */
+const BOON_POOL = [
+  { id:'b_atk', tag:'猛攻', name:'星屑の刃', desc:'今回の周回中、全タワー攻撃力 +45%', apply: b => { b.atk = (b.atk || 0) + 0.45; } },
+  { id:'b_spd', tag:'連撃', name:'疾風の拍動', desc:'今回の周回中、全タワー攻撃速度 +25%', apply: b => { b.spd = (b.spd || 0) + 0.25; } },
+  { id:'b_prod', tag:'豊穣', name:'大地の恵み', desc:'今回の周回中、全素材自動生産 +60%', apply: b => { b.prod = (b.prod || 0) + 0.60; } },
+  { id:'b_crit', tag:'会心', name:'鷹の眼差し', desc:'今回の周回中、クリティカル率 +12%', apply: b => { b.crit = (b.crit || 0) + 12; } },
+  { id:'b_soul', tag:'魂魄', name:'霊魂の共鳴', desc:'今回の周回中、魂獲得量 +50%＆即時魂+8', apply: b => { b.soul = (b.soul || 0) + 0.50; S.souls += 8; } },
+  { id:'b_heal', tag:'守護', name:'聖域の修復', desc:'拠点HP全回復＆最大HP +5', apply: b => { b.hp = (b.hp || 0) + 5; S.life = S.maxLife + 5; } },
+  { id:'b_gold', tag:'錬金', name:'黄金の流星', desc:'現在ステージの素材を90秒分即時獲得！', apply: () => { const idx = S.stage % 8; const g = Math.max(80, R[idx] * 90); S.res[idx] += g; S.tot[idx] += g; } },
+  { id:'b_crys', tag:'星晶', name:'星座の輝き', desc:'星屑結晶 +6 を即時獲得！', apply: () => { S.crystals += 6; } }
+];
+
+/* =====================================================================
+   2. 高精細 ベクター＆シェーディング キャラクター描画エンジン (64x64)
+   ===================================================================== */
+const towerSpriteCache = {};
+const monSpriteCache = {};
+
+function roundRectPath(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+function getTowerSprite(type) {
+  if (towerSpriteCache[type]) return towerSpriteCache[type];
+  const c = document.createElement('canvas');
+  c.width = 64; c.height = 64;
+  const ctx = c.getContext('2d');
+  const spec = TOWER_SPEC[type];
+  const mainCol = spec.color;
+
+  ctx.save();
+  const aura = ctx.createRadialGradient(32, 54, 2, 32, 54, 20);
+  aura.addColorStop(0, mainCol + '66');
+  aura.addColorStop(1, 'transparent');
+  ctx.fillStyle = aura;
+  ctx.beginPath();
+  ctx.ellipse(32, 54, 18, 7, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (type >= 6) {
+    ctx.fillStyle = type % 2 === 0 ? '#fff6c8' : '#7c4dff';
+    ctx.beginPath();
+    ctx.moveTo(18, 30);
+    ctx.quadraticCurveTo(8, 22, 12, 42);
+    ctx.lineTo(24, 44);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(46, 30);
+    ctx.quadraticCurveTo(56, 22, 52, 42);
+    ctx.lineTo(40, 44);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  ctx.fillStyle = '#3b281c';
+  roundRectPath(ctx, 21, 47, 8, 10, 3); ctx.fill();
+  roundRectPath(ctx, 35, 47, 8, 10, 3); ctx.fill();
+
+  const bodyGrad = ctx.createLinearGradient(20, 28, 44, 50);
+  bodyGrad.addColorStop(0, mainCol);
+  bodyGrad.addColorStop(1, '#23294d');
+  ctx.fillStyle = bodyGrad;
+  ctx.strokeStyle = '#0d0f21';
+  ctx.lineWidth = 2.2;
+  roundRectPath(ctx, 19, 30, 26, 20, 7);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#2c1e16';
+  ctx.fillRect(20, 42, 24, 4);
+  ctx.fillStyle = '#ffd166';
+  ctx.fillRect(29, 41, 6, 6);
+
+  const faceGrad = ctx.createRadialGradient(29, 20, 3, 32, 22, 15);
+  faceGrad.addColorStop(0, '#ffe8d4');
+  faceGrad.addColorStop(1, '#f3bfa0');
+  ctx.fillStyle = faceGrad;
+  ctx.beginPath();
+  ctx.arc(32, 22, 12.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = 'rgba(255, 118, 138, 0.42)';
+  ctx.beginPath(); ctx.arc(25, 25, 2.5, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(39, 25, 2.5, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = '#16182e';
+  ctx.beginPath(); ctx.ellipse(27.5, 22, 2.1, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(36.5, 22, 2.1, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath(); ctx.arc(28.2, 21, 1.0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(37.2, 21, 1.0, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = mainCol;
+  if (type === 0 || type === 1 || type === 2) {
+    ctx.beginPath();
+    ctx.arc(32, 17, 13, Math.PI, 0);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#ffd166';
+    ctx.fillRect(28, 11, 8, 4);
+  } else if (type === 7 || type === 11 || type === 15) {
+    ctx.beginPath();
+    ctx.moveTo(16, 16);
+    ctx.lineTo(32, 3);
+    ctx.lineTo(48, 16);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#ffe07d';
+    ctx.beginPath(); ctx.arc(32, 12, 2.8, 0, Math.PI * 2); ctx.fill();
+  } else {
+    ctx.beginPath();
+    ctx.arc(32, 18, 13, Math.PI * 0.95, Math.PI * 0.05);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(32, 12, 2.5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  ctx.strokeStyle = '#0d0f21';
+  ctx.lineWidth = 2;
+  if (type <= 2) {
+    ctx.fillStyle = '#8c5830';
+    roundRectPath(ctx, 47, 16, 4, 34, 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#dce7f2';
+    roundRectPath(ctx, 42, 13, 14, 9, 3); ctx.fill(); ctx.stroke();
+  } else if (type === 8 || type === 10) {
+    ctx.fillStyle = '#aefeff';
+    ctx.beginPath();
+    ctx.moveTo(50, 6); ctx.lineTo(54, 36); ctx.lineTo(46, 36); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ffd166';
+    roundRectPath(ctx, 43, 35, 14, 4, 2); ctx.fill(); ctx.stroke();
+  } else {
+    ctx.fillStyle = '#a47148';
+    roundRectPath(ctx, 48, 18, 3.5, 32, 2); ctx.fill(); ctx.stroke();
+    const orb = ctx.createRadialGradient(49.5, 14, 1, 49.5, 14, 8);
+    orb.addColorStop(0, '#ffffff');
+    orb.addColorStop(0.5, mainCol);
+    orb.addColorStop(1, '#1e2242');
+    ctx.fillStyle = orb;
+    ctx.beginPath(); ctx.arc(49.5, 14, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  }
+
+  ctx.restore();
+  c.dataUrl = c.toDataURL();
+  return towerSpriteCache[type] = c;
+}
+
+function getMonsterSprite(monId) {
+  if (monSpriteCache[monId]) return monSpriteCache[monId];
+  const zone = Math.floor(monId / 8);
+  const sub = monId % 8;
+  const hue = (ZH[zone] + sub * 17) % 360;
+  const cLight = `hsl(${hue}, 84%, 76%)`;
+  const cMain = `hsl(${hue}, 70%, 54%)`;
+  const cDark = `hsl(${hue}, 64%, 30%)`;
+
+  const frames = [0, 1].map(frame => {
+    const c = document.createElement('canvas');
+    c.width = 64; c.height = 64;
+    const ctx = c.getContext('2d');
+    const squash = frame === 1 ? 1.07 : 0.96;
+    const stretch = frame === 1 ? 0.93 : 1.04;
+    const bob = frame === 1 ? 2 : -2;
+
+    ctx.save();
+    ctx.translate(32, 36 + bob);
+    ctx.scale(squash, stretch);
+
+    const grad = ctx.createRadialGradient(-5, -8, 3, 0, 0, 24);
+    grad.addColorStop(0, cLight);
+    grad.addColorStop(0.65, cMain);
+    grad.addColorStop(1, cDark);
+
+    ctx.fillStyle = grad;
+    ctx.strokeStyle = '#0d0f21';
+    ctx.lineWidth = 2.4;
+
+    const kind = sub % 4;
+    if (kind === 0) {
+      ctx.beginPath();
+      ctx.moveTo(-18, 12);
+      ctx.quadraticCurveTo(-20, -16, 0, -18);
+      ctx.quadraticCurveTo(20, -16, 18, 12);
+      ctx.quadraticCurveTo(0, 17, -18, 12);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    } else if (kind === 1) {
+      roundRectPath(ctx, -15, -6, 30, 22, 9);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = cLight;
+      ctx.beginPath();
+      ctx.ellipse(0, -8, 20, 11, 0, Math.PI, 0);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    } else if (kind === 2) {
+      ctx.beginPath();
+      ctx.moveTo(-14, -18); ctx.lineTo(-7, -9); ctx.lineTo(7, -9); ctx.lineTo(14, -18);
+      ctx.lineTo(17, 12); ctx.quadraticCurveTo(0, 18, -17, 12);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    } else {
+      ctx.fillStyle = cDark;
+      ctx.beginPath();
+      ctx.moveTo(-12, -2); ctx.quadraticCurveTo(-28, -20, -24, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(12, -2); ctx.quadraticCurveTo(28, -20, 24, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, 0, 17, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    }
+
+    if (sub === 7) {
+      ctx.fillStyle = '#ffd166';
+      ctx.beginPath();
+      ctx.moveTo(-10, -17); ctx.lineTo(-6, -26); ctx.lineTo(0, -19); ctx.lineTo(6, -26); ctx.lineTo(10, -17);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    }
+
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(-6, -1, 4.2, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(6, -1, 4.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = sub >= 5 ? '#ff3b5c' : '#14162b';
+    ctx.beginPath(); ctx.arc(-5.5, -1, 2.2, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(6.5, -1, 2.2, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    ctx.beginPath(); ctx.ellipse(-7, -10, 5, 2.5, -0.4, 0, Math.PI * 2); ctx.fill();
+
+    ctx.restore();
+    return c;
+  });
+  return monSpriteCache[monId] = { frames, dataUrl: frames[0].toDataURL() };
+}
+
+/* =====================================================================
+   3. Web Audio 効果音＆ループBGMエンジン
+   ===================================================================== */
+const SFX = {
+  ctx: null,
+  enabled: true,
+  init() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) this.ctx = new AC();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+  },
+  tone(freq, dur, type = 'square', vol = 0.04, endFreq = null, delay = 0) {
+    if (!this.enabled) return;
+    this.init();
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime + delay;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + dur);
+    gain.gain.setValueAtTime(vol, now);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.01);
+  },
+  play(type) {
+    const jitter = 0.94 + Math.random() * 0.12;
+    if (type === 'shoot') {
+      this.tone(540 * jitter, 0.055, 'square', 0.028, 170);
+    } else if (type === 'laser') {
+      this.tone(980 * jitter, 0.11, 'sawtooth', 0.036, 320);
+    } else if (type === 'boom') {
+      this.tone(145 * jitter, 0.18, 'sawtooth', 0.068, 36);
+    } else if (type === 'crit') {
+      this.tone(880 * jitter, 0.07, 'square', 0.045, 1320);
+    } else if (type === 'kill') {
+      this.tone(620 * jitter, 0.045, 'triangle', 0.042);
+      this.tone(930 * jitter, 0.075, 'triangle', 0.042, null, 0.035);
+    } else if (type === 'build') {
+      this.tone(330, 0.05, 'square', 0.05);
+      this.tone(440, 0.05, 'square', 0.05, null, 0.045);
+      this.tone(660, 0.11, 'square', 0.05, null, 0.09);
+    } else if (type === 'wave') {
+      this.tone(220, 0.09, 'sawtooth', 0.05);
+      this.tone(330, 0.09, 'sawtooth', 0.05, null, 0.08);
+      this.tone(440, 0.16, 'sawtooth', 0.055, null, 0.16);
+    } else if (type === 'clear') {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        this.tone(f, 0.12, 'triangle', 0.05, null, i * 0.07);
+      });
+    } else if (type === 'gift') {
+      [587.33, 739.99, 880, 1174.66].forEach((f, i) => {
+        this.tone(f, 0.14, 'square', 0.04, null, i * 0.065);
+      });
+    } else if (type === 'hurt') {
+      this.tone(165, 0.22, 'sawtooth', 0.075, 72);
+    }
+  }
+};
+
+const BGM = {
+  enabled: true,
+  timer: null,
+  step: 0,
+  melody: [
+    523.25, 0, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33,
+    523.25, 0, 659.25, 783.99, 1046.50, 0, 880.00, 783.99,
+    698.46, 0, 880.00, 1046.50, 987.77, 880.00, 783.99, 659.25,
+    587.33, 0, 783.99, 659.25, 587.33, 493.88, 523.25, 0
+  ],
+  bass: [
+    130.81, 0, 196.00, 0, 130.81, 0, 196.00, 0,
+    130.81, 0, 196.00, 0, 164.81, 0, 196.00, 0,
+    174.61, 0, 220.00, 0, 146.83, 0, 220.00, 0,
+    196.00, 0, 246.94, 0, 130.81, 0, 196.00, 0
+  ],
+  startLoop() {
+    if (this.timer) return;
+    this.timer = setInterval(() => {
+      if (!this.enabled || !SFX.enabled || !SFX.ctx) return;
+      if (SFX.ctx.state === 'suspended') return;
+      const idx = this.step % this.melody.length;
+      const mFreq = this.melody[idx];
+      const bFreq = this.bass[idx];
+      const now = SFX.ctx.currentTime;
+
+      if (mFreq > 0) {
+        const osc = SFX.ctx.createOscillator();
+        const g = SFX.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(mFreq, now);
+        g.gain.setValueAtTime(0.024, now);
+        g.gain.exponentialRampToValueAtTime(0.0008, now + 0.21);
+        osc.connect(g); g.connect(SFX.ctx.destination);
+        osc.start(now); osc.stop(now + 0.22);
+      }
+      if (bFreq > 0) {
+        const bOsc = SFX.ctx.createOscillator();
+        const bg = SFX.ctx.createGain();
+        bOsc.type = 'sine';
+        bOsc.frequency.setValueAtTime(bFreq, now);
+        bg.gain.setValueAtTime(0.028, now);
+        bg.gain.exponentialRampToValueAtTime(0.0008, now + 0.24);
+        bOsc.connect(bg); bg.connect(SFX.ctx.destination);
+        bOsc.start(now); bOsc.stop(now + 0.25);
+      }
+      this.step++;
+    }, 230);
+  }
+};
+
+/* =====================================================================
+   4. ゲーム状態＆計算ロジック
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+let S, tab = 'defense', selTowerType = 0, selTowerRare = -1, selPlacedIdx = -1, selSlot = 0, selTier = 0;
+const TOWER_UNLOCK_WAVES = [1,2,4,6,9,12,16,20,25,30,36,42,50,60,72,90];
+const RARE_TOWERS = [
+  {id:0, name:'星喰いの隕石術師', base:7, wave:20, mult:2.8, desc:'隕石攻撃・範囲強化'},
+  {id:1, name:'天啓の星詠み', base:9, wave:35, mult:3.4, desc:'味方全体を強化'},
+  {id:2, name:'深淵の虚空王', base:11, wave:55, mult:4.2, desc:'重力攻撃・鈍化強化'},
+  {id:3, name:'創世の審判者', base:15, wave:80, mult:5.5, desc:'究極レーザー'},
+  {id:4, name:'氷獄の白狼騎士', base:5, wave:0, mult:3.8, desc:'氷結連鎖・採集補助'},
+  {id:5, name:'雷鳴の天翔士', base:6, wave:0, mult:4.1, desc:'高速連鎖電撃'},
+  {id:6, name:'虚空の捕食者', base:11, wave:0, mult:4.6, desc:'広範囲重力攻撃'},
+  {id:7, name:'世界樹の守り手', base:9, wave:0, mult:4.3, desc:'味方強化・素材生産'},
+  {id:8, name:'🌲神速の伐採王・キコリ神', base:0, wave:0, mult:3.2, woodBonus:14, desc:'【TA限定】木材採集が全キャラ中トップクラス！(木材+14倍)'},
+  {id:9, name:'🌳世界樹の黄金木こり姫', base:0, wave:0, mult:4.5, woodBonus:32, desc:'【TA限定】神話級の木材収穫力！(木材+32倍＆全体生産支援)'},
+  {id:10, name:'🪓星屑の開拓大帝', base:0, wave:0, mult:6.0, woodBonus:75, desc:'【TA限定】限界突破の超絶木材マスター！(木材+75倍)'}
+];
+
+const TIME_ATTACK_MISSIONS = [
+  { id:0, title:'初級スピード突破', targetWave:5, timeLimit:180, rareId:8, rewardName:'🌲神速の伐採王・キコリ神', desc:'3分以内にWAVE 5到達' },
+  { id:1, title:'中級スピード突破', targetWave:12, timeLimit:480, rareId:9, rewardName:'🌳世界樹の黄金木こり姫', desc:'8分以内にWAVE 12到達' },
+  { id:2, title:'上級スピード突破', targetWave:25, timeLimit:900, rareId:10, rewardName:'🪓星屑の開拓大帝', desc:'15分以内にWAVE 25到達' }
+];
+let selectedEvent = -1;
+let R = new Array(8).fill(0), soulRate = 0, GM = 1;
+let accAch = 0, accSave = 0, accUI = 0, lastTs = Date.now();
+let rbArm = 0, rsArm = 0, ascArm = 0, lastPull = [], monDirty = true;
+
+const TD = {
+  cols: 12,
+  rows: 8,
+  path: [],
+  pathSet: new Set(),
+  props: [],
+  skyStars: [],
+  shootingStars: [],
+  meteorCd: 0,
+  fever: 0,
+  feverActive: false,
+  feverTimer: 0,
+  enemies: [],
+  projectiles: [],
+  beams: [],
+  shockwaves: [],
+  particles: [],
+  floatTexts: [],
+  spawnQueue: [],
+  spawnTimer: 0,
+  waveActive: false,
+  speed: 1,
+  idleWatch: false,
+  autoWave: false,
+  autoUp: false,
+  combo: 0,
+  comboTimer: 0,
+  weatherIdx: 0,
+  weatherTimer: 90,
+  animTime: 0,
+  shakeTime: 0,
+  shootSoundCd: 0,
+  killSoundCd: 0,
+  critSoundCd: 0
+};
+
+function todayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+}
+
+function fresh() {
+  return {
+    res: [25,0,0,0,0,0,0,0],
+    tot: Array(8).fill(0),
+    towers: [],
+    gatherers: Array(48).fill(0),
+    stage: 0,
+    stageUnlocked: 0,
+    eventMode: -1,
+    eventWave: 1,
+    eventClears: [false, false, false],
+    rareOwned: Array(11).fill(false),
+    taElapsed: 0,
+    taCleared: [false, false, false],
+    leaderId: 0,
+    bossMaterials: { meteor:0, abyss:0, dragon:0, genesis:0, essence:0, frost:0, thunder:0, void:0, nature:0 },
+    bossGear: {},
+    bossKills: 0,
+    abyssMode: false,
+    abyssRecord: 0,
+    wave: 1,
+    maxWave: 1,
+    life: 20,
+    maxLife: 20,
+    gear: Array(6).fill(null),
+    enh: Array(6).fill(0),
+    dust: 0,
+    craft: null,
+    crystals: 0,
+    starsNode: {},
+    relics: [],
+    eqRelics: [null, null, null],
+    runBoons: { atk: 0, spd: 0, prod: 0, crit: 0, soul: 0, hp: 0 },
+    missionIdx: 0,
+    friends: [],
+    playerName: '',
+    souls: 15,
+    sp: {},
+    pulls: 0,
+    pc: 0,
+    crafts: 0,
+    stars: 0,
+    starsLife: 0,
+    su: {},
+    rebirths: 0,
+    div: 0,
+    du: {},
+    ach: {},
+    play: 0,
+    streak: 1,
+    lastVisitDay: todayKey(),
+    lastGiftDay: '',
+    auto: { up: false, craft: false, wave: false, watch: false },
+    ts: Date.now()
+  };
+}
+
+const sl = id => S.su[id] || 0;
+const dl = id => S.du[id] || 0;
+const cl = id => S.starsNode[id] || 0;
+const disc = () => Math.pow(0.97, sl('disc')) * Math.pow(0.985, cl('libra'));
+const luck = () => 1 + 0.08 * sl('luck');
+const craftSpeed = () => 1 + 0.2 * sl('craft');
+const ctime = t => 4 * Math.pow(1.45, t);
+const ccost = t => 220 * Math.pow(6.5, t);
+const cresOf = i => i % 8 === 0 ? 0 : (i % 8) - 1;
+const discovered = () => Object.values(S.sp).filter(v => v > 0).length;
+const monLv = id => Math.floor(Math.sqrt(S.sp[id] || 0));
+
+function getRelicBonus(key) {
+  let sum = 0;
+  for (const r of S.eqRelics) {
+    if (!r) continue;
+    for (const s of r.stats) if (s.key === key) sum += s.val;
+  }
+  return sum;
+}
+
+/* 配置ユニットの種類・数による自動シナジー計算 */
+function getActiveSynergies() {
+  const uniqueTypes = new Set(S.towers.map(t => t.type));
+  const counts = {};
+  for (const t of S.towers) counts[t.type] = (counts[t.type] || 0) + 1;
+
+  const list = [];
+  if (uniqueTypes.size >= 3) {
+    const bonus = uniqueTypes.size * 12;
+    list.push({ name: `多職種連携 (${uniqueTypes.size}種)`, desc: `全攻撃＆生産 +${bonus}%`, mult: 1 + bonus / 100 });
+  }
+  if ((counts[0] || 0) >= 2 && (counts[1] || 0) >= 1) {
+    list.push({ name: '開拓コンビ (木こり+石工)', desc: '木材・石材生産 +40%', mult: 1.2 });
+  }
+  if ((counts[3] || 0) >= 1 && (counts[4] || 0) >= 1) {
+    list.push({ name: '元素融合 (冷気+燃焼)', desc: '全タワー攻撃力 +35%', mult: 1.35 });
+  }
+  if (S.towers.some(t => t.lv >= 25)) {
+    list.push({ name: '熟練の極み (Lv25達成)', desc: '魂獲得 +30%', mult: 1.15 });
+  }
+  return list;
+}
+
+function gp(g, slot) {
+  return Math.pow(g.t + 1, 1.6) * GRM[g.r] * (1 + 0.1 * S.enh[slot]) * (1 + 0.2 * dl('dkeep'));
+}
+function gearPow() {
+  let s = 0;
+  for (let i = 0; i < 6; i++) if (S.gear[i]) s += gp(S.gear[i], i);
+  return s;
+}
+function zoneMon(z) {
+  const idx = z % 8;
+  let b = 0;
+  for (let k = 0; k < 8; k++) b += monLv(idx * 8 + k) * 0.06;
+  return 1 + b * (1 + 0.3 * dl('dmon'));
+}
+
+const LEADERS = [
+  {id:0,name:'紅蓮の隊長',title:'猛攻型',desc:'攻撃力を高めて敵を押し切る。',atk:15,spd:-5,prod:-5,hp:0},
+  {id:1,name:'疾風の斥候',title:'速度型',desc:'攻撃速度に優れ、手数で勝負。',atk:-5,spd:20,prod:-5,hp:0},
+  {id:2,name:'深森の採集長',title:'採集型',desc:'素材集めに特化したリーダー。',atk:-10,spd:-5,prod:25,hp:0},
+  {id:3,name:'星読みの賢者',title:'均衡型',desc:'戦闘と採集をバランスよく強化。',atk:5,spd:5,prod:5,hp:0},
+  {id:4,name:'鉄壁の守護者',title:'防衛型',desc:'拠点を守りながら着実に素材を集める。',atk:-5,spd:-10,prod:5,hp:30},
+  {id:5,name:'狂戦士ヴァルド',title:'一撃型',desc:'圧倒的な攻撃力と引き換えに速度と採集が低下。',atk:25,spd:-15,prod:-10,hp:0},
+  {id:6,name:'工匠ミレア',title:'生産型',desc:'採集効率を大幅強化。戦闘は少し苦手。',atk:-15,spd:-5,prod:35,hp:0}
+];
+function activeLeader() { return LEADERS.find(x => x.id === S.leaderId) || LEADERS[0]; }
+function leaderBonus(key) { return (activeLeader()[key] || 0) / 100; }
+function renderLeaders() {
+  const el = $('leaderList');
+  if (!el) return;
+  const arts = ['🔥','🌪️','🌿','✨','🛡️','⚔️','🔨'];
+  const themes = ['flame','wind','forest','star','guard','rage','forge'];
+  el.innerHTML = LEADERS.map(l => {
+    const active = S.leaderId === l.id;
+    const stats = [
+      ['攻撃力',l.atk,'atk'],['攻撃速度',l.spd,'spd'],['採集',l.prod,'prod']
+    ].map(([label,val,key]) => `<span class="leader-stat ${val>0?'up':val<0?'down':'neutral'}"><small>${label}</small><b>${val>0?'+':''}${val}%</b></span>`).join('');
+    return `<article class="leader-card ${active?'is-active':''} theme-${themes[l.id]}" data-leader-card="${l.id}">
+      <div class="leader-art"><span class="leader-art-orbit"></span><span class="leader-portrait">${arts[l.id]}</span><span class="leader-rank">${active?'★ 編成中':'LEADER '+String(l.id+1).padStart(2,'0')}</span></div>
+      <div class="leader-info"><div class="leader-name">${l.name}</div><div class="leader-type">${l.title}</div><p>${l.desc}</p>
+        <div class="leader-stats">${stats}${l.hp?`<span class="leader-stat up"><small>最大HP</small><b>+${l.hp}</b></span>`:''}</div>
+        <button class="btn ${active?'ok':'alt'} leader-select" data-leader="${l.id}" ${active?'disabled':''}>${active?'編成中':'このリーダーを編成'}</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function compute() {
+  const achN = Object.keys(S.ach).length;
+  const disco = discovered();
+  const boonHp = (S.runBoons && S.runBoons.hp) || 0;
+  S.maxLife = 20 + 5 * cl('cancer') + boonHp + (S.bossGear && S.bossGear.abyss_armor ? 25 : 0) + (activeLeader().hp || 0);
+  if (S.life > S.maxLife) S.life = S.maxLife;
+
+  const relicProd = 1 + getRelicBonus('prod') / 100;
+  const constProd = 1 + 0.20 * cl('taurus');
+  const boonProd = 1 + ((S.runBoons && S.runBoons.prod) || 0);
+  const synMult = getActiveSynergies().reduce((a, s) => a * s.mult, 1);
+  const feverMult = TD.feverActive ? 2.0 : 1.0;
+
+  GM = (1 + bossGearBonus('atk') + bossGearBonus('prod')) * (1 + 0.08 * S.starsLife) *
+       (1 + 0.3 * sl('prod')) *
+       (1 + 0.02 * achN) *
+       (1 + 0.15 * gearPow()) *
+       (1 + 0.03 * disco) *
+       (1 + 0.5 * S.div) *
+       relicProd * constProd * boonProd * synMult * feverMult;
+
+  R.fill(0);
+  let totalLevels = 0;
+  for (const tw of S.towers) {
+    totalLevels += tw.lv;
+    const mult = Math.pow(2, Math.floor(tw.lv / 25));
+    const resIdx = tw.type % 8;
+    if (tw.type < 8) {
+      const rareObj = tw.rareId != null ? RARE_TOWERS.find(r => r.id === tw.rareId) : null;
+      const woodMult = (resIdx === 0 && rareObj && rareObj.woodBonus) ? rareObj.woodBonus : 1;
+      R[resIdx] += tw.lv * WP[tw.type] * mult * zoneMon(resIdx) * GM * (1 + leaderBonus('prod')) * (tw.rareMult || 1) * woodMult;
+    }
+  }
+  // 採集専門員は戦闘に参加せず、雇用したエリアの素材だけを自動採集。
+  for (let stage = 0; stage < 16; stage++) {
+    const resIdx = stage % 8;
+    const stageMul = Math.pow(1.7, stage);
+    for (let tier = 0; tier < 3; tier++) {
+      const count = S.gatherers[stage * 3 + tier] || 0;
+      R[resIdx] += count * GATHERER_SPEC[tier].rate * stageMul * GM * (1 + leaderBonus('prod'));
+    }
+  }
+  const soulRelic = 1 + getRelicBonus('soul') / 100;
+  const soulConst = 1 + 0.20 * cl('capricorn');
+  const boonSoul = 1 + ((S.runBoons && S.runBoons.soul) || 0);
+  soulRate = (0.02 + 0.002 * totalLevels) * (1 + 0.25 * sl('souls')) * (1 + 0.05 * disco) * soulRelic * soulConst * boonSoul;
+}
+
+function getTowerDmg(tw) {
+  const spec = TOWER_SPEC[tw.type];
+  const mult = Math.pow(2, Math.floor(tw.lv / 25));
+  const resIdx = tw.type % 8;
+  const stageBonus = (resIdx === (S.stage % 8)) ? 1.25 : 1.0;
+  const relicAtk = 1 + getRelicBonus('atk') / 100;
+  const constAtk = 1 + 0.15 * cl('aries');
+  const boonAtk = 1 + ((S.runBoons && S.runBoons.atk) || 0);
+  return spec.dmg * Math.pow(1.18, tw.lv - 1) * mult * zoneMon(resIdx) * GM * stageBonus * relicAtk * constAtk * boonAtk * (1 + leaderBonus('atk')) * (tw.rareMult || 1);
+}
+
+function towerCost(type, lv) {
+  const sameCount = S.towers.filter(t => t.type === type).length;
+  const base = WB[type] * (lv === 0 ? Math.pow(1.45, sameCount) : 1);
+  return base * disc() * Math.pow(GRW, lv);
+}
+
+function towerUpMultiCost(type, curLv, add) {
+  let sum = 0;
+  for (let i = 0; i < add; i++) sum += towerCost(type, curLv + i);
+  return sum;
+}
+
+/* 連続依頼ミッション（達成→即報酬→次の依頼が出るためやめどきがなくなる） */
+function getCurrentMission() {
+  const m = S.missionIdx || 0;
+  const types = [
+    { text: `採集隊タワーを合計 ${2 + m} 体配置する`, prog: () => [S.towers.length, 2 + m], reward: () => ({ souls: 6 + m * 2, crys: 2 + Math.floor(m / 2) }) },
+    { text: `WAVE ${3 + m * 2} に到達する`, prog: () => [S.maxWave, 3 + m * 2], reward: () => ({ souls: 8 + m * 2, crys: 3 + Math.floor(m / 2) }) },
+    { text: `装備を合計 ${1 + Math.floor(m * 1.5)} 回クラフトする`, prog: () => [S.crafts, 1 + Math.floor(m * 1.5)], reward: () => ({ souls: 7 + m * 2, crys: 3 + Math.floor(m / 2) }) },
+    { text: `魔物召喚を合計 ${2 + m * 2} 回行う`, prog: () => [S.pulls, 2 + m * 2], reward: () => ({ souls: 10 + m * 2, crys: 4 + Math.floor(m / 2) }) }
+  ];
+  return types[m % types.length];
+}
+
+/* =====================================================================
+   5. タワーディフェンス・バトル＆ステージ風景オブジェクト生成
+   ===================================================================== */
+const STAGE_PATHS = [
+  [{x:0,y:2},{x:4,y:2},{x:4,y:5},{x:8,y:5},{x:8,y:2},{x:11,y:2}],
+  [{x:0,y:1},{x:9,y:1},{x:9,y:4},{x:2,y:4},{x:2,y:6},{x:11,y:6}],
+  [{x:0,y:6},{x:3,y:6},{x:3,y:1},{x:7,y:1},{x:7,y:6},{x:11,y:6}],
+  [{x:0,y:3},{x:3,y:3},{x:3,y:1},{x:8,y:1},{x:8,y:6},{x:11,y:6}],
+  [{x:0,y:1},{x:5,y:1},{x:5,y:6},{x:2,y:6},{x:2,y:3},{x:10,y:3},{x:10,y:6},{x:11,y:6}],
+  [{x:0,y:4},{x:2,y:4},{x:2,y:1},{x:6,y:1},{x:6,y:6},{x:9,y:6},{x:9,y:2},{x:11,y:2}],
+  [{x:0,y:2},{x:2,y:2},{x:2,y:6},{x:5,y:6},{x:5,y:1},{x:9,y:1},{x:9,y:5},{x:11,y:5}],
+  [{x:0,y:1},{x:10,y:1},{x:10,y:3},{x:1,y:3},{x:1,y:6},{x:11,y:6}],
+  [{x:0,y:0},{x:10,y:0},{x:10,y:2},{x:1,y:2},{x:1,y:5},{x:10,y:5},{x:10,y:7},{x:11,y:7}],
+  [{x:0,y:7},{x:2,y:7},{x:2,y:1},{x:5,y:1},{x:5,y:6},{x:8,y:6},{x:8,y:1},{x:11,y:1}],
+  [{x:0,y:3},{x:2,y:3},{x:2,y:0},{x:9,y:0},{x:9,y:7},{x:2,y:7},{x:2,y:5},{x:11,y:5}],
+  [{x:0,y:1},{x:3,y:1},{x:3,y:6},{x:6,y:6},{x:6,y:1},{x:9,y:1},{x:9,y:6},{x:11,y:6}],
+  [{x:0,y:6},{x:4,y:6},{x:4,y:2},{x:7,y:2},{x:7,y:6},{x:10,y:6},{x:10,y:1},{x:11,y:1}],
+  [{x:0,y:2},{x:8,y:2},{x:8,y:0},{x:3,y:0},{x:3,y:7},{x:10,y:7},{x:10,y:4},{x:11,y:4}],
+  [{x:0,y:5},{x:2,y:5},{x:2,y:2},{x:4,y:2},{x:4,y:6},{x:7,y:6},{x:7,y:1},{x:11,y:1}],
+  [{x:0,y:0},{x:11,y:0},{x:11,y:2},{x:1,y:2},{x:1,y:4},{x:11,y:4},{x:11,y:6},{x:1,y:6},{x:1,y:7},{x:11,y:7}]
+];
+
+function buildStageScenery() {
+  TD.props = [];
+  TD.skyStars = [];
+  let seed = (S.stage + 1) * 9973;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+  for (let i = 0; i < 28; i++) {
+    TD.skyStars.push({ x: rnd(), y: rnd(), r: 0.6 + rnd() * 1.6, phase: rnd() * 6.28 });
+  }
+
+  const freeCells = [];
+  for (let y = 0; y < TD.rows; y++) {
+    for (let x = 0; x < TD.cols; x++) {
+      if (!TD.pathSet.has(`${x},${y}`)) freeCells.push({ x, y });
+    }
+  }
+
+  for (const cell of freeCells) {
+    const isEdge = cell.x === 0 || cell.x === TD.cols - 1 || cell.y === 0 || cell.y === TD.rows - 1;
+    const roll = rnd();
+    if (isEdge && roll < 0.42) {
+      TD.props.push({ gx: cell.x, gy: cell.y, kind: roll < 0.11 ? 'house' : 'tree', scale: 0.85 + rnd() * 0.25 });
+    } else if (!isEdge && roll < 0.14) {
+      const kind = roll < 0.035 ? 'house' : roll < 0.095 ? 'tree' : 'crystal';
+      TD.props.push({ gx: cell.x, gy: cell.y, kind, scale: 0.8 + rnd() * 0.2 });
+    } else if (roll < 0.34) {
+      TD.props.push({ gx: cell.x, gy: cell.y, kind: 'flower', ox: (rnd() - 0.5) * 0.4, oy: (rnd() - 0.5) * 0.4 });
+    }
+  }
+}
+
+function buildStagePath() {
+  const pts = STAGE_PATHS[S.stage] || STAGE_PATHS[0];
+  const cells = [];
+  TD.pathSet.clear();
+  for (let i = 0; i < pts.length - 1; i++) {
+    let { x, y } = pts[i];
+    const tx = pts[i + 1].x, ty = pts[i + 1].y;
+    while (x !== tx || y !== ty) {
+      const k = `${x},${y}`;
+      if (!TD.pathSet.has(k)) { TD.pathSet.add(k); cells.push({ x, y }); }
+      if (x < tx) x++; else if (x > tx) x--;
+      else if (y < ty) y++; else if (y > ty) y--;
+    }
+  }
+  const last = pts[pts.length - 1];
+  TD.pathSet.add(`${last.x},${last.y}`);
+  cells.push({ x: last.x, y: last.y });
+  TD.path = cells;
+
+  S.towers = S.towers.filter(tw => !TD.pathSet.has(`${tw.gx},${tw.gy}`));
+  selPlacedIdx = -1;
+  buildStageScenery();
+}
+
+function addFloatText(x, y, text, color = '#ffe07d') {
+  if (TD.floatTexts.length > 45) TD.floatTexts.shift();
+  TD.floatTexts.push({ x, y, text, color, life: 0.8, maxLife: 0.8 });
+}
+
+function openBoonDraft() {
+  if (TD.idleWatch) {
+    // 放置観戦中は自動でランダム祝福を取得
+    const pick = BOON_POOL[Math.floor(Math.random() * BOON_POOL.length)];
+    pick.apply(S.runBoons);
+    toast(`放置観戦ボーナス: 祝福「${pick.name}」を獲得！`);
+    return;
+  }
+  const pool = [...BOON_POOL].sort(() => Math.random() - 0.5).slice(0, 3);
+  $('boonChoices').innerHTML = pool.map((b, idx) =>
+    `<button class="boon-card" data-boon="${b.id}">
+      <span class="boon-tag">${b.tag}</span>
+      <b>${b.name}</b>
+      <small>${b.desc}</small>
+    </button>`
+  ).join('');
+  $('boonModal').hidden = false;
+  SFX.play('gift');
+}
+
+function estimateWaveSeconds() {
+  const isEvent = S.eventMode >= 0;
+  const w = isEvent ? S.eventWave : S.wave;
+  const count = isEvent ? Math.min(48, 10 + Math.floor(S.maxWave * 0.55) + S.eventMode * 3) :
+    (S.abyssMode ? Math.min(24, 6 + Math.floor(w * 0.6)) : Math.min(52, 8 + Math.floor(w * 1.3)));
+  const pathLength = Math.max(1, TD.path.reduce((sum, pt, i) => {
+    if (!i) return sum;
+    const prev = TD.path[i - 1];
+    return sum + Math.hypot(pt.x - prev.x, pt.y - prev.y);
+  }, 0));
+  // 0.5秒間隔の出現時間 + 最後尾の敵が道を進む時間 + 戦闘余裕
+  const spawnSeconds = Math.max(0, count - 1) * 0.5 + 0.2;
+  const travelSeconds = pathLength / 0.95;
+  const combatBuffer = 8 + Math.min(35, w * 0.35);
+  const speedMultiplier = TD.speed || 1;
+  return Math.max(5, Math.ceil((spawnSeconds + travelSeconds + combatBuffer) / speedMultiplier));
+}
+
+function formatEta(seconds) {
+  if (!Number.isFinite(seconds)) return '計算中';
+  const m = Math.floor(seconds / 60), sec = seconds % 60;
+  return m ? `約${m}分${String(sec).padStart(2,'0')}秒` : `約${sec}秒`;
+}
+
+function startWave() {
+  if (TD.waveActive || !$('boonModal').hidden) return;
+  SFX.init();
+  BGM.startLoop();
+  TD.waveActive = true;
+  const isEvent = S.eventMode >= 0;
+  const w = isEvent ? S.eventWave : S.wave;
+  const weather = WEATHERS[TD.weatherIdx];
+  const count = isEvent ? Math.min(48, 10 + Math.floor(S.maxWave * 0.55) + S.eventMode * 3) :
+    (S.abyssMode ? Math.min(24, 6 + Math.floor(w * 0.6)) : Math.min(52, 8 + Math.floor(w * 1.3)));
+  const stageScale = Math.pow(3.6, S.stage) * (S.abyssMode ? 8.0 : 1.0);
+  const eventScale = isEvent ? (1.25 + S.eventMode * 0.35) : 1;
+  const baseHp = 24 * Math.pow(1.25, (isEvent ? S.maxWave : w) - 1) * stageScale * eventScale;
+  const bossType = BOSS_TYPES[S.stage % BOSS_TYPES.length];
+
+  TD.spawnQueue = [];
+  for (let i = 0; i < count; i++) {
+    const isBoss = isEvent ? (i === count - 1 || (i % Math.max(5, count - 1) === 0)) :
+      (S.abyssMode ? (i % 3 === 2) : ((i === count - 1) && (w % 5 === 0)));
+    const isMythic = !isBoss && !isEvent && (Math.random() < 0.005);
+    const isRare = !isBoss && !isMythic && (Math.random() < 0.18 * weather.rare);
+    const monSub = (isBoss || isMythic) ? 7 : isRare ? (4 + (i % 3)) : (i % 4);
+    const monId = (S.stage % 8) * 8 + monSub;
+    const hpMul = isBoss ? 6.5 : isMythic ? 18 : isRare ? 2.3 : 1.0;
+    TD.spawnQueue.push({
+      monId,
+      hp: baseHp * hpMul,
+      maxHp: baseHp * hpMul,
+      speed: (isBoss ? 0.72 : isMythic ? 0.88 : isRare ? 1.35 : 1.05) + Math.min(0.95, w * 0.012),
+      armor: isBoss || isMythic ? 0.35 : (S.stage >= 2 && (monSub % 4 === 1) ? 0.22 : 0),
+      isBoss,
+      bossName: isBoss ? bossType.name : '',
+      bossMaterial: isBoss ? bossType.id : '',
+      isRare,
+      isMythic,
+      rewardBase: Math.max(2, Math.floor((3 + (isEvent ? S.maxWave : w) * 1.6) * Math.pow(2.6, S.stage) * weather.mul * (S.abyssMode ? 2.5 : 1.0) * (isEvent ? 2.5 + S.eventMode : 1) * (isMythic ? 30 : 1)))
+    });
+  }
+  TD.spawnTimer = 0.2;
+  if (!isEvent && !S.abyssMode && w % 5 === 0) toast(`⚠ BOSS出現！ ${bossType.name}`, 3600);
+  SFX.play('wave');
+}
+
+function idleAutoDeploy() {
+  if (S.towers.length < 18) {
+    for (let t = 15; t >= 0; t--) {
+      const rIdx = cresOf(t);
+      const cost = towerCost(t, 0);
+      if (S.res[rIdx] >= cost * 1.35) {
+        const candidates = [];
+        for (let y = 0; y < TD.rows; y++) {
+          for (let x = 0; x < TD.cols; x++) {
+            if (!TD.pathSet.has(`${x},${y}`) && !S.towers.some(tw => tw.gx === x && tw.gy === y)) {
+              candidates.push({ x, y });
+            }
+          }
+        }
+        if (candidates.length > 0) {
+          const spot = candidates[Math.floor(Math.random() * candidates.length)];
+          S.res[rIdx] -= cost;
+          S.towers.push({ type: t, gx: spot.x, gy: spot.y, lv: 1, cd: 0, atkAnim: 0 });
+          addFloatText(spot.x + 0.5, spot.y + 0.3, `配置:${WN[t]}`, '#6be696');
+          break;
+        }
+      }
+    }
+  }
+  for (const tw of S.towers) {
+    const rIdx = cresOf(tw.type);
+    const cost = towerCost(tw.type, tw.lv);
+    if (S.res[rIdx] >= cost * 1.2) {
+      S.res[rIdx] -= cost;
+      tw.lv++;
+      break;
+    }
+  }
+}
+
+function updateTD(rawDt) {
+  const effectiveSpeed = TD.idleWatch ? Math.max(TD.speed, 2) : TD.speed;
+  const dt = rawDt * effectiveSpeed;
+  TD.animTime += rawDt;
+  if (TD.shakeTime > 0) TD.shakeTime = Math.max(0, TD.shakeTime - rawDt);
+  if (TD.shootSoundCd > 0) TD.shootSoundCd -= rawDt;
+  if (TD.killSoundCd > 0) TD.killSoundCd -= rawDt;
+  if (TD.critSoundCd > 0) TD.critSoundCd -= rawDt;
+  if (TD.meteorCd > 0) TD.meteorCd = Math.max(0, TD.meteorCd - rawDt);
+
+  if (TD.comboTimer > 0) {
+    TD.comboTimer -= rawDt;
+    if (TD.comboTimer <= 0) TD.combo = 0;
+  }
+
+  /* フィーバーゲージ減衰 */
+  if (TD.feverActive) {
+    TD.feverTimer -= rawDt;
+    TD.fever = Math.max(0, (TD.feverTimer / 12) * 100);
+    if (TD.feverTimer <= 0) {
+      TD.feverActive = false;
+      TD.fever = 0;
+      toast('FEVERタイム終了！');
+    }
+  }
+
+  /* クリック可能な幸運の流れ星スポーン */
+  if (Math.random() < rawDt * 0.14 && TD.shootingStars.length < 2) {
+    TD.shootingStars.push({
+      x: 1.5 + Math.random() * 9,
+      y: 1.0 + Math.random() * 5,
+      vx: (Math.random() < 0.5 ? 1 : -1) * 0.65,
+      vy: 0.35,
+      life: 6.5
+    });
+  }
+  for (let i = TD.shootingStars.length - 1; i >= 0; i--) {
+    const st = TD.shootingStars[i];
+    st.x += st.vx * rawDt;
+    st.y += st.vy * rawDt;
+    st.life -= rawDt;
+    if (st.life <= 0) TD.shootingStars.splice(i, 1);
+  }
+
+  TD.weatherTimer -= rawDt;
+  if (TD.weatherTimer <= 0) {
+    TD.weatherIdx = (TD.weatherIdx + 1) % WEATHERS.length;
+    TD.weatherTimer = 90;
+    toast(`天候変化: ${WEATHERS[TD.weatherIdx].name}`);
+  }
+
+  if (TD.idleWatch) {
+    idleAutoDeploy();
+    if (!TD.waveActive && $('boonModal').hidden) startWave();
+  } else if (!TD.waveActive && TD.autoWave && $('boonModal').hidden) {
+    startWave();
+  }
+
+  if (TD.waveActive && TD.spawnQueue.length > 0) {
+    TD.spawnTimer -= dt;
+    if (TD.spawnTimer <= 0) {
+      const next = TD.spawnQueue.shift();
+      const start = TD.path[0];
+      TD.enemies.push({
+        ...next,
+        pathIdx: 0,
+        x: start.x + 0.5,
+        y: start.y + 0.5,
+        slowTimer: 0,
+        burnTimer: 0,
+        burnDmg: 0,
+        hitFlash: 0
+      });
+      TD.spawnTimer = 0.5;
+    }
+  }
+
+  for (let i = TD.enemies.length - 1; i >= 0; i--) {
+    const e = TD.enemies[i];
+    if (e.hitFlash > 0) e.hitFlash -= dt;
+    if (e.slowTimer > 0) e.slowTimer -= dt;
+    if (e.burnTimer > 0) {
+      e.burnTimer -= dt;
+      e.hp -= e.burnDmg * dt;
+    }
+
+    const spd = e.speed * (e.slowTimer > 0 ? 0.52 : 1.0);
+    const targetNode = TD.path[e.pathIdx + 1];
+    if (!targetNode) {
+      TD.enemies.splice(i, 1);
+      S.life = Math.max(0, S.life - (e.isBoss ? 5 : 1));
+      TD.shakeTime = 0.25;
+      SFX.play('hurt');
+      if (S.life <= 0) {
+        TD.enemies = [];
+        TD.spawnQueue = [];
+        TD.waveActive = false;
+        S.life = S.maxLife;
+        if (S.eventMode >= 0) { S.eventMode = -1; S.eventWave = 1; toast('イベント失敗！通常防衛戦に戻ります。'); }
+        else { S.wave = Math.max(1, S.wave - 1); toast('防衛ライン突破！1WAVE戻って立て直します。'); }
+      }
+      continue;
+    }
+
+    const tx = targetNode.x + 0.5, ty = targetNode.y + 0.5;
+    const dx = tx - e.x, dy = ty - e.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist <= spd * dt) {
+      e.x = tx; e.y = ty; e.pathIdx++;
+    } else {
+      e.x += (dx / dist) * spd * dt;
+      e.y += (dy / dist) * spd * dt;
+    }
+
+    if (e.hp <= 0) {
+      onEnemyKilled(e);
+      TD.enemies.splice(i, 1);
+    }
+  }
+
+  if (TD.waveActive && TD.spawnQueue.length === 0 && TD.enemies.length === 0) {
+    TD.waveActive = false;
+    SFX.play('clear');
+    const boonSoul = 1 + ((S.runBoons && S.runBoons.soul) || 0);
+    const soulMult = (1 + 0.25 * sl('souls')) * (1 + getRelicBonus('soul') / 100) * (1 + 0.20 * cl('capricorn')) * boonSoul;
+    const clearSouls = (2 + Math.floor(S.wave * 0.4)) * soulMult;
+    S.souls += clearSouls;
+    const clearedEvent = S.eventMode >= 0;
+    if (clearedEvent) {
+      const eventIndex = S.eventMode;
+      const eventReward = Math.max(5, Math.floor(S.maxWave * (eventIndex + 1) * 0.8));
+      S.souls += eventReward * 3;
+      S.crystals += eventReward;
+      if (S.eventWave >= 3) {
+        const rareRewardByEvent = [0, 1, 2];
+        const rareRewardId = rareRewardByEvent[eventIndex];
+        S.eventClears[eventIndex] = true;
+        let rewardText = '';
+        if (!S.rareOwned[rareRewardId]) {
+          S.rareOwned[rareRewardId] = true;
+          rewardText = ` レアキャラ「${RARE_TOWERS[rareRewardId].name}」を獲得！`;
+        } else {
+          rewardText = '（このイベントのレアキャラは獲得済み）';
+        }
+        if (S.eventClears.every(Boolean) && !S.rareOwned[3]) {
+          S.rareOwned[3] = true;
+          rewardText += ` さらに全イベント制覇報酬「${RARE_TOWERS[3].name}」を獲得！！`;
+        }
+        toast(`イベント制覇！${rewardText} 魂 +${fmt(eventReward * 3)} / 星屑結晶 +${fmt(eventReward)}！`);
+        S.eventMode = -1;
+        S.eventWave = 1;
+        save();
+        $('towerDeck').innerHTML = '';
+        buildUI();
+      } else {
+        S.eventWave++;
+        toast(`イベントWAVE ${S.eventWave - 1}突破！ 次の強敵が現れる！`);
+      }
+    } else if (S.abyssMode) {
+      const crys = Math.max(1, Math.floor((1 + S.wave * 0.35) * (1 + 0.15 * cl('virgo'))));
+      S.crystals += crys;
+      if (S.wave > S.abyssRecord) S.abyssRecord = S.wave;
+      toast(`深淵Wave ${S.wave} 突破！ 星屑結晶 +${fmt(crys)} / 魂 +${fmt(clearSouls)}`);
+    } else {
+      toast(`WAVE ${S.wave} クリア！ 魂 +${fmt(clearSouls)}`);
+    }
+
+    if (!clearedEvent) {
+      const clearedWave = S.wave;
+      S.wave++;
+      if (S.wave > S.maxWave) {
+        S.maxWave = S.wave;
+        S.stageUnlocked = Math.max(S.stageUnlocked || 0, STAGE_UNLOCK_WAVES.reduce((best, req, i) => S.maxWave >= req ? i : best, 0));
+        $('towerDeck').innerHTML = '';
+        buildUI();
+      }
+      if (clearedWave % 3 === 0) openBoonDraft();
+    }
+  }
+
+  const boonSpd = 1 + ((S.runBoons && S.runBoons.spd) || 0);
+  const feverSpd = TD.feverActive ? 1.5 : 1.0;
+  const globalSpdBuff = (1 + getRelicBonus('spd') / 100 + 0.04 * cl('gemini')) * boonSpd * feverSpd;
+
+  for (const tw of S.towers) {
+    const spec = TOWER_SPEC[tw.type];
+    let speedBuff = globalSpdBuff;
+    let powerBuff = 1.0;
+    for (const other of S.towers) {
+      if (other.type === 9) {
+        const d = Math.hypot(other.gx - tw.gx, other.gy - tw.gy);
+        if (d <= TOWER_SPEC[9].range) {
+          speedBuff *= 1.25;
+          powerBuff *= 1.25;
+        }
+      }
+    }
+
+    tw.cd = (tw.cd || 0) - dt * speedBuff;
+    if (tw.atkAnim > 0) tw.atkAnim = Math.max(0, tw.atkAnim - dt * 4);
+    if (tw.cd > 0) continue;
+
+    let best = null, bestProg = -1;
+    const cx = tw.gx + 0.5, cy = tw.gy + 0.5;
+    for (const e of TD.enemies) {
+      const d = Math.hypot(e.x - cx, e.y - cy);
+      if (d <= spec.range && e.pathIdx > bestProg) {
+        best = e; bestProg = e.pathIdx;
+      }
+    }
+    if (!best) continue;
+
+    tw.cd = spec.cd / Math.max(0.1, 1 + bossGearBonus('spd') + leaderBonus('spd'));
+    tw.atkAnim = 1.0;
+    tw.lastTx = best.x;
+    tw.lastTy = best.y;
+    const dmg = getTowerDmg(tw) * powerBuff;
+
+    if (spec.type === 'beam' || spec.type === 'genesis_laser') {
+      applyProjectileHit({ spec, dmg, tx: best.x, ty: best.y, target: best });
+      TD.beams.push({ x1: cx, y1: cy, x2: best.x, y2: best.y, color: spec.color, life: 0.16, wide: spec.type === 'genesis_laser' });
+      if (TD.shootSoundCd <= 0) { SFX.play('laser'); TD.shootSoundCd = 0.09; }
+    } else if (spec.type === 'chain' || spec.type === 'tide' || spec.type === 'chrono') {
+      let cur = best;
+      const hitSet = new Set([cur]);
+      applyProjectileHit({ spec, dmg, tx: cur.x, ty: cur.y, target: cur });
+      TD.beams.push({ x1: cx, y1: cy, x2: cur.x, y2: cur.y, color: spec.color, life: 0.15, wide: false });
+      for (let c = 1; c < (spec.chain || 3); c++) {
+        let nxt = null, nd = 2.6;
+        for (const cand of TD.enemies) {
+          if (hitSet.has(cand)) continue;
+          const dist = Math.hypot(cand.x - cur.x, cand.y - cur.y);
+          if (dist < nd) { nd = dist; nxt = cand; }
+        }
+        if (!nxt) break;
+        hitSet.add(nxt);
+        applyProjectileHit({ spec, dmg: dmg * 0.78, tx: nxt.x, ty: nxt.y, target: nxt });
+        TD.beams.push({ x1: cur.x, y1: cur.y, x2: nxt.x, y2: nxt.y, color: spec.color, life: 0.15, wide: false });
+        cur = nxt;
+      }
+      if (TD.shootSoundCd <= 0) { SFX.play('laser'); TD.shootSoundCd = 0.09; }
+    } else if (spec.type === 'slash' || spec.type === 'buff') {
+      applyProjectileHit({ spec, dmg, tx: best.x, ty: best.y, target: best });
+      TD.shockwaves.push({ x: cx, y: cy, maxR: spec.range, life: 0.22, maxLife: 0.22, color: spec.color });
+      if (TD.shootSoundCd <= 0) { SFX.play('shoot'); TD.shootSoundCd = 0.08; }
+    } else {
+      TD.projectiles.push({
+        x: cx, y: cy,
+        tx: best.x, ty: best.y,
+        target: best,
+        dmg, spec,
+        spd: spec.projSpd || 8.0
+      });
+      if (TD.shootSoundCd <= 0) { SFX.play('shoot'); TD.shootSoundCd = 0.08; }
+    }
+  }
+
+  for (let i = TD.projectiles.length - 1; i >= 0; i--) {
+    const p = TD.projectiles[i];
+    if (p.target && p.target.hp > 0) { p.tx = p.target.x; p.ty = p.target.y; }
+    const dx = p.tx - p.x, dy = p.ty - p.y;
+    const d = Math.hypot(dx, dy);
+    if (d <= p.spd * dt) {
+      applyProjectileHit(p);
+      TD.projectiles.splice(i, 1);
+    } else {
+      p.x += (dx / d) * p.spd * dt;
+      p.y += (dy / d) * p.spd * dt;
+    }
+  }
+
+  for (let i = TD.beams.length - 1; i >= 0; i--) {
+    TD.beams[i].life -= dt;
+    if (TD.beams[i].life <= 0) TD.beams.splice(i, 1);
+  }
+  for (let i = TD.shockwaves.length - 1; i >= 0; i--) {
+    TD.shockwaves[i].life -= dt;
+    if (TD.shockwaves[i].life <= 0) TD.shockwaves.splice(i, 1);
+  }
+  for (let i = TD.particles.length - 1; i >= 0; i--) {
+    const pt = TD.particles[i];
+    pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.life -= dt;
+    if (pt.life <= 0) TD.particles.splice(i, 1);
+  }
+  for (let i = TD.floatTexts.length - 1; i >= 0; i--) {
+    const ft = TD.floatTexts[i];
+    ft.y -= 0.7 * dt;
+    ft.life -= dt;
+    if (ft.life <= 0) TD.floatTexts.splice(i, 1);
+  }
+}
+
+function applyProjectileHit(p) {
+  const { spec, dmg, tx, ty } = p;
+  spawnParticles(tx, ty, spec.color, 7);
+
+  const isArea = ['splash', 'burn', 'meteor', 'slash', 'dragon', 'void', 'genesis_laser'].includes(spec.type);
+  if (isArea) {
+    const rad = spec.radius || 1.2;
+    TD.shockwaves.push({ x: tx, y: ty, maxR: rad, life: 0.25, maxLife: 0.25, color: spec.color });
+    if (spec.type === 'meteor' || spec.type === 'genesis_laser') {
+      TD.shakeTime = 0.14;
+      SFX.play('boom');
+    }
+  }
+
+  const boonCrit = (S.runBoons && S.runBoons.crit) || 0;
+  const critChance = (getRelicBonus('crit') + cl('sagittarius') * 1.5 + boonCrit) / 100;
+  const bossBonus = 1 + (getRelicBonus('boss') + cl('leo') * 25) / 100;
+  const statusBonus = 1 + 0.20 * cl('scorpio');
+
+  const dealDamage = (enemy, rawDmg) => {
+    const isCrit = Math.random() < critChance;
+    const critMult = isCrit ? 2.5 : 1.0;
+    const bMult = (enemy.isBoss || S.abyssMode) ? bossBonus : 1.0;
+    const armorMult = spec.type === 'heavy' ? 1.45 : (1 - enemy.armor);
+    const finalDmg = rawDmg * critMult * bMult * Math.max(0.2, armorMult);
+    enemy.hp -= finalDmg;
+    enemy.hitFlash = isCrit ? 0.22 : 0.14;
+    if (isCrit) {
+      addFloatText(enemy.x, enemy.y - 0.3, `CRIT ${fmt(finalDmg)}!`, '#ff85c0');
+      if (TD.critSoundCd <= 0) { SFX.play('crit'); TD.critSoundCd = 0.11; }
+    } else if (Math.random() < 0.35) {
+      addFloatText(enemy.x, enemy.y - 0.25, fmt(finalDmg), '#ffffff');
+    }
+    if (spec.slow) enemy.slowTimer = 2.6 * statusBonus;
+    if (spec.burn) {
+      enemy.burnTimer = 3.2 * statusBonus;
+      enemy.burnDmg = rawDmg * spec.burn * statusBonus;
+    }
+  };
+
+  if (isArea) {
+    const rad = spec.radius || 1.2;
+    for (const e of TD.enemies) {
+      if (Math.hypot(e.x - tx, e.y - ty) <= rad) dealDamage(e, dmg);
+    }
+  } else if (p.target && p.target.hp > 0) {
+    dealDamage(p.target, dmg);
+  }
+}
+
+function onEnemyKilled(e) {
+  spawnParticles(e.x, e.y, '#ffd98a', e.isBoss ? 20 : 10);
+  TD.shockwaves.push({ x: e.x, y: e.y, maxR: e.isBoss ? 1.2 : 0.55, life: 0.22, maxLife: 0.22, color: '#ffd98a' });
+  TD.combo++;
+  TD.comboTimer = 2.8;
+
+  // フィーバーゲージ上昇
+  if (!TD.feverActive) {
+    TD.fever = Math.min(100, TD.fever + (e.isBoss ? 25 : e.isRare ? 8 : 3.2));
+    if (TD.fever >= 100) {
+      TD.feverActive = true;
+      TD.feverTimer = 12;
+      TD.shakeTime = 0.22;
+      SFX.play('gift');
+      toast('FEVERタイム突入！12秒間 全攻撃速度1.5倍＆全報酬2倍！！', 3200);
+    }
+  }
+
+  if (e.isBoss) {
+    TD.shakeTime = 0.24;
+    SFX.play('boom');
+    addFloatText(e.x, e.y - 0.4, 'BOSS撃破!!', '#ffe07d');
+    if (e.bossName) addFloatText(e.x, e.y - 0.8, e.bossName, '#ffb7df');
+  } else if (TD.killSoundCd <= 0) {
+    SFX.play('kill');
+    TD.killSoundCd = 0.07;
+  }
+
+  if (e.isBoss) {
+    const key = e.bossMaterial || BOSS_TYPES[S.stage % BOSS_TYPES.length].id;
+    const qty = 1 + Math.floor((S.stage + 1) / 4) + Math.floor((S.wave || S.maxWave) / 25);
+    S.bossMaterials[key] = (S.bossMaterials[key] || 0) + qty;
+    S.bossKills = (S.bossKills || 0) + 1;
+    let rareText = '';
+    if (Math.random() < 0.18) {
+      const rareQty = 1 + Math.floor(Math.random() * 2);
+      S.bossMaterials.essence = (S.bossMaterials.essence || 0) + rareQty;
+      rareText = ` ＋希少素材「神秘の残光」×${rareQty}！`;
+    }
+    toast(`👑 ${e.bossName || 'ボス'}撃破！ ${BOSS_MATERIAL_NAMES[key]} ×${qty} 獲得！${rareText}`, 4600);
+    updateBossLootUI();
+  }
+
+  const resIdx = S.stage % 8;
+  const comboBonus = 1 + Math.min(0.5, TD.combo * 0.01);
+  const gain = e.rewardBase * GM * zoneMon(resIdx) * comboBonus;
+  S.res[resIdx] += gain;
+  S.tot[resIdx] += gain;
+
+  if (e.isMythic) {
+    const unowned = RARE_TOWERS.filter(r => !S.rareOwned[r.id]);
+    let rewardText = '';
+    if (unowned.length) {
+      const found = unowned[Math.floor(Math.random() * unowned.length)];
+      S.rareOwned[found.id] = true;
+      rewardText = `レアキャラ「${found.name}」を獲得！`;
+    } else {
+      rewardText = 'レアキャラは全員仲間になっている！';
+    }
+    // 次の強化に必要な現在エリア素材を基準に、足りない分を大きく補給。
+    const need = Math.max(500, WB[Math.min(15, S.stage + 1)] * 2.5);
+    const bonus = Math.max(500, Math.min(need, need - S.res[resIdx] * 0.35));
+    S.res[resIdx] += bonus;
+    S.tot[resIdx] += bonus;
+    spawnParticles(e.x, e.y, '#ffe07d', 36);
+    toast(`🌟 0.5%の幻影魔物を撃破！ ${rewardText} ${RN[resIdx]} +${fmt(bonus)}！`, 5200);
+    $('towerDeck').innerHTML = '';
+    buildUI();
+  }
+
+  const boonSoul = 1 + ((S.runBoons && S.runBoons.soul) || 0);
+  const soulMult = (1 + 0.25 * sl('souls')) * (1 + getRelicBonus('soul') / 100) * (1 + 0.20 * cl('capricorn')) * boonSoul;
+  if (e.isRare || e.isBoss || e.isMythic) {
+    const soulGain = (e.isBoss ? 6 : e.isMythic ? 25 : 2.5) * soulMult;
+    S.souls += soulGain;
+    S.sp[e.monId] = (S.sp[e.monId] || 0) + (e.isBoss ? 3 : 1);
+    monDirty = true;
+
+    const dropRate = (e.isBoss ? 0.35 : 0.08) * (1 + 0.08 * cl('aquarius')) * (S.abyssMode ? 1.8 : 1.0);
+    if (Math.random() < dropRate) {
+      generateRelicDrop(S.stage + 1 + Math.floor(S.wave / 5));
+    }
+  } else if (Math.random() < 0.28) {
+    S.souls += 0.6 * soulMult;
+  }
+}
+
+function spawnParticles(x, y, color, count) {
+  for (let i = 0; i < count; i++) {
+    const ang = Math.random() * Math.PI * 2;
+    const spd = 0.8 + Math.random() * 2.5;
+    TD.particles.push({
+      x, y,
+      vx: Math.cos(ang) * spd,
+      vy: Math.sin(ang) * spd,
+      color,
+      life: 0.25 + Math.random() * 0.25,
+      maxLife: 0.5
+    });
+  }
+}
+
+function generateRelicDrop(powerTier) {
+  const rar = rollRarity([50, 28, 14, 6, 2], luck());
+  const statCount = Math.min(3, 1 + Math.floor(rar / 2));
+  const stats = [];
+  const used = new Set();
+  for (let i = 0; i < statCount; i++) {
+    let st;
+    do { st = RELIC_STATS[Math.floor(Math.random() * RELIC_STATS.length)]; } while (used.has(st.key));
+    used.add(st.key);
+    const scale = (1 + rar * 0.45) * (1 + powerTier * 0.08);
+    const val = Math.round((st.min + Math.random() * (st.max - st.min)) * scale);
+    stats.push({ key: st.key, label: st.label, unit: st.unit, val });
+  }
+  const name = `${RELIC_PREFIX[Math.floor(Math.random() * RELIC_PREFIX.length)]}${RELIC_NAMES[Math.floor(Math.random() * RELIC_NAMES.length)]}`;
+  const relic = { id: Date.now() + Math.random(), name, rar, tier: powerTier, stats };
+  if (S.relics.length >= 30) {
+    const crys = (rar + 1) * 3 * (1 + 0.15 * cl('virgo'));
+    S.crystals += Math.floor(crys);
+    toast(`遺物バッグ満杯のため自動分解: 星屑結晶 +${Math.floor(crys)}`);
+  } else {
+    S.relics.push(relic);
+    SFX.play('gift');
+    toast(`遺物ドロップ！ [${GRN[rar]}] ${name}`);
+  }
+}
+
+function equipRelic(bagIdx) {
+  const rel = S.relics[bagIdx];
+  if (!rel) return;
+  let slot = S.eqRelics.findIndex(x => x === null);
+  if (slot === -1) slot = 0;
+  const old = S.eqRelics[slot];
+  S.eqRelics[slot] = rel;
+  S.relics.splice(bagIdx, 1);
+  if (old) S.relics.push(old);
+  SFX.play('build');
+  compute();
+}
+
+function unequipRelic(slot) {
+  const rel = S.eqRelics[slot];
+  if (!rel || S.relics.length >= 30) return;
+  S.eqRelics[slot] = null;
+  S.relics.push(rel);
+  compute();
+}
+
+function salvageRelic(bagIdx) {
+  const rel = S.relics[bagIdx];
+  if (!rel) return;
+  const crys = Math.max(1, Math.floor((rel.rar + 1) * 3 * (1 + 0.15 * cl('virgo'))));
+  S.crystals += crys;
+  S.relics.splice(bagIdx, 1);
+  SFX.play('kill');
+  toast(`遺物を分解: 星屑結晶 +${crys}`);
+}
+
+function buyConstellation(id) {
+  const c = CONSTELLATIONS.find(x => x.id === id);
+  if (!c) return;
+  const lv = cl(id);
+  if (lv >= c.max) return;
+  const cost = Math.ceil(c.b * Math.pow(c.g, lv));
+  if (S.crystals < cost) return;
+  S.crystals -= cost;
+  S.starsNode[id] = lv + 1;
+  SFX.play('build');
+  compute();
+}
+
+/* =====================================================================
+   6. 豊かな背景・木・家・小道・拠点コア＆キャラクター描画処理
+   ===================================================================== */
+function drawSceneryProp(ctx, p, cw, ch, stageHue) {
+  const occupied = S.towers.some(tw => tw.gx === p.gx && tw.gy === p.gy);
+  if (occupied && p.kind !== 'flower') return;
+
+  const cx = (p.gx + 0.5) * cw;
+  const cy = (p.gy + 0.5) * ch;
+
+  if (p.kind === 'flower') {
+    const fx = cx + p.ox * cw;
+    const fy = cy + p.oy * ch;
+    ctx.fillStyle = `hsl(${(stageHue + 45) % 360}, 85%, 74%)`;
+    ctx.beginPath(); ctx.arc(fx, fy, 3.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff59d';
+    ctx.beginPath(); ctx.arc(fx + 5, fy - 3, 2.4, 0, Math.PI * 2); ctx.fill();
+    return;
+  }
+
+  const sc = (p.scale || 1) * Math.min(cw, ch) * 0.014;
+  ctx.save();
+  ctx.translate(cx, cy + ch * 0.12);
+  ctx.scale(sc, sc);
+
+  ctx.fillStyle = 'rgba(5, 7, 18, 0.38)';
+  ctx.beginPath();
+  ctx.ellipse(0, 12, 22, 8, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (p.kind === 'tree') {
+    ctx.fillStyle = '#6d452a';
+    roundRectPath(ctx, -5, -4, 10, 18, 3);
+    ctx.fill();
+    const leafCol1 = `hsl(${stageHue}, 52%, 28%)`;
+    const leafCol2 = `hsl(${stageHue}, 60%, 38%)`;
+    const leafCol3 = `hsl(${(stageHue + 18) % 360}, 70%, 50%)`;
+    ctx.fillStyle = leafCol1;
+    ctx.beginPath(); ctx.arc(0, -10, 19, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = leafCol2;
+    ctx.beginPath(); ctx.arc(-6, -16, 14, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(7, -15, 13, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = leafCol3;
+    ctx.beginPath(); ctx.arc(0, -22, 12, 0, Math.PI * 2); ctx.fill();
+  } else if (p.kind === 'house') {
+    ctx.fillStyle = '#e6dcc8';
+    ctx.strokeStyle = '#18142b';
+    ctx.lineWidth = 2;
+    roundRectPath(ctx, -16, -8, 32, 22, 4);
+    ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = `hsl(${(stageHue + 200) % 360}, 65%, 45%)`;
+    ctx.beginPath();
+    ctx.moveTo(-21, -7);
+    ctx.lineTo(0, -25);
+    ctx.lineTo(21, -7);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = '#7c5338';
+    ctx.fillRect(9, -22, 6, 10);
+    const puff = Math.sin(TD.animTime * 2 + p.gx) * 3;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+    ctx.beginPath(); ctx.arc(12 + puff, -28, 3.5, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = '#6d452a';
+    roundRectPath(ctx, -3, 1, 7, 13, 2); ctx.fill();
+    ctx.fillStyle = '#ffe07d';
+    roundRectPath(ctx, -12, -2, 6, 6, 1.5); ctx.fill();
+    roundRectPath(ctx, 7, -2, 6, 6, 1.5); ctx.fill();
+  } else if (p.kind === 'crystal') {
+    ctx.fillStyle = `hsl(${(stageHue + 140) % 360}, 85%, 65%)`;
+    ctx.strokeStyle = '#11142b';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(-10, 10); ctx.lineTo(-4, -14); ctx.lineTo(3, 10); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = `hsl(${(stageHue + 165) % 360}, 92%, 78%)`;
+    ctx.beginPath();
+    ctx.moveTo(0, 11); ctx.lineTo(7, -18); ctx.lineTo(13, 11); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function renderTD() {
+  const cvs = $('tdCanvas');
+  if (!cvs) return;
+  const ctx = cvs.getContext('2d');
+  const W = cvs.width, H = cvs.height;
+  const cw = W / TD.cols, ch = H / TD.rows;
+
+  ctx.save();
+  if (TD.shakeTime > 0) {
+    ctx.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 8);
+  }
+
+  const stageHue = ZH[S.stage];
+  const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+  if (S.abyssMode) {
+    bgGrad.addColorStop(0, '#140824');
+    bgGrad.addColorStop(1, '#260d3d');
+  } else {
+    bgGrad.addColorStop(0, `hsl(${stageHue}, 34%, 15%)`);
+    bgGrad.addColorStop(0.55, `hsl(${stageHue}, 32%, 20%)`);
+    bgGrad.addColorStop(1, `hsl(${(stageHue + 12) % 360}, 36%, 14%)`);
+  }
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  if (TD.feverActive) {
+    ctx.fillStyle = `rgba(255, 180, 60, ${0.08 + 0.04 * Math.sin(TD.animTime * 10)})`;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  for (const st of TD.skyStars) {
+    const twinkle = 0.25 + 0.35 * Math.sin(TD.animTime * 2.2 + st.phase);
+    ctx.fillStyle = `rgba(255, 244, 195, ${twinkle})`;
+    ctx.beginPath();
+    ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  for (let y = 0; y < TD.rows; y++) {
+    for (let x = 0; x < TD.cols; x++) {
+      if (TD.pathSet.has(`${x},${y}`)) continue;
+      const checker = (x + y) % 2 === 0;
+      ctx.fillStyle = checker ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.06)';
+      roundRectPath(ctx, x * cw + 3, y * ch + 3, cw - 6, ch - 6, 8);
+      ctx.fill();
+    }
+  }
+
+  if (TD.path.length > 0) {
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    ctx.strokeStyle = S.abyssMode ? '#1b0929' : 'rgba(10, 12, 24, 0.55)';
+    ctx.lineWidth = Math.min(cw, ch) * 0.78;
+    ctx.beginPath();
+    TD.path.forEach((pt, idx) => {
+      const px = (pt.x + 0.5) * cw, py = (pt.y + 0.5) * ch;
+      if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+
+    ctx.strokeStyle = S.abyssMode ? '#4b2369' : `hsl(${(stageHue + 35) % 360}, 28%, 34%)`;
+    ctx.lineWidth = Math.min(cw, ch) * 0.66;
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(255, 240, 200, 0.14)';
+    ctx.lineWidth = Math.min(cw, ch) * 0.24;
+    ctx.stroke();
+
+    const st = TD.path[0], gl = TD.path[TD.path.length - 1];
+    const sx = (st.x + 0.5) * cw, sy = (st.y + 0.5) * ch;
+    const gx = (gl.x + 0.5) * cw, gy = (gl.y + 0.5) * ch;
+
+    const pGrad = ctx.createRadialGradient(sx, sy, 4, sx, sy, cw * 0.38);
+    pGrad.addColorStop(0, '#ff8a8a');
+    pGrad.addColorStop(0.6, 'rgba(255, 77, 109, 0.45)');
+    pGrad.addColorStop(1, 'transparent');
+    ctx.fillStyle = pGrad;
+    ctx.beginPath(); ctx.arc(sx, sy, cw * 0.38, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 13px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('魔物ゲート', sx, sy + 4);
+
+    const pulse = 1 + 0.06 * Math.sin(TD.animTime * 4);
+    const cGrad = ctx.createRadialGradient(gx, gy, 4, gx, gy, cw * 0.44 * pulse);
+    cGrad.addColorStop(0, '#fff9c4');
+    cGrad.addColorStop(0.5, 'rgba(107, 230, 150, 0.48)');
+    cGrad.addColorStop(1, 'transparent');
+    ctx.fillStyle = cGrad;
+    ctx.beginPath(); ctx.arc(gx, gy, cw * 0.44 * pulse, 0, Math.PI * 2); ctx.fill();
+
+    // 星屑コアを「守るべき建物」として描画
+    const pulse2 = 1 + 0.035 * Math.sin(TD.animTime * 3.2);
+    ctx.save();
+    ctx.translate(gx, gy + 2);
+    ctx.scale(pulse2, pulse2);
+    // 建物の土台と階段
+    ctx.fillStyle = '#20294a';
+    ctx.strokeStyle = '#090f25';
+    ctx.lineWidth = 3;
+    roundRectPath(ctx, -cw * 0.27, 2, cw * 0.54, ch * 0.25, 7);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#8c7958';
+    ctx.fillRect(-cw * 0.32, ch * 0.20, cw * 0.64, ch * 0.075);
+    // 本体
+    const houseGrad = ctx.createLinearGradient(0, -ch * 0.34, 0, ch * 0.2);
+    houseGrad.addColorStop(0, '#fff0b0');
+    houseGrad.addColorStop(0.48, '#c8b9a0');
+    houseGrad.addColorStop(1, '#766c83');
+    ctx.fillStyle = houseGrad;
+    ctx.beginPath();
+    ctx.moveTo(-cw * 0.22, 0);
+    ctx.lineTo(-cw * 0.19, -ch * 0.24);
+    ctx.lineTo(0, -ch * 0.39);
+    ctx.lineTo(cw * 0.19, -ch * 0.24);
+    ctx.lineTo(cw * 0.22, 0);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    // 屋根
+    ctx.fillStyle = '#4e5e91';
+    ctx.beginPath();
+    ctx.moveTo(-cw * 0.27, -ch * 0.22);
+    ctx.lineTo(0, -ch * 0.48);
+    ctx.lineTo(cw * 0.27, -ch * 0.22);
+    ctx.lineTo(cw * 0.22, -ch * 0.15);
+    ctx.lineTo(0, -ch * 0.37);
+    ctx.lineTo(-cw * 0.22, -ch * 0.15);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // 中央の星屑コア
+    const coreGlow = ctx.createRadialGradient(0, -ch * 0.19, 2, 0, -ch * 0.19, cw * 0.22);
+    coreGlow.addColorStop(0, '#ffffff');
+    coreGlow.addColorStop(0.22, '#fff2a6');
+    coreGlow.addColorStop(0.62, '#75f0db');
+    coreGlow.addColorStop(1, 'rgba(75,220,255,0)');
+    ctx.fillStyle = coreGlow;
+    ctx.beginPath(); ctx.arc(0, -ch * 0.19, cw * 0.22, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff4bd';
+    ctx.strokeStyle = '#4b4a7a';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, -ch * 0.31);
+    ctx.lineTo(cw * 0.085, -ch * 0.19);
+    ctx.lineTo(0, -ch * 0.07);
+    ctx.lineTo(-cw * 0.085, -ch * 0.19);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // 窓と扉
+    ctx.fillStyle = '#6de7ff';
+    roundRectPath(ctx, -cw * 0.145, -ch * 0.08, cw * 0.07, ch * 0.085, 3); ctx.fill();
+    roundRectPath(ctx, cw * 0.075, -ch * 0.08, cw * 0.07, ch * 0.085, 3); ctx.fill();
+    ctx.fillStyle = '#483b52';
+    roundRectPath(ctx, -cw * 0.045, ch * 0.02, cw * 0.09, ch * 0.18, 4); ctx.fill();
+    ctx.restore();
+
+    // 選択中リーダーをコア建物の屋上に配置
+    const leaderArts = ['🔥','🌪️','🌳','⭐','🛡️','⚔️','🔨'];
+    const leaderMark = leaderArts[S.leaderId] || '👑';
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = `900 ${Math.max(24, Math.min(cw * 0.48, ch * 0.40))}px sans-serif`;
+    ctx.shadowColor = '#ffe58a';
+    ctx.shadowBlur = 15 + 4 * Math.sin(TD.animTime * 4);
+    ctx.fillText(leaderMark, gx, gy - ch * 0.53);
+    ctx.shadowBlur = 0;
+    ctx.font = 'bold 11px sans-serif';
+    ctx.fillStyle = '#fff0b0';
+    ctx.fillText(activeLeader().name, gx, gy - ch * 0.82);
+    ctx.restore();
+
+    ctx.fillStyle = '#ffe07d';
+    ctx.font = 'bold 13px sans-serif';
+    ctx.fillText('防衛拠点', gx, gy + ch * 0.39);
+  }
+
+  for (const prop of TD.props) {
+    drawSceneryProp(ctx, prop, cw, ch, stageHue);
+  }
+
+  for (let i = 0; i < S.towers.length; i++) {
+    const tw = S.towers[i];
+    const spec = TOWER_SPEC[tw.type];
+    const cx = (tw.gx + 0.5) * cw, cy = (tw.gy + 0.5) * ch;
+
+    if (i === selPlacedIdx) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, spec.range * cw, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 217, 138, 0.15)';
+      ctx.fill();
+      ctx.strokeStyle = '#ffd98a';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+    }
+
+    let ox = 0, oy = 0, bodyRot = 0, scaleX = 1, scaleY = 1, weaponSwing = 0;
+    const ang = tw.lastTx !== undefined
+      ? Math.atan2(tw.lastTy - (tw.gy + 0.5), tw.lastTx - (tw.gx + 0.5))
+      : 0;
+    const facing = Math.cos(ang) < -0.15 ? -1 : 1;
+
+    if (tw.atkAnim > 0) {
+      const p = 1 - tw.atkAnim;
+      if (p < 0.22) {
+        const k = p / 0.22;
+        ox = -Math.cos(ang) * 7 * k;
+        oy = -Math.sin(ang) * 7 * k + 3 * k;
+        bodyRot = -0.24 * facing * k;
+        scaleX = 1 + 0.14 * k;
+        scaleY = 1 - 0.14 * k;
+        weaponSwing = -0.6 * k;
+      } else if (p < 0.52) {
+        const k = (p - 0.22) / 0.30;
+        const ease = 1 - Math.pow(1 - k, 3);
+        ox = Math.cos(ang) * 16 * ease;
+        oy = Math.sin(ang) * 16 * ease - Math.sin(k * Math.PI) * 8;
+        bodyRot = 0.36 * facing * ease;
+        scaleX = 1 - 0.10 * ease;
+        scaleY = 1 + 0.15 * ease;
+        weaponSwing = -0.6 + 1.9 * ease;
+      } else {
+        const k = (p - 0.52) / 0.48;
+        const decay = Math.pow(1 - k, 2);
+        ox = Math.cos(ang) * 16 * decay;
+        oy = Math.sin(ang) * 16 * decay;
+        bodyRot = 0.36 * facing * decay;
+        scaleX = 1 + Math.sin(k * Math.PI) * 0.08;
+        scaleY = 1 - Math.sin(k * Math.PI) * 0.08;
+        weaponSwing = 1.3 * decay;
+      }
+    } else {
+      const idlePhase = TD.animTime * 4.2 + i * 1.1;
+      oy = Math.sin(idlePhase) * 1.8;
+      scaleX = 1 + Math.cos(idlePhase) * 0.03;
+      scaleY = 1 - Math.cos(idlePhase) * 0.03;
+    }
+
+    const spCanvas = getTowerSprite(tw.type);
+    const drawSize = Math.min(cw, ch) * 0.92;
+
+    ctx.fillStyle = 'rgba(5, 7, 18, 0.45)';
+    ctx.beginPath();
+    ctx.ellipse(cx + ox * 0.7, cy + drawSize * 0.34, drawSize * 0.30 * scaleX, drawSize * 0.10, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.save();
+    ctx.translate(cx + ox, cy + drawSize * 0.32 + oy);
+    ctx.rotate(bodyRot);
+    ctx.scale(facing * scaleX, scaleY);
+    ctx.drawImage(spCanvas, -drawSize / 2, -drawSize * 0.88, drawSize, drawSize);
+
+    if (tw.atkAnim > 0.45 && tw.atkAnim < 0.80) {
+      ctx.strokeStyle = spec.color;
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.globalAlpha = 0.85;
+      ctx.beginPath();
+      ctx.arc(drawSize * 0.18, -drawSize * 0.44, drawSize * 0.44, -0.9 + weaponSwing * 0.3, 0.75 + weaponSwing * 0.3);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+
+    ctx.fillStyle = 'rgba(10, 12, 26, 0.88)';
+    roundRectPath(ctx, cx - 23, cy + ch * 0.22, 46, 17, 8);
+    ctx.fill();
+    ctx.fillStyle = tw.lv >= 25 ? '#ffe07d' : '#ffffff';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(`Lv.${tw.lv}`, cx, cy + ch * 0.22 + 13);
+  }
+
+  const frameIdx = Math.floor(TD.animTime * 4) % 2;
+  for (const e of TD.enemies) {
+    const ex = e.x * cw, ey = e.y * ch;
+    const scale = e.isBoss || e.isMythic ? 1.32 : e.isRare ? 1.04 : 0.88;
+    const size = Math.min(cw, ch) * scale;
+
+    ctx.fillStyle = 'rgba(5, 7, 18, 0.42)';
+    ctx.beginPath();
+    ctx.ellipse(ex, ey + size * 0.36, size * 0.34, size * 0.12, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const monSpr = getMonsterSprite(e.monId);
+    ctx.drawImage(monSpr.frames[frameIdx], ex - size / 2, ey - size * 0.56, size, size);
+
+    if (e.hitFlash > 0) {
+      ctx.fillStyle = 'rgba(255,255,255,0.55)';
+      ctx.beginPath();
+      ctx.arc(ex, ey - size * 0.1, size * 0.28, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    const bw = e.isBoss || e.isMythic ? 52 : 34;
+    ctx.fillStyle = '#0b0a1c';
+    roundRectPath(ctx, ex - bw / 2 - 1, ey - size * 0.62 - 1, bw + 2, 7, 3);
+    ctx.fill();
+    ctx.fillStyle = e.isMythic ? '#ffe07d' : e.isBoss ? '#ff6bb5' : e.isRare ? '#6fe3ff' : '#7fe0a0';
+    roundRectPath(ctx, ex - bw / 2, ey - size * 0.62, bw * Math.max(0, e.hp / e.maxHp), 5, 2.5);
+    ctx.fill();
+  }
+
+  for (const b of TD.beams) {
+    ctx.strokeStyle = b.color;
+    ctx.lineWidth = b.wide ? 8 : 3.5;
+    ctx.beginPath();
+    ctx.moveTo(b.x1 * cw, b.y1 * ch);
+    ctx.lineTo(b.x2 * cw, b.y2 * ch);
+    ctx.stroke();
+  }
+
+  for (const sw of TD.shockwaves) {
+    const prog = 1 - sw.life / sw.maxLife;
+    ctx.strokeStyle = sw.color;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(sw.x * cw, sw.y * ch, sw.maxR * cw * prog, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  for (const p of TD.projectiles) {
+    ctx.fillStyle = '#0b0a1c';
+    ctx.beginPath();
+    ctx.arc(p.x * cw, p.y * ch, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = p.spec.color;
+    ctx.beginPath();
+    ctx.arc(p.x * cw, p.y * ch, 4.8, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  for (const pt of TD.particles) {
+    ctx.fillStyle = pt.color;
+    ctx.beginPath();
+    ctx.arc(pt.x * cw, pt.y * ch, 2.6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  /* クリック可能な幸運の流れ星（見つけるとついタップしたくなる） */
+  for (const st of TD.shootingStars) {
+    const sx = st.x * cw, sy = st.y * ch;
+    const glow = ctx.createRadialGradient(sx, sy, 2, sx, sy, 24);
+    glow.addColorStop(0, '#ffffff');
+    glow.addColorStop(0.4, 'rgba(255, 224, 125, 0.85)');
+    glow.addColorStop(1, 'transparent');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(sx, sy, 24, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#ffe07d';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('★流れ星!', sx, sy - 16);
+  }
+
+  for (const ft of TD.floatTexts) {
+    ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
+    ctx.fillStyle = '#070812';
+    ctx.font = 'bold 15px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(ft.text, ft.x * cw + 1.5, ft.y * ch + 1.5);
+    ctx.fillStyle = ft.color;
+    ctx.fillText(ft.text, ft.x * cw, ft.y * ch);
+  }
+  ctx.globalAlpha = 1;
+
+  ctx.restore();
+}
+
+/* =====================================================================
+   7. 工房・召喚・転生・実績・数値フォーマット
+   ===================================================================== */
+const SUF = ['','K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc'];
+function fmt(n) {
+  if (!isFinite(n)) return '∞';
+  if (n < 0) return '-' + fmt(-n);
+  if (n < 1000) return Number.isInteger(n) ? String(n) : (n < 10 ? n.toFixed(2) : n < 100 ? n.toFixed(1) : n.toFixed(0));
+  const e = Math.floor(Math.log10(n) / 3);
+  if (e < SUF.length) return (n / Math.pow(1000, e)).toFixed(2) + SUF[e];
+  return n.toExponential(2).replace('e+', 'e');
+}
+function fmtT(s) {
+  const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+  return h > 0 ? `${h}時間${m}分` : `${m}分`;
+}
+let toastT = 0;
+function toast(msg, ms) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toastT);
+  toastT = setTimeout(() => { t.hidden = true; }, ms || 2600);
+}
+const gname = (g, slot) => `${GRP[g.r]}${TP[g.t]}${SN[slot]}`;
+const lvRar = l => l < 2 ? 0 : l < 4 ? 1 : l < 8 ? 2 : l < 16 ? 3 : 4;
+
+function rollRarity(weights, L) {
+  let tot = 0;
+  const ws = weights.map((w, r) => { const v = w * Math.pow(L, r); tot += v; return v; });
+  let x = Math.random() * tot;
+  for (let r = 0; r < ws.length; r++) { x -= ws[r]; if (x <= 0) return r; }
+  return ws.length - 1;
+}
+
+const maxTier = () => { let m = 0; for (let i = 0; i < 8; i++) if (S.res[i] > 0 || S.tot[i] > 0) m = i; return m; };
+function startCraft(slot, t) {
+  if (S.craft || t > maxTier() || S.res[t] < ccost(t)) return false;
+  S.res[t] -= ccost(t);
+  S.craft = { slot, t, left: ctime(t), total: ctime(t) };
+  return true;
+}
+function finishCraft() {
+  const c = S.craft; S.craft = null; S.crafts++;
+  const g = { t: c.t, r: rollRarity(GW, luck()) }, cur = S.gear[c.slot], np = gp(g, c.slot);
+  const dustMult = 1 + 0.15 * cl('virgo');
+  if (!cur || np > gp(cur, c.slot)) {
+    if (cur) S.dust += Math.ceil(gp(cur, c.slot) * 2 * dustMult);
+    S.gear[c.slot] = g;
+    $('craftMsg').textContent = `完成: ${gname(g, c.slot)}（${GRN[g.r]}）を装備しました！`;
+    if (g.r >= 3) toast(`${GRN[g.r]}装備完成！ ${gname(g, c.slot)}`);
+  } else {
+    S.dust += Math.ceil(np * 2 * dustMult);
+    $('craftMsg').textContent = `完成: ${gname(g, c.slot)}（${GRN[g.r]}）は鍛冶粉へ変換されました。`;
+  }
+}
+function autoCraft() {
+  const t = maxTier();
+  let slot = 0, best = Infinity;
+  for (let i = 0; i < 6; i++) { const p = S.gear[i] ? gp(S.gear[i], i) : -1; if (p < best) { best = p; slot = i; } }
+  for (let tt = t; tt >= 0; tt--) if (S.res[tt] >= ccost(tt) * 2.5) return startCraft(slot, tt);
+  return false;
+}
+const enhCost = i => Math.ceil(10 * Math.pow(1.5, S.enh[i]));
+function enhance(i) {
+  const c = enhCost(i);
+  if (!S.gear[i] || S.dust < c) return;
+  S.dust -= c; S.enh[i]++;
+  SFX.play('build');
+}
+
+const pullCost = () => 5 + Math.floor(S.pulls / 40);
+function pull(n) {
+  const cost = pullCost() * n;
+  if (S.souls < cost) return;
+  S.souls -= cost;
+  lastPull = [];
+  for (let j = 0; j < n; j++) {
+    S.pc++;
+    let r = rollRarity(MW, luck());
+    if (S.pc % 10 === 0 && r < 2) r = 2;
+    const id = Math.floor(Math.random() * 64);
+    const isNew = !(S.sp[id] > 0);
+    S.sp[id] = (S.sp[id] || 0) + MP[r];
+    S.pulls++;
+    lastPull.push({ id, r, isNew });
+  }
+  monDirty = true;
+  renderResults();
+  SFX.play('build');
+  const top = lastPull.reduce((a, b) => b.r > a ? b.r : a, 0);
+  if (top >= 3) toast(`${MRN[top]}魔物を召喚しました！`);
+}
+
+function rbGain() {
+  let v = 0;
+  for (let i = 0; i < 8; i++) v += S.tot[i] * Math.pow(4, i);
+  const waveBonus = 1 + S.maxWave * 0.05;
+  const constBonus = 1 + 0.15 * cl('pisces');
+  return Math.floor(Math.pow(v / 1e8, 0.25) * waveBonus * (1 + 0.25 * dl('dstar')) * constBonus);
+}
+function ascGain() { return Math.floor(Math.sqrt(S.starsLife / 1500)); }
+function resetRun() {
+  S.res.fill(0); S.tot.fill(0); S.towers = []; S.gear = Array(6).fill(null); S.enh.fill(0);
+  S.dust = 0; S.craft = null; S.wave = 1; S.life = S.maxLife;
+  S.runBoons = { atk: 0, spd: 0, prod: 0, crit: 0, soul: 0, hp: 0 };
+  TD.enemies = []; TD.spawnQueue = []; TD.waveActive = false; selPlacedIdx = -1;
+  S.res[0] = 25 + 500 * sl('head');
+  S.taElapsed = 0;
+}
+function rebirth() {
+  const g = rbGain(); if (g < 1) return;
+  S.stars += g; S.starsLife += g; S.rebirths++;
+  resetRun(); monDirty = true; SFX.play('clear');
+  toast(`転生完了！ 星のかけら +${fmt(g)}`);
+}
+function ascend() {
+  const g = ascGain(); if (g < 1) return;
+  S.div += g; S.stars = 0; S.starsLife = 0; S.su = {};
+  resetRun(); buildShops(); SFX.play('clear');
+  toast(`昇天完了！ 神位 +${fmt(g)}`);
+}
+const shopCost = (u, l) => Math.ceil(u.b * Math.pow(u.g, l));
+function buyUp(kind, id) {
+  const list = kind === 'su' ? SU : DU;
+  const u = list.find(x => x.id === id);
+  const store = kind === 'su' ? S.su : S.du;
+  const l = store[id] || 0;
+  if (l >= u.max) return;
+  const c = shopCost(u, l);
+  if (kind === 'su') { if (S.stars < c) return; S.stars -= c; }
+  else { if (S.div < c) return; S.div -= c; }
+  store[id] = l + 1;
+  SFX.play('build');
+}
+
+const ACH = [];
+for (const w of [5, 15, 30, 50, 100, 200]) ACH.push({ id:'wv'+w, n:`WAVE ${w} に到達`, p:()=>[S.maxWave, w] });
+for (const n of [1, 5, 15, 30]) ACH.push({ id:'tw'+n, n:`採集隊タワーを${n}体配置`, p:()=>[S.towers.length, n] });
+for (const n of [10, 100, 1000]) ACH.push({ id:'cr'+n, n:`装備を${n}回クラフト`, p:()=>[S.crafts, n] });
+for (const n of [10, 100, 1000]) ACH.push({ id:'pl'+n, n:`魔物召喚を${n}回実行`, p:()=>[S.pulls, n] });
+for (const n of [16, 32, 48, 64]) ACH.push({ id:'sp'+n, n:`魔物図鑑を${n}種発見`, p:()=>[discovered(), n] });
+for (const n of [1, 5, 25, 100]) ACH.push({ id:'rb'+n, n:`転生を${n}回達成`, p:()=>[S.rebirths, n] });
+for (const n of [10, 100, 500, 1000]) ACH.push({ id:'hr'+n, n:n===1000?'1000時間の星屑守護者':`累計${n}時間プレイ`, p:()=>[S.play/3600, n] });
+
+function checkAch() {
+  for (const a of ACH) {
+    if (S.ach[a.id]) continue;
+    const [c, t] = a.p();
+    if (c >= t) {
+      S.ach[a.id] = 1;
+      SFX.play('gift');
+      toast(`実績達成: ${a.n}（全攻撃＆生産 +2%）`);
+    }
+  }
+}
+
+function tick(dt) {
+  compute();
+  for (let i = 0; i < 8; i++) {
+    const g = R[i] * dt;
+    S.res[i] += g;
+    S.tot[i] += g;
+  }
+  S.souls += soulRate * dt;
+  S.play += dt;
+  S.taElapsed = (S.taElapsed || 0) + dt;
+  checkTimeAttackMissions();
+
+  let rem = dt * craftSpeed(), guard = 0;
+  while (guard++ < 300) {
+    if (!S.craft) { if (S.auto.craft && sl('acraft') && autoCraft()) continue; break; }
+    if (S.craft.left > rem) { S.craft.left -= rem; break; }
+    rem -= S.craft.left; finishCraft();
+  }
+
+  if (TD.autoUp && sl('auto') && S.towers.length > 0) {
+    for (const tw of S.towers) {
+      const rIdx = cresOf(tw.type);
+      const cost = towerCost(tw.type, tw.lv);
+      if (S.res[rIdx] >= cost) { S.res[rIdx] -= cost; tw.lv++; break; }
+    }
+  }
+
+  accAch += dt;
+  if (accAch >= 1) { accAch = 0; checkAch(); }
+}
+
+
+function formatSecClock(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60), r = s % 60;
+  return `${m}分${String(r).padStart(2, '0')}秒`;
+}
+
+function checkTimeAttackMissions() {
+  if (!S || !Array.isArray(S.taCleared)) return;
+  let unlockedAny = false;
+  for (const m of TIME_ATTACK_MISSIONS) {
+    if (S.taCleared[m.id]) continue;
+    if (S.maxWave >= m.targetWave && (S.taElapsed || 0) <= m.timeLimit) {
+      S.taCleared[m.id] = true;
+      S.rareOwned[m.rareId] = true;
+      unlockedAny = true;
+      SFX.play('gift');
+      toast(`⏱️ タイムアタック達成！「${m.title}」クリアで限定キャラ【${m.rewardName}】を獲得！`, 5500);
+    }
+  }
+  if (unlockedAny) {
+    save();
+    $('towerDeck').innerHTML = '';
+    buildUI();
+  }
+}
+
+function renderTimeAttackUI() {
+  const timerEl = $('taTimerBadge');
+  const listEl = $('taMissionList');
+  if (!timerEl || !listEl) return;
+  const elapsed = S.taElapsed || 0;
+  timerEl.textContent = `現在タイム: ${formatSecClock(elapsed)}`;
+  listEl.innerHTML = TIME_ATTACK_MISSIONS.map(m => {
+    const done = !!S.taCleared[m.id];
+    const rem = m.timeLimit - elapsed;
+    const failed = !done && rem <= 0;
+    const statusTxt = done
+      ? '✅ 達成済・キャラ配布済！'
+      : failed
+        ? '⌛ 時間切れ（TA再挑戦で再チャレンジ可）'
+        : `残り ${formatSecClock(rem)}（現在 WAVE ${S.maxWave}/${m.targetWave}）`;
+    return `<div class="ta-card ${done ? 'is-done' : ''}">
+      <b>${m.title}（${m.desc}）</b>
+      <span style="color:#6be696;font-weight:700">報酬: ${m.rewardName}</span>
+      <small style="color:${done ? '#6be696' : failed ? '#ff9999' : '#cbd2f0'}">${statusTxt}</small>
+    </div>`;
+  }).join('');
+}
+
+function updateMissionAndBadges() {
+  const mis = getCurrentMission();
+  const [cur, tgt] = mis.prog();
+  const done = cur >= tgt;
+  $('missionTxt').textContent = `${mis.text}（${Math.min(cur, tgt)} / ${tgt}）`;
+  $('claimMissionBtn').hidden = !done;
+
+  // 各タブの通知ドット（やり込み要素の気づきを促す）
+  $('bdForge').hidden = !(!S.craft && S.res[0] >= ccost(0));
+  $('bdRelic').hidden = !(S.crystals >= 5 || S.relics.length > 0 && S.eqRelics.includes(null));
+  $('bdSummon').hidden = !(S.souls >= pullCost());
+  $('bdPrestige').hidden = !(rbGain() >= 1);
+}
+
+/* =====================================================================
+   8. UI構築＆更新
+   ===================================================================== */
+function updateEventInfo() {
+  const target = Math.max(1, S.maxWave);
+  const names = ['星喰い祭','深淵の行軍','創世決戦'];
+  const rewards = ['星喰いの隕石術師','天啓の星詠み','深淵の虚空王'];
+  const progress = S.eventClears.filter(Boolean).length;
+  $('eventInfo').textContent = S.eventMode >= 0
+    ? `${names[S.eventMode]}：WAVE ${S.eventWave}/3（最高WAVE ${target} 相当の敵）／報酬：${rewards[S.eventMode]}`
+    : `最高WAVE ${target} 相当の敵と3連戦。各イベント制覇で報酬獲得！通常戦では0.5%の確率で幻影魔物も出現！（イベント制覇 ${progress}/3。全制覇で創世の審判者！）`;
+  document.querySelectorAll('[data-event]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.event === S.eventMode)));
+}
+function buildUI() {
+  $('resbar').innerHTML = RN.map((n, i) =>
+    `<div class="chip" id="rc${i}">
+      ${resIconHtml(i, true)}
+      <div class="res-meta">
+        <span class="res-name">${n}</span>
+        <b id="rv${i}">0</b>
+        <small id="rr${i}"></small>
+      </div>
+    </div>`
+  ).join('');
+
+  const stageArt = ['🌲','⛰️','❄️','🌋','🏜️','🌊','🌌','🏰','🌙','⚡','🪐','🦴','🌸','🔥','🌀','👑'];
+  const stageMood = ['緑深き森','古代鉱山','氷結の峡谷','灼熱の火口','砂塵の荒野','星降る海域','星影の平原','忘却の城塞','月光の聖域','雷鳴の高原','天体観測所','竜骨の谷','幻花の庭園','紅蓮の戦場','虚空の裂け目','星屑の王座'];
+  $('stageSel').innerHTML = ZN.map((n, i) => {
+    const unlocked = i <= S.stageUnlocked;
+    const active = i === S.stage;
+    return `<button class="stage-card ${active?'is-current':''} ${unlocked?'is-open':'is-locked'}" data-stage="${i}" ${unlocked ? '' : 'disabled'} aria-pressed="${active}" title="${unlocked ? '開放済み' : `最高WAVE ${STAGE_UNLOCK_WAVES[i]} で開放`}">
+      <span class="stage-art">${unlocked?stageArt[i]:'🔒'}</span><span class="stage-card-copy"><b>${unlocked?n:`第${i+1}エリア`}</b><small>${unlocked?stageMood[i]:`WAVE ${STAGE_UNLOCK_WAVES[i]} で開放`}</small></span><span class="stage-mark">${active?'PLAYING':unlocked?'OPEN':'LOCKED'}</span>
+    </button>`;
+  }).join('');
+  $('eventChoices').innerHTML = [
+    {n:'星喰い祭 ★ 星喰いの隕石術師',d:'data-event="0"',w:1},
+    {n:'深淵の行軍 ★ 天啓の星詠み',d:'data-event="1"',w:1},
+    {n:'創世決戦 ★ 深淵の虚空王',d:'data-event="2"',w:1}
+  ].map((e,i)=>`<button class="chipbtn" ${e.d} aria-pressed="${S.eventMode===i}">${e.n}</button>`).join('');
+  updateEventInfo();
+  renderTimeAttackUI();
+  if ($('topMaxWave')) $('topMaxWave').textContent = S.maxWave;
+  if ($('topAreaCount')) $('topAreaCount').textContent = `${(S.stageUnlocked || 0) + 1}/16`;
+
+  const normalCards = WN.map((name, i) => {
+    const unlocked = S.maxWave >= TOWER_UNLOCK_WAVES[i];
+    if (!unlocked) return `<div class="tcard locked" aria-disabled="true"><div class="tcard-lock">？？？</div><div class="tcard-lock-sub">WAVE ${TOWER_UNLOCK_WAVES[i]} で解放</div></div>`;
+    const sprUrl = getTowerSprite(i).dataUrl, spec = TOWER_SPEC[i];
+    return `<button class="tcard" data-tdeck="${i}" aria-pressed="${i === selTowerType && selTowerRare < 0}">
+      <img src="${sprUrl}" alt="${name}">
+      <div class="tcard-info"><div class="tcard-head"><b>${name}</b><span class="tcard-role">${spec.role}</span></div>
+      <div class="tcard-cost" id="tdCost${i}"></div><div class="tcard-prod">${TOWER_JOB(i)}${i < 8 ? ` / 生産: ${RN[i % 8]}` : ' / 生産なし'}</div></div>
+    </button>`;
+  }).join('');
+  const rareCards = RARE_TOWERS.map(r => {
+    if (!S.rareOwned[r.id]) {
+      const unlockHint = r.id < 3 ? `${['星喰い祭','深淵の行軍','創世決戦'][r.id]}を制覇` : r.id === 3 ? '3つのイベントをすべて制覇' : r.id >= 8 ? `${TIME_ATTACK_MISSIONS[r.id - 8].desc}で配布` : '工房で専用素材と交換';
+      return `<div class="tcard locked" aria-disabled="true"><div class="tcard-lock">？？？</div><div class="tcard-lock-sub">イベント報酬 / ${unlockHint}</div></div>`;
+    }
+    const spec = TOWER_SPEC[r.base];
+    return `<button class="tcard rare" data-tdeck="${r.base}" data-rare="${r.id}" aria-pressed="${selTowerRare === r.id}">
+      <img src="${getTowerSprite(r.base).dataUrl}" alt="${r.name}">
+      <div class="tcard-info"><div class="tcard-head"><b>${r.name}</b><span class="tcard-rare-tag">★ RARE</span></div>
+      <div class="tcard-role">${r.desc}</div><div class="tcard-cost">配置費用 ×${r.mult}</div><div class="tcard-prod">${r.base < 8 ? '戦闘＋採集' : '攻撃専門'} ×${r.mult}</div></div>
+    </button>`;
+  }).join('');
+  $('towerDeck').innerHTML = normalCards + rareCards;
+  renderGatherers();
+
+  $('gslots').innerHTML = SN.map((n, i) =>
+    `<div class="gslot eqslot slot${i} empty" id="gs${i}">
+      <div class="gs-head"><span class="gs-title"><span class="gs-ico">${SLOT_ICO[i]}</span>${n}</span><span class="gs-badge" id="gb${i}">未装備</span></div>
+      <b id="gn${i}"></b><span id="gp${i}" class="mute"></span><button class="btn sm slotbtn slot${i}" data-enh="${i}" id="ge${i}"></button></div>`
+  ).join('');
+  $('slotSel').innerHTML = SN.map((n, i) =>
+    `<button class="chipbtn slotchip slot${i}" data-slot="${i}" aria-pressed="${i === selSlot}">${SLOT_ICO[i]} ${n}</button>`
+  ).join('');
+  $('tierSel').innerHTML = TP.map((n, i) =>
+    `<button class="chipbtn" data-tier="${i}" id="tr${i}" style="border-bottom:4px solid ${ZC[i]}" aria-pressed="${i === selTier}">${n.replace('の','')}</button>`
+  ).join('');
+
+  $('constellationShop').innerHTML = CONSTELLATIONS.map(c =>
+    `<div class="shopi"><b>${c.n}</b><span class="mute" id="cnd_${c.id}"></span><button class="btn sm alt" data-cnode="${c.id}" id="cnb_${c.id}"></button></div>`
+  ).join('');
+
+  buildShops();
+
+  let mh = '';
+  for (let z = 0; z < 8; z++) {
+    mh += `<h3>${ZN[z].replace(/^\d+\./,'')} エリア魔物　<span id="mz${z}"></span></h3><div class="mgrid">`;
+    for (let k = 0; k < 8; k++) {
+      const id = z * 8 + k;
+      const sprUrl = getMonsterSprite(id).dataUrl;
+      mh += `<div class="tile" id="mt${id}"><img alt="" src="${sprUrl}"><span id="mn${id}"></span><span class="mute" id="ml${id}"></span></div>`;
+    }
+    mh += '</div>';
+  }
+  $('mons').innerHTML = mh;
+
+  $('achList').innerHTML = ACH.map(a =>
+    `<div class="achi" id="a_${a.id}"><span>${a.n}</span><div class="bar"><i></i></div></div>`
+  ).join('');
+  $('achT').textContent = ACH.length;
+}
+
+function buildShops() {
+  const mk = (kind, list) => list.map(u =>
+    `<div class="shopi"><b>${u.n}</b><span class="mute" id="${kind}d_${u.id}"></span><button class="btn sm" data-up="${kind}:${u.id}" id="${kind}b_${u.id}"></button></div>`
+  ).join('');
+  $('suShop').innerHTML = mk('su', SU);
+  $('duShop').innerHTML = mk('du', DU);
+}
+
+function renderResults() {
+  $('results').innerHTML = lastPull.map(p => {
+    const z = Math.floor(p.id / 8), k = p.id % 8;
+    const sprUrl = getMonsterSprite(p.id).dataUrl;
+    return `<div class="res r${p.r}"><img alt="" src="${sprUrl}"><span>${MON[z][k]}</span><span class="c${p.r === 0 ? 0 : p.r + 1}">${MRN[p.r]}${p.isNew ? ' <em class="new">NEW</em>' : ''}</span></div>`;
+  }).join('');
+}
+
+function renderGatherers() {
+  const stage = S.stage, resIdx = stage % 8, stageMul = Math.pow(1.7, stage);
+  $('gathererArea').innerHTML = `<div class="mute" style="margin-bottom:8px">現在の採集先：${ZN[stage]}（${RN[resIdx]}）</div><div class="gather-grid">` +
+    GATHERER_SPEC.map((g, tier) => {
+      const idx = stage * 3 + tier;
+      const cost = g.cost * Math.pow(2.15, stage);
+      const rate = g.rate * stageMul;
+      return `<div class="gather-card"><b>${g.name}</b><small>${g.desc}</small><div>所持：<strong id="gatherCount${tier}">${S.gatherers[idx] || 0}</strong>人</div><div class="mute">採集：+${fmt(rate)}/${RN[resIdx]}/秒</div><button class="btn sm" data-gather="${tier}" id="gatherHire${tier}">雇用 ${fmt(cost)} ${RN[resIdx]}</button></div>`;
+    }).join('') + '</div>';
+}
+
+function updateGathererUI() {
+  const stage = S.stage, resIdx = stage % 8;
+  GATHERER_SPEC.forEach((g, tier) => {
+    const idx = stage * 3 + tier, cost = g.cost * Math.pow(2.15, stage);
+    const count = $('gatherCount' + tier), btn = $('gatherHire' + tier);
+    if (count) count.textContent = S.gatherers[idx] || 0;
+    if (btn) { btn.disabled = S.res[resIdx] < cost; btn.textContent = `雇用 ${fmt(cost)} ${RN[resIdx]}`; }
+  });
+}
+
+
+const BOSS_CRAFT_RECIPES = [
+  {id:'meteor_blade',name:'星喰いの大剣',kind:'gear',desc:'全タワー攻撃力 +35%',cost:{meteor:12,essence:2},atk:0.35},
+  {id:'abyss_armor',name:'深淵の守護鎧',kind:'gear',desc:'拠点最大HP +25',cost:{abyss:12,essence:2},hp:25},
+  {id:'dragon_boots',name:'竜王の飛翔靴',kind:'gear',desc:'全タワー攻撃速度 +18%',cost:{dragon:12,essence:2},spd:0.18},
+  {id:'genesis_charm',name:'創世の星飾り',kind:'gear',desc:'全素材生産量 +40%',cost:{genesis:12,essence:3},prod:0.40},
+  {id:'frost_wolf',name:'氷獄の白狼騎士',kind:'char',char:4,cost:{frost:15,essence:3}},
+  {id:'thunder_sky',name:'雷鳴の天翔士',kind:'char',char:5,cost:{thunder:15,essence:3}},
+  {id:'void_eater',name:'虚空の捕食者',kind:'char',char:6,cost:{void:15,essence:4}},
+  {id:'world_tree',name:'世界樹の守り手',kind:'char',char:7,cost:{nature:15,essence:4}}
+];
+function bossRecipeOwned(r) {
+  return r.kind === 'char' ? !!S.rareOwned[r.char] : !!(S.bossGear && S.bossGear[r.id]);
+}
+function bossRecipeCanPay(r) {
+  return Object.entries(r.cost).every(([k,v]) => (S.bossMaterials[k] || 0) >= v);
+}
+function renderBossCraftShop() {
+  const el = $('bossCraftShop');
+  if (!el) return;
+  const art = {meteor_blade:'🗡️',abyss_armor:'🛡️',dragon_boots:'👢',genesis_charm:'💠',frost_wolf:'🐺',thunder_sky:'🦅',void_eater:'🕳️',world_tree:'🌳'};
+  el.innerHTML = BOSS_CRAFT_RECIPES.map(r => {
+    const owned = bossRecipeOwned(r), can = bossRecipeCanPay(r);
+    const cost = Object.entries(r.cost).map(([k,v]) => `<span class="recipe-cost">${BOSS_MATERIAL_NAMES[k]} <b>×${v}</b></span>`).join('');
+    return `<article class="boss-recipe-card ${r.kind==='char'?'recipe-character':'recipe-equipment'} ${owned?'is-owned':''}">
+      <div class="recipe-art"><span>${art[r.id]||'✦'}</span><small>${r.kind==='gear'?'LEGENDARY GEAR':'ELITE ALLY'}</small></div>
+      <div class="recipe-info"><b>${r.name}</b><small>${r.desc || '専用素材で仲間にできる'}</small><div class="recipe-costs">${cost}</div>
+      <button class="btn sm ${owned?'ok':'alt'}" data-bosscraft="${r.id}" ${owned || !can ? 'disabled':''}>${owned?'作成済み':r.kind==='char'?'仲間にする':'製造する'}</button></div>
+    </article>`;
+  }).join('');
+}
+function craftBossRecipe(id) {
+  const r = BOSS_CRAFT_RECIPES.find(x => x.id === id);
+  if (!r || bossRecipeOwned(r) || !bossRecipeCanPay(r)) return;
+  for (const [k,v] of Object.entries(r.cost)) S.bossMaterials[k] -= v;
+  if (r.kind === 'char') {
+    S.rareOwned[r.char] = true;
+    toast(`✨ ${r.name}が仲間になった！デッキに追加されたよ！`, 4000);
+  } else {
+    S.bossGear[r.id] = true;
+    if (r.hp) { S.maxLife += r.hp; S.life += r.hp; }
+    toast(`⚒️ ${r.name}を製造！ ${r.desc}`, 4000);
+  }
+  compute();
+  updateUI();
+}
+function bossGearBonus(key) {
+  return BOSS_CRAFT_RECIPES.filter(r => r.kind === 'gear' && S.bossGear && S.bossGear[r.id]).reduce((n,r)=>n+(r[key]||0),0);
+}
+
+function updateBossLootUI() {
+  const el = $('bossLootList');
+  if (!el || !S || !S.bossMaterials) return;
+  el.innerHTML = BOSS_MATERIAL_KEYS.map(k => `<span class="chip" title="ボス撃破で入手"><b>${BOSS_MATERIAL_NAMES[k]}</b> ${fmt(S.bossMaterials[k] || 0)}</span>`).join('');
+}
+
+function updateUI() {
+  updateBossLootUI();
+  $('hSouls').textContent = fmt(Math.floor(S.souls));
+  $('hSoulRate').textContent = `+${fmt(soulRate)}/秒`;
+  $('hStars').textContent = fmt(S.stars);
+  $('hDiv').textContent = fmt(S.div);
+  $('hDex').textContent = `${discovered()}/64`;
+  updateEventInfo();
+  document.querySelectorAll('[data-stage]').forEach(b => { const i = +b.dataset.stage; b.disabled = i > S.stageUnlocked; b.setAttribute('aria-pressed', String(i === S.stage)); });
+  updateGathererUI();
+  $('hPlay').textContent = fmtT(S.play);
+
+  const claimedToday = S.lastGiftDay === todayKey();
+  $('dailyBtn').disabled = claimedToday;
+  $('dailyBtn').textContent = claimedToday ? '今日の星屑ギフト受取済' : '今日の星屑ギフト受取';
+
+  updateMissionAndBadges();
+
+  for (let i = 0; i < 8; i++) {
+    const u = i === 0 || S.res[i] > 0 || S.tot[i] > 0 || S.res[i - 1] >= WB[i] * 0.2;
+    $('rc' + i).hidden = !u;
+    if (u) {
+      $('rv' + i).textContent = fmt(S.res[i]);
+      $('rr' + i).textContent = `+${fmt(R[i])}/s`;
+    }
+  }
+
+  if (tab === 'defense') {
+    $('tdWave').textContent = `${S.wave}${TD.waveActive ? ' (戦闘中)' : ''}`;
+    $('tdLife').textContent = `${S.life}/${S.maxLife}`;
+    $('tdLife').style.color = S.life <= 5 ? 'var(--bad)' : 'var(--ok)';
+    $('tdRem').textContent = TD.spawnQueue.length + TD.enemies.length;
+    $('tdEta').textContent = TD.waveActive ? '進行中' : formatEta(estimateWaveSeconds());
+    $('tdCombo').textContent = TD.combo > 0 ? `${TD.combo} HIT!` : '0';
+    $('feverFill').style.width = `${TD.fever}%`;
+    $('feverLabel').textContent = TD.feverActive ? 'FEVER!!' : 'FEVER';
+    $('feverLabel').style.color = TD.feverActive ? '#ffe07d' : '#ffffff';
+
+    $('idleBanner').hidden = !TD.idleWatch;
+    $('idleWatchBtn').textContent = `放置観戦: ${TD.idleWatch ? 'ON' : 'OFF'}`;
+    $('idleWatchBtn').className = TD.idleWatch ? 'btn sm ok' : 'btn sm alt';
+    $('abyssBtn').textContent = `深淵試練: ${S.abyssMode ? `ON (最高W${S.abyssRecord})` : 'OFF'}`;
+    $('abyssBtn').className = S.abyssMode ? 'btn sm danger' : 'btn sm';
+    const w = WEATHERS[TD.weatherIdx];
+    $('weatherBadge').textContent = `天候: ${w.name}`;
+    $('weatherBadge').style.color = w.color;
+    $('waveBtn').disabled = TD.waveActive;
+    $('waveBtn').textContent = TD.waveActive ? '迎撃中…' : (S.eventMode >= 0 ? `イベント WAVE ${S.eventWave}/3 開始` : `WAVE ${S.wave} 開始`);
+    $('autoUpWrap').hidden = !sl('auto');
+
+    // アクティブスキル「星屑メテオ砲」状態更新
+    const mBtn = $('meteorSkillBtn');
+    if (TD.meteorCd > 0) {
+      mBtn.disabled = true;
+      mBtn.textContent = `星屑メテオ砲 (${Math.ceil(TD.meteorCd)}秒)`;
+    } else {
+      mBtn.disabled = !TD.waveActive || TD.enemies.length === 0;
+      mBtn.textContent = '星屑メテオ砲 発射！';
+    }
+
+    // シナジーバー更新
+    const syns = getActiveSynergies();
+    $('synergyBar').innerHTML = syns.length === 0
+      ? '<b>発動シナジー:</b> <span class="mute">ユニットを3種類以上並べると職種シナジーが発動！</span>'
+      : '<b>発動シナジー:</b> ' + syns.map(s => `<span class="syn-pill">${s.name}：${s.desc}</span>`).join('');
+
+    for (let i = 0; i < 16; i++) {
+      const rIdx = cresOf(i), cost = towerCost(i, 0), canBuy = S.res[rIdx] >= cost;
+      const btn = document.querySelector(`#towerDeck [data-tdeck="${i}"]:not([data-rare])`);
+      if (!btn) continue;
+      btn.hidden = S.maxWave < TOWER_UNLOCK_WAVES[i];
+      btn.setAttribute('aria-pressed', String(selTowerType === i && selTowerRare < 0));
+      const costEl = $('tdCost' + i);
+      if (costEl) {
+        costEl.className = 'tcard-cost ' + (canBuy ? 'can' : 'cant');
+        costEl.innerHTML = `${resIconHtml(rIdx, false)}${RN[rIdx]} ${fmt(cost)}`;
+      }
+    }
+    document.querySelectorAll('#towerDeck [data-rare]').forEach(btn => {
+      const rare = RARE_TOWERS.find(r => r.id === +btn.dataset.rare);
+      if (rare) btn.hidden = !S.rareOwned[rare.id];
+    });
+    updateInspector();
+  } else if (tab === 'relic') {
+    $('crystals').textContent = fmt(S.crystals);
+    $('relicEquipped').innerHTML = S.eqRelics.map((r, idx) => {
+      if (!r) return `<div class="gslot"><small>遺物スロット ${idx + 1}</small><b class="mute">（未装備）</b></div>`;
+      const stTxt = r.stats.map(s => `${s.label} +${s.val}${s.unit}`).join(' / ');
+      return `<div class="gslot r${r.rar}"><small>装備中 ${idx + 1} [${GRN[r.rar]}]</small><b class="c${r.rar}">${r.name}</b><small>${stTxt}</small><button class="btn sm" data-unrel="${idx}">外す</button></div>`;
+    }).join('');
+    $('relicBag').innerHTML = S.relics.length === 0
+      ? '<p class="mute">所持している遺物はまだありません。ボス撃破や深淵試練で入手できます。</p>'
+      : S.relics.map((r, idx) => {
+          const stTxt = r.stats.map(s => `${s.label} +${s.val}${s.unit}`).join(' / ');
+          return `<div class="gslot r${r.rar}"><b class="c${r.rar}">[${GRN[r.rar]}] ${r.name}</b><small>${stTxt}</small><div class="row2"><button class="btn sm ok" data-eqrel="${idx}">装備</button><button class="btn sm danger" data-salrel="${idx}">分解</button></div></div>`;
+        }).join('');
+    for (const c of CONSTELLATIONS) {
+      const lv = cl(c.id);
+      const btn = $('cnb_' + c.id);
+      $('cnd_' + c.id).textContent = `Lv.${lv} / ${c.d(lv)}`;
+      if (lv >= c.max) { btn.textContent = '最大覚醒'; btn.disabled = true; }
+      else {
+        const cost = Math.ceil(c.b * Math.pow(c.g, lv));
+        btn.textContent = `覚醒: 星屑結晶 ${fmt(cost)}`;
+        btn.disabled = S.crystals < cost;
+      }
+    }
+  } else if (tab === 'forge') {
+    renderLeaders();
+    renderBossCraftShop();
+    $('dust').textContent = fmt(S.dust);
+    $('acraftWrap').hidden = !sl('acraft');
+    for (let i = 0; i < 6; i++) {
+      const g = S.gear[i];
+      $('gn' + i).textContent = g ? gname(g, i) : '（未装備）';
+      $('gn' + i).className = g ? 'c' + g.r : 'mute';
+      $('gs' + i).className = `gslot eqslot slot${i} ` + (g ? 'gr' + g.r : 'empty');
+      $('gb' + i).textContent = g ? GRN[g.r] : '未装備';
+      $('gp' + i).textContent = g ? `パワー ${fmt(gp(g, i))}　強化 +${S.enh[i]}` : `強化 +${S.enh[i]}`;
+      const b = $('ge' + i), c = enhCost(i);
+      b.textContent = `強化 (鍛冶粉${fmt(c)})`;
+      b.disabled = !g || S.dust < c;
+    }
+    const mt = maxTier();
+    for (let t = 0; t < 8; t++) $('tr' + t).hidden = t > mt;
+    if (selTier > mt) selTier = mt;
+    const t = selTier, b = $('craftBtn');
+    b.textContent = S.craft ? 'クラフト中…' : `${TP[t]}${SN[selSlot]}をつくる（${fmt(ccost(t))} ${RN[t]} / ${(ctime(t) / craftSpeed()).toFixed(1)}秒）`;
+    b.disabled = !!S.craft || S.res[t] < ccost(t);
+    b.className = `btn big slotbtn slot${selSlot}`;
+    $('craftBar').style.width = S.craft ? `${100 * (1 - S.craft.left / S.craft.total)}%` : '0%';
+    document.querySelectorAll('[data-slot]').forEach(e => e.setAttribute('aria-pressed', String(+e.dataset.slot === selSlot)));
+    document.querySelectorAll('[data-tier]').forEach(e => e.setAttribute('aria-pressed', String(+e.dataset.tier === selTier)));
+  } else if (tab === 'summon') {
+    const pc = pullCost();
+    $('pull1').textContent = `召喚 ×1（魂${pc}）`;
+    $('pull10').textContent = `召喚 ×10（魂${pc * 10}）`;
+    $('pull1').disabled = S.souls < pc;
+    $('pull10').disabled = S.souls < pc * 10;
+    $('pityTxt').textContent = `あと${10 - S.pc % 10}回でSR以上確定　図鑑 ${discovered()}/64種`;
+    if (monDirty) {
+      for (let z = 0; z < 8; z++) {
+        $('mz' + z).textContent = `攻撃＆生産 ×${zoneMon(z).toFixed(2)}`;
+        for (let k = 0; k < 8; k++) {
+          const id = z * 8 + k, lv = monLv(id), have = (S.sp[id] || 0) > 0, t = $('mt' + id);
+          t.className = 'tile' + (have ? ' r' + lvRar(lv) : ' off');
+          $('mn' + id).textContent = have ? MON[z][k] : '？？？';
+          $('ml' + id).textContent = have ? `Lv${lv}` : '';
+        }
+      }
+      monDirty = false;
+    }
+  } else if (tab === 'prestige') {
+    const g = rbGain();
+    $('rbGain').textContent = fmt(g);
+    $('rbBtn').disabled = g < 1;
+    $('rbBtn').textContent = rbArm > Date.now() ? '本当に転生しますか？もう一度タップ' : '転生する';
+    const showAsc = S.starsLife >= 400 || S.div > 0;
+    $('ascCard').hidden = !showAsc;
+    if (showAsc) {
+      const a = ascGain();
+      $('ascGain').textContent = fmt(a);
+      $('ascBtn').disabled = a < 1;
+      $('ascBtn').textContent = ascArm > Date.now() ? '本当に昇天しますか？もう一度タップ' : '昇天する';
+    }
+    for (const [kind, list, cur] of [['su', SU, S.stars], ['du', DU, S.div]]) {
+      for (const u of list) {
+        const l = (kind === 'su' ? S.su : S.du)[u.id] || 0, b = $(`${kind}b_${u.id}`);
+        $(`${kind}d_${u.id}`).textContent = u.d(l);
+        if (l >= u.max) { b.textContent = '最大'; b.disabled = true; }
+        else { const c = shopCost(u, l); b.textContent = `${fmt(c)} ${kind === 'su' ? '星のかけら' : '神位'}`; b.disabled = cur < c; }
+      }
+    }
+  } else if (tab === 'records') {
+    let n = 0;
+    for (const a of ACH) {
+      const [c, t] = a.p(), done = !!S.ach[a.id]; if (done) n++;
+      const e = $('a_' + a.id); e.className = 'achi' + (done ? ' done' : '');
+      e.querySelector('i').style.width = Math.min(100, 100 * c / t) + '%';
+    }
+    $('achN').textContent = n;
+    $('resetBtn').textContent = rsArm > Date.now() ? '本当に初期化しますか？もう一度タップ' : 'データ初期化';
+
+    renderRanking();
+  }
+}
+
+/* ===== スコアコード式ランキング（サーバー不要） ===== */
+let rankSort = 'wave', rankSig = '';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+function hashStr(s) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, '0');
+}
+const SCORE_SALT = 'stardust-forge-score-v1';
+function myEntry() {
+  return { name: (S.playerName || '').trim() || 'あなた', wave: S.maxWave, abyss: S.abyssRecord, rb: S.rebirths, gm: GM, play: Math.floor(S.play), self: true };
+}
+function makeScoreCode() {
+  const e = myEntry();
+  const payload = JSON.stringify({ n: e.name, w: e.wave, a: e.abyss, r: e.rb, g: Number(e.gm.toExponential(3)), p: e.play, t: Date.now() });
+  const b64 = btoa(unescape(encodeURIComponent(payload)));
+  return `SFTD1.${b64}.${hashStr(SCORE_SALT + b64)}`;
+}
+function parseScoreCode(code) {
+  const parts = String(code).trim().split('.');
+  if (parts.length !== 3 || parts[0] !== 'SFTD1') return null;
+  if (hashStr(SCORE_SALT + parts[1]) !== parts[2]) return null;
+  let o;
+  try { o = JSON.parse(decodeURIComponent(escape(atob(parts[1])))); } catch (e) { return null; }
+  const num = (v, max) => (Number.isFinite(+v) && +v >= 0 && +v <= max) ? +v : null;
+  const wave = num(o.w, 1e6), abyss = num(o.a, 1e6), rb = num(o.r, 1e7), gm = num(o.g, 1e300), play = num(o.p, 1e10), t = num(o.t, 1e14);
+  if ([wave, abyss, rb, gm, play, t].some(v => v === null)) return null;
+  const name = String(o.n || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 12) || '名無し';
+  return { name, wave, abyss, rb, gm, play, t };
+}
+function addFriendScore(code) {
+  const e = parseScoreCode(code);
+  if (!e) return '読み込めませんでした（コードが壊れているか、形式が違います）';
+  if (!Array.isArray(S.friends)) S.friends = [];
+  const i = S.friends.findIndex(f => f.name === e.name);
+  if (i >= 0) {
+    if (S.friends[i].t >= e.t) return `「${e.name}」さんのより新しいスコアが登録済みです`;
+    S.friends[i] = e;
+    return `「${e.name}」さんのスコアを更新しました`;
+  }
+  if (S.friends.length >= 50) return 'フレンドは最大50人までです';
+  S.friends.push(e);
+  return `「${e.name}」さんをランキングに追加しました`;
+}
+function renderRanking() {
+  const list = [myEntry(), ...(S.friends || [])];
+  list.sort((a, b) => (b[rankSort] - a[rankSort]) || (b.wave - a.wave));
+  const medals = ['🥇', '🥈', '🥉'];
+  const html = list.map((r, idx) =>
+    `<div class="shopi" style="${r.self ? 'box-shadow:0 0 0 2px var(--ember)' : ''}">
+      <b>${medals[idx] || '#' + (idx + 1)} ${esc(r.name)}${r.self ? '（あなた）' : ''}</b>
+      <small>WAVE ${fmt(r.wave)} / 深淵 ${fmt(r.abyss)} / 転生 ${fmt(r.rb)}回 / 総合倍率 ×${fmt(r.gm)}</small>
+      <small class="mute">プレイ ${fmtT(r.play)}</small>
+      ${r.self ? '' : `<button class="btn sm danger" data-delfr="${esc(r.name)}">削除</button>`}
+    </div>`
+  ).join('');
+  const sig = rankSort + '|' + html;
+  if (sig !== rankSig) {
+    rankSig = sig;
+    $('rankBoard').innerHTML = html;
+    document.querySelectorAll('[data-rsort]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.rsort === rankSort)));
+  }
+}
+
+function updateInspector() {
+  const box = $('towerInspector');
+  if (selPlacedIdx < 0 || selPlacedIdx >= S.towers.length) {
+    box.hidden = true;
+    return;
+  }
+  box.hidden = false;
+  const tw = S.towers[selPlacedIdx];
+  const spec = TOWER_SPEC[tw.type];
+  const rIdx = cresOf(tw.type);
+  const resIdx = tw.type % 8;
+  const c1 = towerCost(tw.type, tw.lv);
+  const c10 = towerUpMultiCost(tw.type, tw.lv, 10);
+  const rareInfoForProd = tw.rareId != null ? RARE_TOWERS.find(r => r.id === tw.rareId) : null;
+  const woodMultInsp = (resIdx === 0 && rareInfoForProd && rareInfoForProd.woodBonus) ? rareInfoForProd.woodBonus : 1;
+  const prod = tw.type < 8 ? tw.lv * WP[tw.type] * Math.pow(2, Math.floor(tw.lv / 25)) * zoneMon(resIdx) * GM * (tw.rareMult || 1) * woodMultInsp : 0;
+
+  $('inspImg').src = getTowerSprite(tw.type).dataUrl;
+  const rareInfo = tw.rareId != null ? RARE_TOWERS.find(r => r.id === tw.rareId) : null;
+  $('inspTitle').textContent = `${rareInfo ? rareInfo.name : WN[tw.type]} Lv.${tw.lv}（${spec.role} / ${TOWER_JOB(tw.type)}${rareInfo ? ' / RARE' : ''}）`;
+  $('inspStats').textContent = `攻撃力: ${fmt(getTowerDmg(tw))} / ${tw.type < 8 ? `採集: +${fmt(prod)} ${RN[resIdx]}/秒` : '攻撃専門（採集なし）'}（次の×2まであと ${25 - tw.lv % 25}Lv）`;
+
+  $('inspUp1').textContent = `Lv+1 (${fmt(c1)} ${RN[rIdx]})`;
+  $('inspUp1').disabled = S.res[rIdx] < c1;
+  $('inspUp10').textContent = `Lv+10 (${fmt(c10)} ${RN[rIdx]})`;
+  $('inspUp10').disabled = S.res[rIdx] < c10;
+  $('inspUpMax').disabled = S.res[rIdx] < c1;
+}
+
+/* =====================================================================
+   9. イベント操作＆セーブ・ロード
+   ===================================================================== */
+function handleCanvasTap(e) {
+  SFX.init();
+  BGM.startLoop();
+  const cvs = $('tdCanvas');
+  const rect = cvs.getBoundingClientRect();
+  const cx = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+  const cy = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+  const fx = (cx / rect.width) * TD.cols;
+  const fy = (cy / rect.height) * TD.rows;
+
+  // 幸運の流れ星クリック判定
+  for (let i = TD.shootingStars.length - 1; i >= 0; i--) {
+    const st = TD.shootingStars[i];
+    if (Math.hypot(fx - st.x, fy - st.y) < 0.85) {
+      TD.shootingStars.splice(i, 1);
+      const soulBonus = 4 + Math.floor(S.wave * 0.5);
+      const resIdx = S.stage % 8;
+      const resBonus = Math.max(40, R[resIdx] * 30);
+      S.souls += soulBonus;
+      S.res[resIdx] += resBonus;
+      S.tot[resIdx] += resBonus;
+      spawnParticles(st.x, st.y, '#ffe07d', 16);
+      addFloatText(st.x, st.y, `流れ星GET! 魂+${soulBonus}`, '#ffe07d');
+      SFX.play('gift');
+      updateUI();
+      return;
+    }
+  }
+
+  const gx = Math.floor(fx);
+  const gy = Math.floor(fy);
+  if (gx < 0 || gx >= TD.cols || gy < 0 || gy >= TD.rows) return;
+
+  const existIdx = S.towers.findIndex(t => t.gx === gx && t.gy === gy);
+  if (existIdx >= 0) {
+    selPlacedIdx = existIdx;
+    updateUI();
+    return;
+  }
+
+  if (TD.pathSet.has(`${gx},${gy}`)) {
+    toast('敵の通り道には配置できません');
+    selPlacedIdx = -1;
+    updateUI();
+    return;
+  }
+
+  const rareData = selTowerRare >= 0 ? RARE_TOWERS.find(r => r.id === selTowerRare) : null;
+  const rIdx = cresOf(selTowerType);
+  const cost = towerCost(selTowerType, 0) * (rareData ? rareData.mult : 1);
+  if (S.res[rIdx] < cost) {
+    toast(`${RN[rIdx]}が足りません（必要: ${fmt(cost)}）`);
+    return;
+  }
+
+  S.res[rIdx] -= cost;
+  S.towers.push({ type: selTowerType, rareId: rareData ? rareData.id : null, rareMult: rareData ? rareData.mult : 1, gx, gy, lv: 1, cd: 0, atkAnim: 0 });
+  selPlacedIdx = S.towers.length - 1;
+  addFloatText(gx + 0.5, gy + 0.2, `${rareData ? rareData.name : WN[selTowerType]} 参上!`, rareData ? '#ffe07d' : '#6be696');
+  SFX.play('build');
+  compute();
+  updateUI();
+}
+
+function setTab(t) {
+  tab = t;
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+  for (const id of ['defense','forge','relic','summon','prestige','records']) $('p-' + id).hidden = id !== t;
+  if (t === 'summon') monDirty = true;
+  updateUI();
+}
+
+function bindEvents() {
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    SFX.init();
+    BGM.startLoop();
+    const d = btn.dataset;
+    if (d.tab) setTab(d.tab);
+    else if (d.leader !== undefined) {
+      const id = +d.leader;
+      if (!LEADERS.some(l => l.id === id)) return;
+      const oldMax = S.maxLife;
+      S.leaderId = id;
+      compute();
+      if (S.maxLife > oldMax) S.life = Math.min(S.maxLife, S.life + S.maxLife - oldMax);
+      toast(`${activeLeader().name}をリーダーに編成！`);
+      updateUI(); save();
+    }
+    else if (d.boon) {
+      const picked = BOON_POOL.find(x => x.id === d.boon);
+      if (picked) {
+        picked.apply(S.runBoons);
+        toast(`星屑の祝福「${picked.name}」を獲得しました！`);
+      }
+      $('boonModal').hidden = true;
+      compute();
+      updateUI();
+    } else if (d.event !== undefined) {
+      if (TD.waveActive) { toast('戦闘中はイベントを変更できません'); return; }
+      S.eventMode = S.eventMode === +d.event ? -1 : +d.event;
+      S.eventWave = 1;
+      S.abyssMode = false;
+      updateEventInfo();
+      $('waveBtn').textContent = 'イベントWAVE開始';
+      updateUI();
+    } else if (d.gather !== undefined) {
+      if (TD.waveActive) { toast('戦闘中は採集員を雇えません'); return; }
+      const tier = +d.gather, stage = S.stage, resIdx = stage % 8;
+      const spec = GATHERER_SPEC[tier], cost = spec.cost * Math.pow(2.15, stage);
+      if (!spec || S.res[resIdx] < cost) { toast(`${RN[resIdx]}が足りません`); return; }
+      S.res[resIdx] -= cost;
+      S.gatherers[stage * 3 + tier] = (S.gatherers[stage * 3 + tier] || 0) + 1;
+      toast(`${spec.name}を雇用！ ${RN[resIdx]}の採集が増えた！`);
+      compute(); updateUI(); save();
+    } else if (d.stage !== undefined) {
+      if (+d.stage > S.stageUnlocked) { toast(`先に前のエリアを進めよう！`); return; }
+      if (TD.waveActive) {
+        toast('戦闘中はエリアを変更できません');
+        return;
+      }
+      S.stage = +d.stage;
+      S.eventMode = -1; S.eventWave = 1;
+      document.querySelectorAll('[data-stage]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.stage === S.stage)));
+      buildStagePath();
+      renderGatherers();
+      compute();
+      SFX.play('build');
+      updateUI();
+      save();
+    } else if (d.tdeck !== undefined) {
+      selTowerType = +d.tdeck;
+      selTowerRare = d.rare !== undefined ? +d.rare : -1;
+      selPlacedIdx = -1;
+      updateUI();
+    } else if (d.slot !== undefined) { selSlot = +d.slot; updateUI(); }
+    else if (d.tier !== undefined) { selTier = +d.tier; updateUI(); }
+    else if (d.enh !== undefined) { enhance(+d.enh); updateUI(); }
+    else if (d.eqrel !== undefined) { equipRelic(+d.eqrel); updateUI(); }
+    else if (d.unrel !== undefined) { unequipRelic(+d.unrel); updateUI(); }
+    else if (d.salrel !== undefined) { salvageRelic(+d.salrel); updateUI(); }
+    else if (d.cnode !== undefined) { buyConstellation(d.cnode); updateUI(); }
+    else if (d.rsort !== undefined) { rankSort = d.rsort; updateUI(); }
+    else if (d.delfr !== undefined) { S.friends = (S.friends || []).filter(f => f.name !== d.delfr); save(); updateUI(); }
+    else if (d.up) { const [k, id] = d.up.split(':'); buyUp(k, id); updateUI(); }
+  });
+
+  $('playerName').onchange = e => { S.playerName = e.target.value.replace(/[\u0000-\u001f]/g, '').trim().slice(0, 12); save(); updateUI(); };
+  $('scoreMake').onclick = () => {
+    const b = $('scoreOut');
+    b.value = makeScoreCode();
+    b.select();
+    try { document.execCommand('copy'); toast('スコアコードをコピーしました。友達に送ってね！'); }
+    catch (e) { toast('スコアコードを作成しました。コピーして送ってね'); }
+  };
+  $('scoreAdd').onclick = () => {
+    const box = $('scoreIn');
+    const msg = addFriendScore(box.value);
+    if (msg.includes('追加') || msg.includes('更新')) { box.value = ''; save(); }
+    toast(msg, 3200);
+    updateUI();
+  };
+
+  $('claimMissionBtn').onclick = () => {
+    const mis = getCurrentMission();
+    const [cur, tgt] = mis.prog();
+    if (cur < tgt) return;
+    const rw = mis.reward();
+    S.souls += rw.souls;
+    S.crystals += rw.crys;
+    S.missionIdx = (S.missionIdx || 0) + 1;
+    SFX.play('gift');
+    toast(`依頼達成報酬！ 魂 +${rw.souls} / 星屑結晶 +${rw.crys}`);
+    updateUI();
+  };
+
+  $('meteorSkillBtn').onclick = () => {
+    if (TD.meteorCd > 0 || TD.enemies.length === 0) return;
+    TD.meteorCd = 18;
+    TD.shakeTime = 0.35;
+    SFX.play('boom');
+    const baseDmg = Math.max(120, S.towers.reduce((a, t) => a + getTowerDmg(t), 0) * 1.8);
+    for (const e of TD.enemies) {
+      e.hp -= baseDmg;
+      e.hitFlash = 0.3;
+      spawnParticles(e.x, e.y, '#ff9f43', 10);
+      addFloatText(e.x, e.y - 0.3, `METEOR ${fmt(baseDmg)}!`, '#ff9f43');
+    }
+    toast('星屑メテオ砲 炸裂！！全敵に大ダメージ！');
+    updateUI();
+  };
+
+  if ($('toggleStageGridBtn')) {
+    $('toggleStageGridBtn').onclick = () => {
+      const grid = $('stageSel');
+      const exp = grid.classList.toggle('is-expanded');
+      $('toggleStageGridBtn').textContent = exp ? 'エリア一覧を折りたたむ' : '全エリア一覧を展開';
+    };
+  }
+  if ($('taResetBtn')) {
+    $('taResetBtn').onclick = () => {
+      if (TD.waveActive) { toast('戦闘中はリセットできません'); return; }
+      S.taElapsed = 0;
+      S.wave = 1;
+      S.maxWave = 1;
+      S.life = S.maxLife;
+      TD.enemies = [];
+      TD.spawnQueue = [];
+      toast('⏱️ タイムアタック計測を0秒・WAVE 1から再スタートしました！', 3400);
+      updateUI();
+      save();
+    };
+  }
+
+  $('dailyBtn').onclick = () => {
+    const tKey = todayKey();
+    if (S.lastGiftDay === tKey) return;
+    S.lastGiftDay = tKey;
+    const soulGift = 15 + S.streak * 3;
+    const crysGift = 5 + S.streak * 2;
+    const woodGift = Math.max(80, R[0] * 120);
+    S.souls += soulGift;
+    S.crystals += crysGift;
+    S.res[0] += woodGift;
+    S.tot[0] += woodGift;
+    SFX.play('gift');
+    toast(`星屑ギフト受取！ 魂+${fmt(soulGift)} / 星屑結晶+${fmt(crysGift)} / 木材+${fmt(woodGift)}`, 3600);
+    updateUI();
+  };
+
+  $('idleWatchBtn').onclick = () => {
+    TD.idleWatch = !TD.idleWatch;
+    S.auto.watch = TD.idleWatch;
+    if (TD.idleWatch) {
+      TD.autoWave = true;
+      $('autoWave').checked = true;
+      S.auto.wave = true;
+      startWave();
+      toast('放置観戦モードON！自動迎撃＆強化でバトルを見守ります');
+    } else {
+      toast('放置観戦モードをOFFにしました');
+    }
+    updateUI();
+  };
+
+  $('abyssBtn').onclick = () => {
+    if (TD.waveActive) {
+      toast('戦闘中はモードを切り替えられません');
+      return;
+    }
+    S.abyssMode = !S.abyssMode;
+    toast(S.abyssMode ? '深淵試練モードON：敵が超強化され、星屑結晶と遺物をドロップ！' : '通常防衛モードに戻しました');
+    updateUI();
+  };
+
+  $('tdCanvas').addEventListener('click', handleCanvasTap);
+  $('waveBtn').onclick = () => { startWave(); updateUI(); };
+  $('speedBtn').onclick = () => {
+    TD.speed = TD.speed === 1 ? 2 : TD.speed === 2 ? 3 : 1;
+    $('speedBtn').textContent = `速度: ${TD.speed}x`;
+    SFX.play('build');
+  };
+  $('autoWave').onchange = e => { TD.autoWave = e.target.checked; S.auto.wave = e.target.checked; };
+  $('autoUp').onchange = e => { TD.autoUp = e.target.checked; S.auto.up = e.target.checked; };
+  $('bgmBtn').onclick = () => {
+    BGM.enabled = !BGM.enabled;
+    $('bgmBtn').textContent = `BGM: ${BGM.enabled ? 'ON' : 'OFF'}`;
+    if (BGM.enabled) { SFX.init(); BGM.startLoop(); SFX.play('build'); }
+  };
+  $('soundBtn').onclick = () => {
+    SFX.enabled = !SFX.enabled;
+    $('soundBtn').textContent = `SE: ${SFX.enabled ? 'ON' : 'OFF'}`;
+    if (SFX.enabled) SFX.play('build');
+  };
+
+  $('handBtn').onclick = () => {
+    const gain = Math.max(2, R[0] * 1.5);
+    S.res[0] += gain; S.tot[0] += gain;
+    addFloatText(1.5 + Math.random() * 8, 1.5 + Math.random() * 4, `+${fmt(gain)} 木材`, '#7bd96b');
+    SFX.play('kill');
+    updateUI();
+  };
+
+  $('inspUp1').onclick = () => {
+    const tw = S.towers[selPlacedIdx]; if (!tw) return;
+    const rIdx = cresOf(tw.type), c = towerCost(tw.type, tw.lv);
+    if (S.res[rIdx] >= c) { S.res[rIdx] -= c; tw.lv++; addFloatText(tw.gx + 0.5, tw.gy + 0.2, `Lv.${tw.lv}!`, '#ffe07d'); SFX.play('build'); compute(); updateUI(); }
+  };
+  $('inspUp10').onclick = () => {
+    const tw = S.towers[selPlacedIdx]; if (!tw) return;
+    const rIdx = cresOf(tw.type), c = towerUpMultiCost(tw.type, tw.lv, 10);
+    if (S.res[rIdx] >= c) { S.res[rIdx] -= c; tw.lv += 10; addFloatText(tw.gx + 0.5, tw.gy + 0.2, `Lv.${tw.lv} UP!!`, '#ffe07d'); SFX.play('clear'); compute(); updateUI(); }
+  };
+  $('inspUpMax').onclick = () => {
+    const tw = S.towers[selPlacedIdx]; if (!tw) return;
+    const rIdx = cresOf(tw.type);
+    let added = 0;
+    while (added < 500) {
+      const c = towerCost(tw.type, tw.lv);
+      if (S.res[rIdx] < c) break;
+      S.res[rIdx] -= c;
+      tw.lv++;
+      added++;
+    }
+    if (added > 0) {
+      addFloatText(tw.gx + 0.5, tw.gy + 0.2, `+${added}Lv (Lv.${tw.lv})!!`, '#ffe07d');
+      SFX.play('clear');
+      compute(); updateUI();
+    }
+  };
+  $('inspSell').onclick = () => {
+    const tw = S.towers[selPlacedIdx]; if (!tw) return;
+    const rIdx = cresOf(tw.type);
+    S.res[rIdx] += Math.floor(towerCost(tw.type, 0) * 0.5);
+    S.towers.splice(selPlacedIdx, 1);
+    selPlacedIdx = -1;
+    SFX.play('boom');
+    compute(); updateUI();
+  };
+
+  $('craftBtn').onclick = () => { startCraft(selSlot, selTier); SFX.play('build'); updateUI(); };
+  $('bossCraftShop').addEventListener('click', e => {
+    const b = e.target.closest('[data-bosscraft]');
+    if (!b) return;
+    craftBossRecipe(b.dataset.bosscraft);
+    SFX.play('build');
+  });
+  $('pull1').onclick = () => { pull(1); updateUI(); };
+  $('pull10').onclick = () => { pull(10); updateUI(); };
+  $('acraft').onchange = e => { S.auto.craft = e.target.checked; };
+  $('rbBtn').onclick = () => { if (rbArm > Date.now()) { rbArm = 0; rebirth(); } else rbArm = Date.now() + 4000; updateUI(); };
+  $('ascBtn').onclick = () => { if (ascArm > Date.now()) { ascArm = 0; ascend(); } else ascArm = Date.now() + 4000; updateUI(); };
+
+  $('saveNow').onclick = () => { save(); toast('セーブしました'); };
+  $('exportBtn').onclick = () => {
+    const b = $('saveBox');
+    b.value = btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+    b.select();
+    try { document.execCommand('copy'); toast('セーブコードをコピーしました'); }
+    catch (e) { toast('セーブコードを書き出しました'); }
+  };
+  $('importBtn').onclick = () => {
+    try {
+      const o = JSON.parse(decodeURIComponent(escape(atob($('saveBox').value.trim()))));
+      S = merge(o); save(); buildStagePath(); buildShops(); monDirty = true; updateUI();
+      toast('セーブデータを読み込みました');
+    } catch (e) { toast('コードを読み込めませんでした'); }
+  };
+  $('resetBtn').onclick = () => {
+    if (rsArm > Date.now()) {
+      rsArm = 0; S = fresh(); save(); buildStagePath(); buildShops(); monDirty = true;
+      toast('データを初期化しました');
+    } else rsArm = Date.now() + 4000;
+    updateUI();
+  };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+}
+
+function save() {
+  S.ts = Date.now();
+  try {
+    localStorage.setItem(KEY, JSON.stringify(S));
+    $('saveSt').textContent = '最終保存: ' + new Date().toLocaleTimeString('ja-JP');
+  } catch (e) {}
+}
+
+function merge(o) {
+  const f = fresh();
+  if (o && typeof o === 'object') {
+    for (const k in f) if (o[k] !== undefined) f[k] = o[k];
+  }
+  f.auto = Object.assign({ up: false, craft: false, wave: false, watch: false }, f.auto);
+  if (!Array.isArray(f.towers)) f.towers = [];
+  if (!Number.isInteger(f.stageUnlocked)) f.stageUnlocked = Math.max(0, Math.min(15, f.stage || 0));
+  f.stageUnlocked = Math.max(f.stageUnlocked, STAGE_UNLOCK_WAVES.reduce((best, req, i) => f.maxWave >= req ? i : best, 0));
+  if (!Array.isArray(f.gatherers)) f.gatherers = Array(48).fill(0);
+  f.gatherers = Array.from({length:48}, (_,i) => Math.max(0, Math.floor(Number(f.gatherers[i]) || 0)));
+  if (!Array.isArray(f.relics)) f.relics = [];
+  if (!Array.isArray(f.friends)) f.friends = [];
+  if (typeof f.playerName !== 'string') f.playerName = '';
+  if (!Array.isArray(f.eqRelics) || f.eqRelics.length !== 3) f.eqRelics = [null, null, null];
+  if (!f.starsNode || typeof f.starsNode !== 'object') f.starsNode = {};
+  if (!f.runBoons || typeof f.runBoons !== 'object') f.runBoons = { atk: 0, spd: 0, prod: 0, crit: 0, soul: 0, hp: 0 };
+  if (!Number.isInteger(f.eventMode) || f.eventMode < -1 || f.eventMode > 2) f.eventMode = -1;
+  if (!Number.isInteger(f.eventWave) || f.eventWave < 1 || f.eventWave > 3) f.eventWave = 1;
+  if (!Array.isArray(f.eventClears)) f.eventClears = [false, false, false];
+  f.eventClears = [0,1,2].map(i => !!f.eventClears[i]);
+  if (!Number.isInteger(f.leaderId) || f.leaderId < 0 || f.leaderId > 6) f.leaderId = 0;
+  if (!Array.isArray(f.rareOwned)) f.rareOwned = [];
+  f.rareOwned = Array.from({length:11}, (_,i) => !!f.rareOwned[i]);
+  if (!Number.isFinite(f.taElapsed) || f.taElapsed < 0) f.taElapsed = 0;
+  if (!Array.isArray(f.taCleared)) f.taCleared = [false, false, false];
+  f.taCleared = [0,1,2].map(i => !!f.taCleared[i]);
+  if (!f.bossGear || typeof f.bossGear !== 'object') f.bossGear = {};
+  f.bossMaterials = Object.assign({ meteor:0, abyss:0, dragon:0, genesis:0, essence:0 }, f.bossMaterials || {});
+  for (const k of BOSS_MATERIAL_KEYS) f.bossMaterials[k] = Math.max(0, Number(f.bossMaterials[k]) || 0);
+  f.bossKills = Math.max(0, Math.floor(Number(f.bossKills) || 0));
+  return f;
+}
+
+function load() {
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  S = merge(o);
+  const tKey = todayKey();
+  if (S.lastVisitDay !== tKey) {
+    S.streak = (S.streak || 0) + 1;
+    S.lastVisitDay = tKey;
+  }
+  return !!o;
+}
+
+function init() {
+  const had = load();
+  buildStagePath();
+  buildUI();
+  bindEvents();
+
+  const titleScreen = $('titleScreen');
+  if (titleScreen) {
+    $('titleHeroPreview').innerHTML = [0, 2, 8, 11]
+      .map(id => `<img src="${getTowerSprite(id).dataUrl}" alt="${WN[id]}">`)
+      .join('');
+    const closeTitle = () => {
+      titleScreen.classList.add('is-hidden');
+      if (typeof SFX !== 'undefined' && SFX.play) SFX.play('clear');
+    };
+    $('startGameBtn').onclick = closeTitle;
+    if (had) {
+      const contBtn = $('startContinueBtn');
+      contBtn.hidden = false;
+      contBtn.textContent = `続きから再開（WAVE ${S.wave} / 連続${S.streak}日目）`;
+      contBtn.onclick = closeTitle;
+    }
+  }
+
+  TD.autoWave = S.auto.wave; $('autoWave').checked = S.auto.wave;
+  TD.autoUp = S.auto.up; $('autoUp').checked = S.auto.up;
+  TD.idleWatch = !!S.auto.watch;
+  $('acraft').checked = S.auto.craft;
+  $('playerName').value = S.playerName || '';
+
+  const off = (Date.now() - S.ts) / 1000;
+  const cap = (8 + 2 * sl('off')) * 3600;
+  if (had && off > 60) {
+    const dt = Math.min(off, cap);
+    compute();
+    const before = S.res[0];
+    const beforeSouls = S.souls;
+    tick(dt);
+    toast(`おかえりなさい（${S.streak}日目）！${fmtT(dt)}分の放置戦果：木材+${fmt(S.res[0] - before)} / 魂+${fmt(S.souls - beforeSouls)}`, 4800);
+  } else if (had) {
+    toast(`おかえりなさい！星屑の工房へようこそ（${S.streak}日目）`, 3000);
+  }
+
+  lastTs = Date.now();
+  compute();
+  updateUI();
+
+  function loop() {
+    const now = Date.now();
+    const rawDt = Math.min((now - lastTs) / 1000, 0.25);
+    lastTs = now;
+
+    tick(rawDt);
+    updateTD(rawDt);
+    renderTD();
+
+    accSave += rawDt;
+    if (accSave >= 10) { accSave = 0; save(); }
+    accUI += rawDt;
+    if (accUI >= 0.2) { accUI = 0; updateUI(); }
+
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+
+window.onload = init;
+</script>
+</body>
+</html>

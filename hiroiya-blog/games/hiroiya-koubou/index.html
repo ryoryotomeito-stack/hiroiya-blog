@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+
+<html lang="ja"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<title>拾い屋工房 DX - 放置クラフト×自動バトル×魔物合成RPG</title>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0b1017;--bg2:#121a24;--panel:#16202e;--panel2:#1e2c3e;--panel-hi:#26384f;
+  --ink:#eef4fa;--mute:#8ca2b8;--line:#2d4056;--gold:#f5bc3b;--gold-deep:#9e6b0b;
+  --accent:#2ec49b;--accent-deep:#15785d;--accent-ink:#031c15;
+  --danger:#ef5350;--danger-deep:#961f1d;--hp:#43d97b;--soul:#c67eff;--soul-deep:#6827a3;
+  --n:#9aa8b6;--r:#54a8ff;--sr:#c07dff;--ssr:#ffca3a;--ur:#ff6b9d;
+  --wood:#d4924c;--stone:#a3b2c2;--herb:#5fd46e;--ore:#64a6ed;--crystal:#b589ff;
+  --f-disp:'DotGothic16','Zen Kaku Gothic New',monospace;
+  --f-body:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;background:radial-gradient(circle at top,#162436 0%,#080c12 100%);
+  color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5;
+  min-height:100vh;padding-bottom:calc(3.2rem + env(safe-area-inset-bottom,0px));
+}
+.wrap{
+  max-width:62rem;margin:0 auto;
+  padding:max(8px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px));
+}
+h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0}
+.num{font-variant-numeric:tabular-nums}
+.mute{color:var(--mute)}
+.sub{font-size:.78rem;color:var(--mute)}
+
+/* ヘッダー */
+header.top{
+  display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap;
+  padding:.42rem .65rem;background:linear-gradient(180deg,#1d2c3d,#131d28);
+  border:1px solid var(--line);border-radius:8px;margin-bottom:.48rem;
+  box-shadow:0 4px 12px rgba(0,0,0,.45);
+}
+.brand{display:flex;align-items:baseline;gap:.48rem;flex-wrap:wrap}
+.brand h1{
+  font-size:1.35rem;letter-spacing:.06em;color:var(--gold);
+  text-shadow:0 2px 0 #4a3000,0 0 12px rgba(245,188,59,.4);
+}
+.rank-pill{
+  font-family:var(--f-disp);font-size:.74rem;padding:2px 7px;border-radius:5px;
+  background:rgba(245,188,59,.15);border:1px solid rgba(245,188,59,.5);color:var(--gold);
+}
+.ws-pill{
+  font-family:var(--f-disp);font-size:.74rem;padding:2px 7px;border-radius:5px;
+  background:rgba(46,196,155,.15);border:1px solid rgba(46,196,155,.5);color:#7ef5d2;
+}
+.audio-ctl{display:flex;gap:.32rem;align-items:center}
+.pill-btn{
+  font-family:var(--f-disp);font-size:.75rem;padding:.28rem .55rem;border-radius:6px;
+  border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;
+  display:inline-flex;align-items:center;gap:.25rem;transition:transform .08s,background .15s;
+}
+.pill-btn:active{transform:translateY(1px)}
+.pill-btn.on{border-color:var(--accent);background:rgba(46,196,155,.18);color:#7ef5d2}
+.pill-btn.gold-btn{border-color:var(--gold);background:rgba(245,188,59,.16);color:var(--gold)}
+
+/* 上部常設：リアルタイム自動バトルアリーナ */
+.arena-wrap{
+  position:relative;border:2px solid var(--line);border-radius:10px;overflow:hidden;
+  background:#0b1119;margin-bottom:.52rem;box-shadow:0 6px 22px rgba(0,0,0,.55);
+}
+.arena-wrap.boss-mode{border-color:#e04848;box-shadow:0 0 20px rgba(239,83,80,.4)}
+.arena-wrap.abyss-mode{border-color:#b86bff;box-shadow:0 0 22px rgba(184,107,255,.38)}
+.arena-wrap.fever-mode{border-color:var(--gold);box-shadow:0 0 24px rgba(245,188,59,.62)}
+
+.arena-hud{
+  display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap;
+  padding:.34rem .58rem;background:rgba(11,17,25,.94);border-bottom:1px solid rgba(255,255,255,.08);
+  font-size:.79rem;
+}
+.stage-badge{
+  font-family:var(--f-disp);color:var(--gold);font-size:.9rem;display:flex;align-items:center;gap:.42rem;flex-wrap:wrap;
+}
+.curse-tag{
+  font-size:.7rem;padding:1px 6px;border-radius:4px;background:rgba(239,83,80,.22);
+  border:1px solid #ff6b6b;color:#ff9e9e;
+}
+.wave-dots{display:inline-flex;gap:3px;align-items:center}
+.wdot{width:8px;height:8px;border-radius:2px;background:#273545;border:1px solid #42576e}
+.wdot.done{background:var(--accent);border-color:#7ef5d2}
+.wdot.cur{background:var(--gold);border-color:#fff;box-shadow:0 0 6px var(--gold)}
+.wdot.boss{width:11px;height:11px;background:#4a1f24;border-color:#a83838}
+.wdot.boss.cur{background:#ff4d4d;box-shadow:0 0 8px #ff4d4d}
+.arena-controls{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+.mini-chk{
+  display:inline-flex;align-items:center;gap:.2rem;font-size:.72rem;color:var(--mute);
+  background:var(--panel);padding:.16rem .4rem;border-radius:5px;border:1px solid var(--line);cursor:pointer;user-select:none;
+}
+.mini-chk input{accent-color:var(--accent);margin:0}
+
+.canvas-box{position:relative;width:100%;height:212px;cursor:pointer;user-select:none}
+#battleCanvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+.arena-actions{
+  position:absolute;left:8px;right:8px;bottom:6px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;gap:6px;
+}
+.tap-hint{
+  font-family:var(--f-disp);font-size:.71rem;color:rgba(255,255,255,.84);
+  background:rgba(0,0,0,.6);padding:3px 7px;border-radius:5px;border:1px solid rgba(255,255,255,.16);
+}
+.heal-btn{
+  pointer-events:auto;font-family:var(--f-disp);font-size:.75rem;padding:4px 9px;border-radius:6px;
+  border:1px solid #5fd46e;background:rgba(18,56,32,.9);color:#98ffaa;cursor:pointer;
+  box-shadow:0 2px 8px rgba(0,0,0,.55);transition:transform .08s;
+}
+.heal-btn:active:not(:disabled){transform:scale(.95)}
+.heal-btn:disabled{opacity:.45;cursor:not-allowed;border-color:var(--line);color:var(--mute);background:rgba(20,28,38,.82)}
+
+/* HP＆フィーバーダブルバー */
+.status-bars{
+  display:grid;grid-template-columns:1.25fr 1fr;gap:.55rem;padding:.32rem .58rem;
+  background:#101722;border-top:1px solid rgba(255,255,255,.07);font-size:.74rem;
+}
+@media(max-width:540px){.status-bars{grid-template-columns:1fr;gap:.26rem}}
+.sbar-row{display:flex;align-items:center;gap:.42rem}
+.sbar-lbl{font-family:var(--f-disp);white-space:nowrap}
+.sbar-lbl.hp{color:#6ef59e}
+.sbar-lbl.fv{color:var(--gold)}
+.bar-track{flex:1;height:10px;background:#080c12;border:1px solid #2b3d50;border-radius:99px;overflow:hidden;position:relative}
+.bar-fill{height:100%;width:0%;transition:width .13s linear}
+.bar-fill.hp{background:linear-gradient(90deg,#239e56,#54eb8c)}
+/* 素材＆魔魂バー（コンパクトな常駐所持数ヘッダー） */
+.resbar{display:grid;grid-template-columns:repeat(6,1fr);gap:.32rem;margin-bottom:.52rem}
+@media(max-width:680px){.resbar{grid-template-columns:repeat(3,1fr);gap:.26rem}}
+.chip{
+  border:1px solid var(--line);background:rgba(18,26,36,.88);
+  padding:.26rem .42rem;border-radius:6px;min-width:0;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.chip.soul-chip{border-color:rgba(198,126,255,.48);background:rgba(36,23,54,.88)}
+.chip .cn{font-size:.68rem;color:var(--mute);display:flex;gap:.24rem;align-items:center;white-space:nowrap}
+.chip .num{font-family:var(--f-disp);font-size:.98rem;display:block;line-height:1.15;overflow-wrap:anywhere}
+.chip small{font-size:.64rem;color:var(--accent);display:block;line-height:1.1}
+.chip.soul-chip small{color:#d89eff}
+.chip.off{opacity:.42}
+@media(max-width:680px){
+  .chip{padding:.22rem .36rem}
+  .chip .num{font-size:.9rem}
+  .chip small{font-size:.6rem}
+}
+
+.sw{display:inline-block;width:.58rem;height:.58rem;transform:rotate(45deg);background:var(--mute);flex:none;border-radius:1px}
+.sw.wood{background:var(--wood)}.sw.stone{background:var(--stone)}.sw.herb{background:var(--herb)}
+.sw.ore{background:var(--ore)}.sw.crystal{background:var(--crystal)}.sw.soul{background:var(--soul);box-shadow:0 0 6px var(--soul)}
+.sw.unk{background:none;border:1px dashed var(--mute)}
+
+/* ナビゲーションタブ（6タブ） */
+nav.tabs{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:.24rem;margin-bottom:.68rem;
+  background:var(--bg2);padding:.26rem;border-radius:9px;border:1px solid var(--line);
+}
+@media(max-width:520px){nav.tabs{grid-template-columns:repeat(3,1fr)}}
+nav.tabs button{
+  font-family:var(--f-disp);font-size:.84rem;letter-spacing:.02em;background:transparent;color:var(--mute);
+  border:1px solid transparent;border-radius:6px;padding:.46rem .12rem;cursor:pointer;position:relative;
+  transition:all .15s;
+}
+nav.tabs button:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+nav.tabs button[aria-selected="true"]{
+  color:#fff;background:linear-gradient(180deg,var(--panel-hi),var(--panel));
+  border-color:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.35);
+}
+.badge{
+  position:absolute;top:2px;right:3px;background:var(--danger);color:#fff;
+  font-family:var(--f-disp);font-size:.62rem;padding:0 4px;border-radius:99px;line-height:1.35;
+}
+
+/* 共通パネル・カード・ボタン */
+.stack{display:grid;gap:.62rem}
+.panel{
+  border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),#131c27);
+  padding:.7rem .8rem;border-radius:9px;min-width:0;box-shadow:0 3px 10px rgba(0,0,0,.25);
+}
+.panel.highlight{border-color:var(--gold);background:linear-gradient(180deg,#262117,#161820)}
+.panel.rebirth-box{border-color:#c67eff;background:linear-gradient(180deg,#251936,#141321)}
+.panel h2{font-size:1.0rem;color:var(--gold);margin-bottom:.26rem;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.grow{flex:1;min-width:8rem}
+.nm{font-weight:700}
+.nm.big{font-family:var(--f-disp);font-weight:400;font-size:1.15rem}
+.amt{font-family:var(--f-disp);font-size:1.24rem;min-width:4.6rem;text-align:right;color:#fff}
+.row.locked{opacity:.5;border-style:dashed}
+
+.btn{
+  font-family:var(--f-disp);font-size:.86rem;letter-spacing:.03em;
+  background:linear-gradient(180deg,#35d4a8,var(--accent));color:var(--accent-ink);
+  border:0;border-radius:7px;padding:.45rem .82rem;cursor:pointer;font-weight:700;
+  box-shadow:0 3px 0 var(--accent-deep),0 4px 10px rgba(0,0,0,.3);
+  transition:transform .07s,filter .15s;
+}
+.btn:hover:not(:disabled){filter:brightness(1.08)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--accent-deep)}
+.btn:disabled{background:var(--panel2);color:var(--mute);box-shadow:0 3px 0 #101620;cursor:not-allowed;font-weight:400}
+.btn.gold{background:linear-gradient(180deg,#ffd15c,var(--gold));color:#241600;box-shadow:0 3px 0 var(--gold-deep)}
+.btn.soul{background:linear-gradient(180deg,#d8a1ff,var(--soul));color:#1c0630;box-shadow:0 3px 0 var(--soul-deep)}
+.btn.danger{background:linear-gradient(180deg,#ff6e6b,var(--danger));color:#fff;box-shadow:0 3px 0 var(--danger-deep)}
+.btn.ghost{
+  background:var(--panel2);color:var(--ink);border:1px solid var(--line);
+  box-shadow:none;padding:.34rem .66rem;font-weight:400;
+}
+.btn.ghost:hover:not(:disabled){border-color:var(--accent);color:#fff}
+.btn.sm{font-size:.76rem;padding:.3rem .54rem}
+
+.cost{display:flex;flex-wrap:wrap;gap:.28rem;margin-top:.24rem}
+.cc{
+  display:inline-flex;align-items:center;gap:.26rem;font-size:.74rem;
+  border:1px solid var(--line);border-radius:5px;padding:.08rem .42rem;background:rgba(9,14,20,.72);
+}
+.cc b{font-weight:700;color:#7ef5d2}
+.cc.short{border-color:rgba(239,83,80,.48)}
+.cc.short b{color:#ff7b78}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.2rem,1fr));gap:.58rem}
+.card{display:flex;flex-direction:column;gap:.4rem;justify-content:space-between}
+.card-actions{display:flex;gap:.38rem;flex-wrap:wrap;margin-top:.22rem}
+ul.fx{list-style:none;margin:0;padding:0;font-size:.79rem;color:#b8cbe0}
+ul.fx li::before{content:"▸ ";color:var(--accent)}
+
+/* 装備品質ランク（並・良質・傑作） */
+.qual-badge{
+  font-family:var(--f-disp);font-size:.72rem;padding:1px 6px;border-radius:4px;border:1px solid;
+}
+.qual-0{color:var(--mute);border-color:var(--line);background:rgba(0,0,0,.3)}
+.qual-1{color:#64d8ff;border-color:#54a8ff;background:rgba(84,168,255,.15)}
+.qual-2{color:#ffe066;border-color:#ffd24a;background:rgba(255,210,74,.2);box-shadow:0 0 8px rgba(255,210,74,.35)}
+.done-item{
+  display:flex;flex-wrap:wrap;gap:.3rem .65rem;align-items:center;justify-content:space-between;
+  padding:.38rem .5rem;border-radius:6px;border:1px solid rgba(255,255,255,.07);background:rgba(10,15,22,.55);
+}
+.done-item.q2{border-color:rgba(255,210,74,.55);background:linear-gradient(90deg,rgba(255,210,74,.1),rgba(10,15,22,.6))}
+
+/* ドット絵＆レアリティ */
+.sprbox{display:flex;align-items:center;justify-content:center;flex:none;position:relative}
+.spr{image-rendering:pixelated;display:block;height:auto}
+.s3 .spr{width:34px}.s6 .spr{width:64px}.s10 .spr{width:100px}
+.sprbox.s3{width:36px;height:30px}.sprbox.s6{width:68px;height:56px}.sprbox.s10{width:106px;height:90px}
+.spr.dim{filter:grayscale(1) brightness(.5);opacity:.35}
+
+.rar{font-family:var(--f-disp);font-size:.69rem;border:1px solid currentColor;border-radius:4px;padding:0 .28rem;letter-spacing:.04em}
+.rar.N{color:var(--n)}.rar.R{color:var(--r)}.rar.SR{color:var(--sr)}.rar.SSR{color:var(--ssr);box-shadow:0 0 8px rgba(255,202,58,.45)}
+.rar.UR{color:var(--ur);box-shadow:0 0 10px rgba(255,107,157,.55)}
+
+/* 召喚演出・図鑑・なつき度 */
+.summon-stage{
+  position:relative;overflow:hidden;border:1px solid var(--gold);
+  background:radial-gradient(circle at center,#2c233d 0%,#141824 100%);
+}
+.summon-stage.ssr-glow{border-color:#ffe066;box-shadow:0 0 24px rgba(255,202,58,.5)}
+.summon-stage.sr-glow{border-color:#d29eff;box-shadow:0 0 18px rgba(192,125,255,.4)}
+.magic-ring{
+  position:absolute;left:-20px;top:-20px;width:140px;height:140px;border-radius:50%;
+  border:2px dashed rgba(245,188,59,.35);pointer-events:none;animation:spin 12s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.result-grid{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.42rem}
+.mini-pull{
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:.36rem .46rem;
+  border-radius:7px;border:1px solid var(--line);background:rgba(0,0,0,.38);min-width:70px;
+  animation:popIn .3s cubic-bezier(.2,1.4,.4,1) backwards;
+}
+.mini-pull.R{border-color:rgba(84,168,255,.5)}
+.mini-pull.SR{border-color:rgba(192,125,255,.7);background:rgba(192,125,255,.1)}
+.mini-pull.SSR{border-color:var(--ssr);background:rgba(255,202,58,.16);box-shadow:0 0 12px rgba(255,202,58,.35)}
+@keyframes popIn{from{transform:scale(.4) translateY(10px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+
+.odds{display:flex;flex-wrap:wrap;gap:.36rem .68rem;margin:.2rem 0}
+.odds div{display:flex;align-items:center;gap:.26rem;font-size:.74rem;color:var(--mute)}
+
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.6rem,1fr));gap:.48rem}
+.tile{
+  border:1px solid var(--line);background:rgba(12,18,26,.78);border-radius:8px;
+  padding:.5rem;display:flex;flex-direction:column;gap:.24rem;position:relative;
+}
+.tile.owned{border-color:#385069}
+.tile.in-party{border-color:var(--accent);box-shadow:inset 0 0 12px rgba(46,196,155,.14)}
+.tile.mutant{border-color:rgba(255,107,157,.45);background:linear-gradient(180deg,rgba(46,20,38,.55),rgba(12,18,26,.85))}
+.tile .top{display:flex;justify-content:space-between;align-items:center;gap:.28rem}
+.lv-tag{font-family:var(--f-disp);font-size:.75rem;color:var(--gold)}
+.love-tag{font-family:var(--f-disp);font-size:.72rem;color:#ff85b3}
+.speech-bubble{
+  font-size:.72rem;color:#d6e6f5;background:rgba(255,255,255,.06);border-radius:5px;
+  padding:2px 6px;border-left:2px solid var(--accent);margin-top:2px;
+}
+
+/* パーティスロット */
+.party-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:.46rem;margin:.46rem 0}
+@media(max-width:560px){.party-slots{grid-template-columns:repeat(2,1fr)}}
+.slot-card{
+  border:1px dashed var(--line);background:rgba(9,14,20,.65);border-radius:8px;
+  padding:.46rem;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:.2rem;
+}
+.slot-card.filled{border-style:solid;border-color:var(--accent);background:linear-gradient(180deg,#1c2c3c,#131e2a)}
+.slot-card.locked{opacity:.52;background:rgba(0,0,0,.32)}
+
+/* ギルド依頼ボード */
+.quest-card{
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;
+  padding:.52rem .68rem;border-radius:8px;border:1px solid var(--line);background:rgba(11,17,25,.75);
+}
+.quest-card.done{border-color:var(--gold);background:rgba(245,188,59,.13)}
+.q-prog{height:6px;background:#0a0f17;border-radius:99px;overflow:hidden;margin-top:4px;border:1px solid #2b3d50}
+.q-prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),#7ef5d2)}
+
+/* ランキングテーブル */
+.lb-list{display:grid;gap:.34rem;margin-top:.48rem}
+.lb-row{
+  display:flex;align-items:center;gap:.58rem;padding:.42rem .62rem;border-radius:7px;
+  border:1px solid var(--line);background:rgba(11,17,25,.75);font-size:.81rem;
+}
+.lb-row.me{
+  border-color:var(--gold);background:linear-gradient(90deg,rgba(245,188,59,.2),rgba(46,196,155,.12));
+  box-shadow:0 0 12px rgba(245,188,59,.22);
+}
+.lb-rank{font-family:var(--f-disp);font-size:.98rem;min-width:3.8rem;text-align:center}
+.lb-rank.r1{color:#ffd24a;text-shadow:0 0 8px rgba(255,210,74,.6)}
+.lb-rank.r2{color:#d8e4f0}
+.lb-rank.r3{color:#e09a5c}
+.league-badge{
+  font-family:var(--f-disp);font-size:.74rem;padding:2px 8px;border-radius:5px;
+  border:1px solid currentColor;letter-spacing:.04em;
+}
+.lb-sep{
+  text-align:center;color:var(--mute);font-family:var(--f-disp);font-size:.76rem;
+  padding:.15rem 0;letter-spacing:.15em;
+}
+
+/* 実績 */
+.ach-item{
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;
+  padding:.54rem .68rem;border:1px solid var(--line);border-radius:8px;background:rgba(11,17,25,.7);
+}
+.ach-item.ready{border-color:var(--gold);background:rgba(245,188,59,.11)}
+.ach-item.claimed{opacity:.55}
+
+footer{margin-top:1.3rem;display:flex;flex-wrap:wrap;gap:.55rem 1rem;align-items:center;padding-top:.72rem;border-top:1px solid var(--line)}
+footer p{flex:1;min-width:12rem}
+
+.toast{
+  position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;pointer-events:none;z-index:60;
+  padding:1rem max(16px,env(safe-area-inset-right,0px)) calc(1rem + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+}
+.toast[hidden]{display:none}
+.toast .t{
+  background:#101822;color:#fff;border:1px solid var(--gold);border-radius:8px;
+  padding:.46rem .92rem;font-family:var(--f-disp);font-size:.86rem;box-shadow:0 6px 20px rgba(0,0,0,.65);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="brand">
+<h1>拾い屋工房 DX</h1>
+<span class="ws-pill" id="headerWorkshop">工房Lv.1 見習いの木造小屋</span>
+<span class="rank-pill" id="headerRank" style="color: rgb(196, 138, 76); border-color: rgb(196, 138, 76);">全国 7,212位 / 10,000人</span>
+<span class="rank-pill" id="headerBest" style="border-color:var(--accent);color:#7ef5d2">最高到達: Wave 5</span>
+</div>
+<div class="audio-ctl">
+<button class="pill-btn" id="btnBgm" type="button">♪ BGM: OFF</button>
+<button class="pill-btn on" id="btnSe" type="button">🔊 SE: ON</button>
+</div>
+</header>
+<!-- 常設：リアルタイム自動バトルアリーナ -->
+<section aria-label="自動バトル画面" class="arena-wrap boss-mode" id="arenaWrap">
+<div class="arena-hud">
+<div class="stage-badge">
+<span id="stageTitle">ステージ1: はじまりの森</span>
+<span class="curse-tag" hidden="" id="curseTag">呪い発動中</span>
+<span class="wave-dots" id="waveDots"><span class="wdot done"></span><span class="wdot done"></span><span class="wdot done"></span><span class="wdot done"></span><span class="wdot boss cur"></span></span>
+</div>
+<div class="arena-controls">
+<span class="sub num" id="statSummary">DPS 13.8 / DEF 2</span>
+<label class="mini-chk" title="ボス撃破後に自動で次のステージ・Waveへ進みます">
+<input checked="" id="chkAutoNext" type="checkbox"/> 自動進行
+        </label>
+<button class="pill-btn gold-btn" id="btnStageSelect" type="button">ステージ・カース</button>
+</div>
+</div>
+<div class="canvas-box" id="canvasBox" title="タップで雷撃追撃＆コンボ加算！行商人やトロッコもタップで捕獲！">
+<canvas height="212" id="battleCanvas" width="1142"></canvas>
+<div class="arena-actions">
+<span class="tap-hint" id="tapHint">⚡ タップで雷撃追撃＆コンボ！トロッコ出現時は即タップ！</span>
+<button class="heal-btn" disabled="" id="btnHeal" type="button">🌿 薬草応急手当 (薬草5)</button>
+</div>
+</div>
+<div class="status-bars">
+<div class="sbar-row">
+<span class="sbar-lbl hp">❤️ HP</span>
+<div class="bar-track"><div class="bar-fill hp" id="hpFill" style="width: 49.7849%;"></div></div>
+<span class="sub num" id="hpText">44 / 90</span>
+</div>
+<div class="sbar-row">
+<span class="sbar-lbl fv" id="feverLabel">🔥 FEVER</span>
+<div class="bar-track"><div class="bar-fill fv" id="feverFill" style="width: 40%;"></div></div>
+<span class="sub num" id="feverPct">40%</span>
+</div>
+</div>
+</section>
+<!-- 5素材＋魔魂バー -->
+<div class="resbar" id="resbar"><div class="chip"><span class="cn"><i class="sw wood"></i><span>木材</span></span><b class="num">44</b><small>+1.00/秒</small></div><div class="chip off"><span class="cn"><i class="sw stone"></i><span>？？？</span></span><b class="num">―</b><small>未発見</small></div><div class="chip off"><span class="cn"><i class="sw herb"></i><span>？？？</span></span><b class="num">―</b><small>未発見</small></div><div class="chip off"><span class="cn"><i class="sw ore"></i><span>？？？</span></span><b class="num">―</b><small>未発見</small></div><div class="chip off"><span class="cn"><i class="sw crystal"></i><span>？？？</span></span><b class="num">―</b><small>未発見</small></div><div class="chip soul-chip"><span class="cn"><i class="sw soul"></i>魔魂</span><b class="num" style="color:#e0b0ff">14</b><small>討伐獲得</small></div></div>
+<!-- 6タブナビゲーション -->
+<nav class="tabs" role="tablist">
+<button aria-selected="true" data-tab="gather" id="tab-gather" role="tab">採取・設備</button>
+<button aria-selected="false" data-tab="battle" id="tab-battle" role="tab">編成・魔魂</button>
+<button aria-selected="false" data-tab="train" id="tab-train" role="tab">鍛錬</button>
+<button aria-selected="false" data-tab="craft" id="tab-craft" role="tab">工房・傑作</button>
+<button aria-selected="false" data-tab="summon" id="tab-summon" role="tab">召喚・合成</button>
+<button aria-selected="false" data-tab="rank" id="tab-rank" role="tab">依頼・順位</button>
+</nav>
+<main id="view"><div class="stack"><div class="stack"><div class="panel"><h2>⛏️ 手動採集 ＆ 採集内訳</h2><p class="sub" style="margin-bottom:.42rem">ボタンを押すと即座に素材を拾えます（上部のバーは全タブ共通の現在所持数です）。</p><div class="stack"><div class="row" style="padding:.42rem .55rem;border:1px solid var(--line);border-radius:7px;background:rgba(10,15,22,.55)"><i class="sw wood"></i><div class="grow"><div class="nm">木材 <span class="sub num">(+1.00/秒)</span></div><div class="sub">うち魔物採集分: +0.00/秒</div></div><button class="btn sm" type="button">拾う +1.00</button></div><div class="row locked" style="padding:.38rem .5rem;border:1px dashed var(--line);border-radius:7px"><i class="sw unk"></i><div class="grow"><div class="nm">？？？</div><div class="sub">工房で道具を作ると発見できる</div></div></div><div class="row locked" style="padding:.38rem .5rem;border:1px dashed var(--line);border-radius:7px"><i class="sw unk"></i><div class="grow"><div class="nm">？？？</div><div class="sub">工房で道具を作ると発見できる</div></div></div><div class="row locked" style="padding:.38rem .5rem;border:1px dashed var(--line);border-radius:7px"><i class="sw unk"></i><div class="grow"><div class="nm">？？？</div><div class="sub">工房で道具を作ると発見できる</div></div></div><div class="row locked" style="padding:.38rem .5rem;border:1px dashed var(--line);border-radius:7px"><i class="sw unk"></i><div class="grow"><div class="nm">？？？</div><div class="sub">工房で道具を作ると発見できる</div></div></div></div></div><div class="panel"><h2>🏠 工房の設備アップグレード（工房Lv.1：見習いの木造小屋）</h2><p class="sub" style="margin-bottom:.48rem">設備を育てることで工房が豪華になり、採集効率・回復・傑作率・召喚割引が永久強化されます。</p><div class="grid"><div class="panel card" style=""><div><div class="row"><span class="nm grow">🔥 溶鉱かまど</span><span class="lv-tag">Lv.0</span></div><div class="sub" style="margin-top:.2rem">全素材の自動採集効率 +12% / Lv</div><div class="cost"><span class="cc"><i class="sw wood"></i>木材 <b>44</b> / 30</span></div></div><button class="btn sm" type="button">設備を増築</button></div><div class="panel card" style="opacity:.5"><div><div class="row"><span class="nm grow">🌿 薬草の温室庭園</span><span class="lv-tag">Lv.0</span></div><div class="sub" style="margin-top:.2rem">毎秒HP自然回復 +15% ＆ 応急手当効果UP / Lv</div><div class="sub" style="color:#ff8a80">※「薬草」発見で解放</div></div><button class="btn sm" disabled="" type="button">設備を増築</button></div><div class="panel card" style="opacity:.5"><div><div class="row"><span class="nm grow">🔨 秘伝の鍛冶床</span><span class="lv-tag">Lv.0</span></div><div class="sub" style="margin-top:.2rem">装備クラフト時の「＋良質」「★傑作」出現率 +4% / Lv</div><div class="sub" style="color:#ff8a80">※「鉄鉱石」発見で解放</div></div><button class="btn sm" disabled="" type="button">設備を増築</button></div><div class="panel card" style="opacity:.5"><div><div class="row"><span class="nm grow">🔮 星詠みの召喚祭壇</span><span class="lv-tag">Lv.0</span></div><div class="sub" style="margin-top:.2rem">召喚陣の消費素材割引 +3%（最大45%）＆ トロッコ頻度UP / Lv</div><div class="sub" style="color:#ff8a80">※「魔晶石」発見で解放</div></div><button class="btn sm" disabled="" type="button">設備を増築</button></div></div></div></div></div></main>
+<footer>
+<p class="sub">進行はブラウザに自動保存。閉じていても最大8時間ぶんの素材・魔魂・なつき度が貯まります。</p>
+<button class="btn ghost sm" id="btnDownload" type="button">💾 HTMLを保存</button>
+<button class="btn ghost sm" id="reset" type="button">最初からやり直す</button>
+</footer>
+</div>
+<div class="toast" hidden="" id="toast"><div class="t"></div></div>
+<script>
+(()=>{
+'use strict';
+
+/* ==========================================================================
+   1. Web Audio API レトロBGM＆効果音シンセサイザー
+   ========================================================================== */
+const Sound = (() => {
+  let ctx = null, bgmOn = false, seOn = true, bgmTimer = null, step = 0;
+
+  function ensure() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) ctx = new AC();
+    }
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+
+  function tone(freq, type, dur, vol = 0.065, delay = 0, slideTo = null) {
+    if (!seOn && type !== 'bgm') return;
+    const c = ensure();
+    if (!c) return;
+    const t0 = c.currentTime + delay;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = type === 'bgm' ? 'square' : type;
+    osc.frequency.setValueAtTime(freq, t0);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t0 + dur);
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.linearRampToValueAtTime(vol, t0 + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(gain); gain.connect(c.destination);
+    osc.start(t0); osc.stop(t0 + dur + 0.02);
+  }
+
+  function noise(dur, vol = 0.06, delay = 0) {
+    if (!seOn) return;
+    const c = ensure();
+    if (!c) return;
+    const t0 = c.currentTime + delay;
+    const bufSize = Math.max(1, Math.floor(c.sampleRate * dur));
+    const buf = c.createBuffer(1, bufSize, c.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    const filter = c.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(900, t0);
+    const gain = c.createGain();
+    gain.gain.setValueAtTime(vol, t0);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(filter); filter.connect(gain); gain.connect(c.destination);
+    src.start(t0);
+  }
+
+  const MEL_FIELD = [
+    330, 0, 392, 440, 494, 0, 440, 392, 330, 0, 294, 330, 392, 0, 0, 0,
+    440, 0, 523, 587, 659, 0, 587, 523, 494, 0, 440, 392, 440, 0, 0, 0
+  ];
+  const BASS_FIELD = [
+    165, 165, 196, 196, 220, 220, 196, 196, 165, 165, 147, 147, 196, 196, 196, 147,
+    220, 220, 262, 262, 330, 330, 262, 262, 247, 247, 220, 220, 220, 220, 196, 165
+  ];
+  const MEL_BOSS = [
+    220, 233, 220, 196, 220, 262, 247, 220, 330, 349, 330, 294, 330, 392, 349, 330,
+    440, 466, 440, 392, 349, 330, 294, 262, 247, 262, 294, 330, 220, 0, 220, 0
+  ];
+
+  function bgmTick() {
+    if (!bgmOn) return;
+    const isBoss = Battle.isBoss() || (S && S.stage === 6);
+    const isFever = S && S.feverTime > 0;
+    const mel = isBoss ? MEL_BOSS : MEL_FIELD;
+    const idx = step % mel.length;
+    const f = mel[idx];
+    const b = BASS_FIELD[idx] * (isBoss ? 0.75 : 1);
+    const mult = isFever ? 1.122 : 1;
+
+    if (f > 0) tone(f * mult, 'bgm', 0.13, 0.022);
+    if (b > 0 && step % 2 === 0) {
+      const c = ensure();
+      if (c) {
+        const osc = c.createOscillator(), g = c.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(b * mult, c.currentTime);
+        g.gain.setValueAtTime(0.03, c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.18);
+        osc.connect(g); g.connect(c.destination);
+        osc.start(); osc.stop(c.currentTime + 0.19);
+      }
+    }
+    step++;
+    bgmTimer = setTimeout(bgmTick, isFever ? 130 : isBoss ? 146 : 184);
+  }
+
+  return {
+    unlock: ensure,
+    toggleBgm() { ensure(); bgmOn = !bgmOn; clearTimeout(bgmTimer); if (bgmOn) bgmTick(); return bgmOn; },
+    toggleSe() { ensure(); seOn = !seOn; if (seOn) this.click(); return seOn; },
+    click() { tone(660, 'sine', 0.05, 0.05); },
+    gather() { tone(520, 'triangle', 0.06, 0.06, 0, 780); tone(780, 'sine', 0.07, 0.05, 0.04, 1040); },
+    hit(crit = false) {
+      if (crit) { tone(880, 'sawtooth', 0.08, 0.05, 0, 300); noise(0.06, 0.06); }
+      else { tone(340, 'square', 0.04, 0.028, 0, 140); }
+    },
+    hurt(heavy = false) {
+      tone(heavy ? 130 : 180, 'sawtooth', heavy ? 0.18 : 0.1, heavy ? 0.08 : 0.05, 0, 55);
+      noise(heavy ? 0.14 : 0.07, heavy ? 0.075 : 0.045);
+    },
+    heal() { [523, 659, 784].forEach((f, i) => tone(f, 'sine', 0.12, 0.06, i * 0.05)); },
+    zap() { tone(1250, 'sawtooth', 0.09, 0.06, 0, 240); noise(0.07, 0.07); },
+    comboBurst() {
+      [587, 740, 880, 1175].forEach((f, i) => tone(f, 'sawtooth', 0.12, 0.06, i * 0.035));
+      noise(0.18, 0.08);
+    },
+    treasure() {
+      [659, 880, 1046, 1318, 1568].forEach((f, i) => tone(f, 'triangle', 0.14, 0.075, i * 0.045));
+    },
+    kill(boss = false) {
+      if (boss) { [523, 659, 784, 1046].forEach((f, i) => tone(f, 'square', 0.17, 0.065, i * 0.075)); noise(0.24, 0.08); }
+      else { tone(280, 'square', 0.08, 0.04, 0, 560); noise(0.05, 0.045); }
+    },
+    retreat() { [330, 294, 247, 196].forEach((f, i) => tone(f, 'triangle', 0.16, 0.06, i * 0.09)); },
+    craft(qual = 0) {
+      [0, 0.09, 0.18].forEach((d, i) => { tone(440 + i * 110, 'triangle', 0.07, 0.065, d, 220); noise(0.045, 0.06, d); });
+      if (qual === 2) [880, 1108, 1318, 1760].forEach((f, i) => tone(f, 'square', 0.18, 0.075, 0.28 + i * 0.055));
+      else if (qual === 1) [659, 880, 1108].forEach((f, i) => tone(f, 'triangle', 0.15, 0.065, 0.28 + i * 0.06));
+      else tone(880, 'sine', 0.2, 0.07, 0.28, 1320);
+    },
+    summon(rar) {
+      tone(330, 'sine', 0.16, 0.055, 0, 660);
+      if (rar === 'SSR' || rar === 'UR') [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 'square', 0.2, 0.075, 0.1 + i * 0.065));
+      else if (rar === 'SR') [440, 554, 659, 880].forEach((f, i) => tone(f, 'triangle', 0.16, 0.065, 0.08 + i * 0.065));
+      else tone(587, 'triangle', 0.15, 0.055, 0.09);
+    },
+    fever() { [440, 554, 659, 880, 1108].forEach((f, i) => tone(f, 'sawtooth', 0.13, 0.055, i * 0.05)); }
+  };
+})();
+
+/* ==========================================================================
+   2. ゲームデータ定義
+   ========================================================================== */
+const RES = [
+  {id:'wood',name:'木材',base:1,color:'#d4924c'},
+  {id:'stone',name:'石',base:0.6,color:'#a3b2c2'},
+  {id:'herb',name:'薬草',base:0.4,color:'#5fd46e'},
+  {id:'ore',name:'鉄鉱石',base:0.3,color:'#64a6ed'},
+  {id:'crystal',name:'魔晶石',base:0.15,color:'#b589ff'}
+];
+const RID = Object.fromEntries(RES.map(r => [r.id, r]));
+
+// 全17種の装備（品質ランク：0=並 1.0倍 / 1=＋良質 1.2倍 / 2=★傑作 1.5倍）
+const EQ = [
+  {id:'pick_wood',name:'木のつるはし',req:[],cost:{wood:25},wep:1,fx:[{k:'unlock',id:'stone'},{k:'heroAtk',v:6}]},
+  {id:'basket',name:'草かご',req:['pick_wood'],cost:{wood:40,stone:15},fx:[{k:'unlock',id:'herb'},{k:'heroHp',v:40}]},
+  {id:'axe_wood',name:'木の斧',req:['pick_wood'],cost:{wood:60,stone:20},wep:1,fx:[{k:'res',id:'wood',x:2},{k:'heroAtk',v:10}]},
+  {id:'hammer',name:'石のハンマー',req:['pick_wood'],cost:{wood:80,stone:60},wep:2,fx:[{k:'res',id:'stone',x:2},{k:'heroAtk',v:16}]},
+  {id:'pick_iron',name:'鉄のつるはし',req:['hammer'],cost:{wood:150,stone:120,herb:30},wep:2,fx:[{k:'unlock',id:'ore'},{k:'heroAtk',v:24}]},
+  {id:'mortar',name:'薬草の乳鉢',req:['basket'],cost:{stone:100,herb:60},fx:[{k:'res',id:'herb',x:2},{k:'regen',v:4}]},
+  {id:'collar',name:'革の首輪',req:['basket'],cost:{wood:300,herb:120},fx:[{k:'mon',x:1.25},{k:'partyAtk',x:1.2}]},
+  {id:'axe_iron',name:'鉄の斧',req:['axe_wood','pick_iron'],cost:{wood:200,ore:40},wep:3,fx:[{k:'res',id:'wood',x:2},{k:'heroAtk',v:45}]},
+  {id:'gloves',name:'採掘手袋',req:['pick_iron'],cost:{herb:80,ore:60},fx:[{k:'res',id:'ore',x:2},{k:'crit',v:5}]},
+  {id:'lantern',name:'魔晶のランタン',req:['pick_iron'],cost:{stone:300,herb:150,ore:120},fx:[{k:'unlock',id:'crystal'},{k:'heroHp',v:180}]},
+  {id:'armor',name:'魔物の鉄鎧',req:['collar','pick_iron'],cost:{herb:150,ore:150},fx:[{k:'mon',x:1.5},{k:'partyAtk',x:1.35},{k:'heroDef',v:12}]},
+  {id:'axe_crystal',name:'魔晶の斧',req:['axe_iron','lantern'],cost:{wood:800,ore:200,crystal:20},wep:4,fx:[{k:'res',id:'wood',x:3},{k:'heroAtk',v:120}]},
+  {id:'pick_crystal',name:'魔晶のつるはし',req:['gloves','lantern'],cost:{stone:600,ore:250,crystal:30},wep:4,fx:[{k:'res',id:'stone',x:3},{k:'res',id:'ore',x:2},{k:'heroAtk',v:150}]},
+  {id:'greenhouse',name:'魔草の温室',req:['mortar','lantern'],cost:{wood:600,herb:400,crystal:25},fx:[{k:'res',id:'herb',x:3},{k:'regen',v:25}]},
+  {id:'mithril',name:'ミスリルの武具',req:['armor','lantern'],cost:{ore:600,herb:400,crystal:80},wep:5,fx:[{k:'mon',x:2},{k:'partyAtk',x:1.6},{k:'heroHp',v:600},{k:'heroDef',v:35}]},
+  {id:'cloak',name:'竜鱗のマント',req:['mithril'],cost:{ore:1500,herb:1000,crystal:300},wep:5,fx:[{k:'all',x:2},{k:'partyAtk',x:1.8},{k:'heroHp',v:1500},{k:'heroDef',v:70}]},
+  {id:'crown',name:'召喚王の冠',req:['cloak'],cost:{wood:8000,ore:4000,crystal:1200},wep:6,fx:[{k:'all',x:2},{k:'mon',x:1.5},{k:'partyAtk',x:2.5},{k:'heroAtk',v:900},{k:'heroHp',v:3500}]}
+];
+const EID = Object.fromEntries(EQ.map(e => [e.id, e]));
+
+// 工房の設備レベル（4設備）
+const FACILITIES = [
+  {id:'furnace',name:'溶鉱かまど',desc:'全素材の自動採集効率 +12% / Lv',res:'wood',base:30,grow:1.35,icon:'🔥'},
+  {id:'garden',name:'薬草の温室庭園',desc:'毎秒HP自然回復 +15% ＆ 応急手当効果UP / Lv',res:'herb',base:35,grow:1.36,icon:'🌿'},
+  {id:'anvil',name:'秘伝の鍛冶床',desc:'装備クラフト時の「＋良質」「★傑作」出現率 +4% / Lv',res:'ore',base:30,grow:1.4,icon:'🔨'},
+  {id:'altar',name:'星詠みの召喚祭壇',desc:'召喚陣の消費素材割引 +3%（最大45%）＆ トロッコ頻度UP / Lv',res:'crystal',base:12,grow:1.45,icon:'🔮'}
+];
+
+// 基本7種 ＋ 魔物合成（フュージョン）で生まれる変異種5種 ＝ 全12種
+const MON = [
+  {id:'slime',name:'スライム',rar:'N',res:'herb',rate:0.12,circ:'basic',w:55,
+   baseAtk:9,spd:1.1,color:'#5fd08a',skill:'酸の飛沫',quote:'ぷるぷる！薬草ならまかせて！'},
+  {id:'goblin',name:'ゴブリン',rar:'N',res:'wood',rate:0.5,circ:'basic',w:30,
+   baseAtk:14,spd:1.35,color:'#9ce048',skill:'連続斬り',quote:'オノ振るの得意だぜ、親分！'},
+  {id:'bat',name:'コウモリ',rar:'R',res:'stone',rate:0.4,circ:'basic',w:15,
+   baseAtk:24,spd:1.55,color:'#a87ef5',skill:'超音波ショック',quote:'キキッ！急所を狙うよ！'},
+  {id:'golem',name:'ゴーレム',rar:'R',res:'ore',rate:1,circ:'adv',w:40,
+   baseAtk:56,spd:0.75,color:'#ffb23f',skill:'メガトンパンチ',quote:'……ガガッ、マモル、ミナヲ。'},
+  {id:'gargoyle',name:'ガーゴイル',rar:'SR',res:'stone',rate:3,circ:'adv',w:30,
+   baseAtk:105,spd:1.15,color:'#ff6b5e',skill:'魔石の眼光',quote:'我が石眼に砕けぬものなし。'},
+  {id:'wyvern',name:'ワイバーン',rar:'SR',res:'crystal',rate:0.35,circ:'adv',w:20,
+   baseAtk:160,spd:1.3,color:'#4be39e',skill:'疾風ブレス',quote:'空の彼方まで連れていこう！'},
+  {id:'dragon',name:'ドラゴン',rar:'SSR',res:'crystal',rate:1.2,circ:'adv',w:10,
+   baseAtk:350,spd:1.05,color:'#ff5247',skill:'紅蓮の咆哮',quote:'我が炎は貴様の工房の誇りよ！'},
+
+  // 魔物合成（変異種5種）
+  {id:'forest_spirit',name:'森の精霊ドライアド',rar:'R',res:'herb',res2:'wood',rate:1.2,rate2:2.2,mutant:true,
+   baseAtk:48,spd:1.4,color:'#7ef59e',skill:'緑風の癒やし',quote:'森の恵みをたくさん届けるね♪'},
+  {id:'obsidian_garg',name:'黒曜ガーゴイル',rar:'SR',res:'stone',res2:'ore',rate:5.5,rate2:3.2,mutant:true,
+   baseAtk:145,spd:1.2,color:'#9b82ff',skill:'黒曜の魔弾',quote:'闇の鉱脈はすべて我が手中にある。'},
+  {id:'crystal_slime',name:'魔晶キングスライム',rar:'SR',res:'crystal',res2:'herb',rate:0.65,rate2:4.5,mutant:true,
+   baseAtk:130,spd:1.35,color:'#64d8ff',skill:'プリズム乱射',quote:'きらきらぷるん！魔晶石だいすき！'},
+  {id:'mecha_golem',name:'機甲鉄巨人オメガ',rar:'SSR',res:'ore',res2:'crystal',rate:7.5,rate2:1.4,mutant:true,
+   baseAtk:290,spd:0.95,color:'#ffd24a',skill:'ギガレーザー',quote:'全兵装充填完了。敵ヲ殲滅スル。'},
+  {id:'rainbow_bahamut',name:'虹翼のバハムート',rar:'UR',res:'crystal',res2:'ore',rate:4.2,rate2:14.0,mutant:true,
+   baseAtk:680,spd:1.35,color:'#ff6b9d',skill:'創世の星屑ブレス',quote:'星々の輝きと共に、永遠の勝利を！'}
+];
+const MID = Object.fromEntries(MON.map(m => [m.id, m]));
+
+// 魔物合成レシピ
+const FUSIONS = [
+  {out:'forest_spirit',a:'slime',ca:3,b:'goblin',cb:2,soul:25},
+  {out:'obsidian_garg',a:'bat',ca:3,b:'golem',cb:2,soul:80},
+  {out:'crystal_slime',a:'slime',ca:5,b:'gargoyle',cb:2,soul:120},
+  {out:'mecha_golem',a:'golem',ca:3,b:'wyvern',cb:2,soul:260},
+  {out:'rainbow_bahamut',a:'wyvern',ca:3,b:'dragon',cb:2,soul:650}
+];
+
+const CIRC = {
+  basic:{name:'見習いの召喚陣',desc:'木と薬草で呼べる、身近な魔物たち。',cost:{wood:60,herb:25},grow:1.06},
+  adv:{name:'魔晶の召喚陣',desc:'魔晶石を使う大がかりな儀式。強い魔物が応じる。',cost:{ore:60,crystal:8},grow:1.07}
+};
+
+// 全5ステージ ＋ 無限深淵（危険度カース対応）
+const STAGES = [
+  {id:1,name:'はじまりの森',waves:5,skyTop:'#132736',skyBot:'#22454b',ground:'#2a492b',groundTop:'#477a3e',
+   hpBase:35,atkBase:5,soulBase:3,drops:['wood','herb'],
+   enemies:['森スライム','ツノウサギ','キノコ兵','大グモ'],boss:'トレント・ロード'},
+  {id:2,name:'苔むす鍾乳洞',waves:5,skyTop:'#121826',skyBot:'#1e2b40',ground:'#353c47',groundTop:'#535e70',
+   hpBase:190,atkBase:18,soulBase:12,drops:['stone','ore'],
+   enemies:['洞窟コウモリ','岩トカゲ','結晶スライム','ミミック'],boss:'アース・ベヒーモス'},
+  {id:3,name:'古代の忘れ遺跡',waves:5,skyTop:'#241d36',skyBot:'#3d2f54',ground:'#4a423b',groundTop:'#75685c',
+   hpBase:980,atkBase:58,soulBase:45,drops:['stone','herb','ore'],
+   enemies:['石像兵','呪いの鎧','遺跡ガーゴイル','魔導書'],boss:'エンシェント・スフィンクス'},
+  {id:4,name:'灼熱の黒曜火山',waves:5,skyTop:'#2e1114',skyBot:'#592019',ground:'#2e2124',groundTop:'#6e3229',
+   hpBase:4800,atkBase:175,soulBase:160,drops:['ore','crystal'],
+   enemies:['マグマスライム','火蜥蜴','溶岩ゴーレム','イフリート'],boss:'インフェルノ・ワイバーン'},
+  {id:5,name:'竜王の頂',waves:5,skyTop:'#1d1230',skyBot:'#3c1f5e',ground:'#2d2342',groundTop:'#6b49a8',
+   hpBase:22000,atkBase:520,soulBase:550,drops:['crystal','ore','wood'],
+   enemies:['竜騎士','アストラルナイト','古竜の影','カオスビースト'],boss:'覇王竜バハムート'},
+  {id:6,name:'無限深淵（エンドレス）',waves:999999,skyTop:'#090814',skyBot:'#241138',ground:'#1c1229',groundTop:'#7a297b',
+   hpBase:65000,atkBase:1250,soulBase:1400,drops:['crystal','ore','herb','stone','wood'],
+   enemies:['深淵の使徒','虚空の巨兵','星喰らいの魔獣','次元竜'],boss:'深淵の魔王ヴァルハ'}
+];
+
+// 無限深淵の危険度カース（呪い）
+const CURSES = [
+  {id:'none',name:'カースなし（標準）',desc:'通常の深淵ルール。まずはここから挑戦。',enemyAtk:1,enemyHp:1,regenMult:1,lootMult:1,soulMult:1},
+  {id:'rage',name:'修羅の刻印',desc:'敵の攻撃力 2.0倍 ／ 獲得素材＆魔魂 2.5倍！',enemyAtk:2.0,enemyHp:1.2,regenMult:1,lootMult:2.5,soulMult:2.5},
+  {id:'wither',name:'枯渇の呪縛',desc:'HP自然回復 半減 ／ 魔魂ドロップ 3.2倍！',enemyAtk:1.3,enemyHp:1.3,regenMult:0.5,lootMult:1.6,soulMult:3.2},
+  {id:'abyssal',name:'深淵の極限',desc:'敵HP 2.0倍・攻撃 2.2倍 ／ 全報酬 4.5倍！',enemyAtk:2.2,enemyHp:2.0,regenMult:0.7,lootMult:4.5,soulMult:4.5}
+];
+
+// 5素材によるステータス鍛錬
+const TRAIN_STATS = [
+  {id:'hp',name:'肉体の鍛錬（最大HP）',desc:'パーティ最大HP +35（Lvごとに基礎値増加）',res:'wood',base:18,grow:1.22,icon:'❤️'},
+  {id:'atk',name:'武技の鍛錬（攻撃力）',desc:'主人公＆仲間の攻撃力 +6',res:'stone',base:22,grow:1.24,icon:'⚔️'},
+  {id:'regen',name:'薬草調合（自然回復）',desc:'毎秒HP自動回復 +2.5 ＆ 応急手当効果UP',res:'herb',base:20,grow:1.25,icon:'🌿'},
+  {id:'def',name:'重装の鍛錬（防御力）',desc:'敵からの被ダメージ軽減 +4',res:'ore',base:25,grow:1.26,icon:'🛡️'},
+  {id:'crit',name:'魔晶同調（会心・全能）',desc:'会心率 +1%（最大75%）＆全攻撃力 +5%',res:'crystal',base:10,grow:1.32,icon:'💎'}
+];
+
+// 魔魂永久アップグレード
+const SOUL_UPG = [
+  {id:'atk',name:'闘気の練磨',desc:'パーティ全体の攻撃力 +15%',base:10,grow:1.45,max:60},
+  {id:'hp',name:'不屈の魂',desc:'パーティ最大HP +20% ＆ 防御力 +15%',base:10,grow:1.45,max:60},
+  {id:'loot',name:'戦利品の嗅覚',desc:'敵撃破時の素材＆魔魂ドロップ +20%',base:12,grow:1.5,max:50},
+  {id:'gather',name:'魔魂の共鳴',desc:'全素材の自動採集速度 +15%',base:18,grow:1.55,max:40},
+  {id:'cart',name:'行商人の呼び笛',desc:'お宝トロッコ＆気まぐれ行商人の出現頻度 +25%',base:25,grow:1.7,max:10},
+  {id:'slot',name:'出撃枠の拡張',desc:'バトルに参加できる仲間魔物の枠 +1（最大4体）',base:40,grow:4.5,max:3}
+];
+
+// ギルド依頼（ミッションボード）生成プール
+const QUEST_TEMPLATES = [
+  {type:'kills',label:'魔物を {n} 体討伐する',base:8,scale:1.35,rewSoul:25,rewRes:'wood',rewAmt:120},
+  {type:'taps',label:'バトル画面をタップ追撃で {n} 回攻撃',base:15,scale:1.3,rewSoul:20,rewRes:'stone',rewAmt:90},
+  {type:'train',label:'「鍛錬」でステータスを {n} 回強化',base:3,scale:1.25,rewSoul:30,rewRes:'herb',rewAmt:80},
+  {type:'summon',label:'魔物召喚を {n} 回行う',base:2,scale:1.25,rewSoul:35,rewRes:'ore',rewAmt:75},
+  {type:'carts',label:'トロッコまたは行商人を {n} 回タップ捕獲',base:1,scale:1.2,rewSoul:55,rewRes:'crystal',rewAmt:15}
+];
+
+// 全国10,000人の拾い屋ギルド・階級＆ライバルデータ（頂点への厳しい道のり）
+const LEAGUES = [
+  {minRank:5001,name:'見習いブロンズ帯',color:'#c48a4c',bonus:1.0},
+  {minRank:1001,name:'熟練シルバー帯',color:'#b8c8d8',bonus:1.1},
+  {minRank:201,name:'精鋭ゴールド帯',color:'#ffd24a',bonus:1.25},
+  {minRank:31,name:'英雄プラチナ帯',color:'#64d8ff',bonus:1.45},
+  {minRank:6,name:'覇王マスター帯',color:'#d88cff',bonus:1.7},
+  {minRank:1,name:'【神域】レジェンドTOP5',color:'#ff6b9d',bonus:2.0}
+];
+
+const TOP_RIVALS = [
+  {rank:1,name:'【神域】創世の工房主アルス',wave:250,power:9500000000,title:'伝説の拾い屋神'},
+  {rank:2,name:'【覇王】深淵の支配者クロノス',wave:210,power:3200000000,title:'無限深淵の覇者'},
+  {rank:3,name:'【覇王】星屑の召喚女帝アリア',wave:180,power:1100000000,title:'虹翼の契約者'},
+  {rank:4,name:'【英雄】不滅の鉄巨人ガルド',wave:155,power:420000000,title:'無敗の重装王'},
+  {rank:5,name:'【英雄】紅蓮の竜騎士カエデ',wave:135,power:160000000,title:'竜王討伐の英雄'},
+  {rank:10,name:'白銀の魔導鍛冶師レオン',wave:110,power:48000000,title:'傑作量産職人'},
+  {rank:20,name:'疾風の遺跡ハンター・ゼロ',wave:90,power:14000000,title:'深淵探索者'},
+  {rank:30,name:'黒曜の錬金術師シノブ',wave:75,power:4500000,title:'変異種ブリーダー'},
+  {rank:50,name:'重装の盾戦士ゴロウ',wave:60,power:1500000,title:'鉄壁の守護者'},
+  {rank:100,name:'百戦錬磨のユイ',wave:48,power:520000,title:'精鋭プラチナ昇格者'},
+  {rank:200,name:'黄金のつるはしケンジ',wave:38,power:180000,title:'ゴールド帯の壁'},
+  {rank:500,name:'森の薬草師ミナ',wave:28,power:55000,title:'熟練採集家'},
+  {rank:1000,name:'銀のランタン・ハルト',wave:21,power:18000,title:'シルバー帯の門番'},
+  {rank:2500,name:'駆け出しの先輩タロウ',wave:14,power:4800,title:'一人前の拾い屋'},
+  {rank:5000,name:'見習い卒業生レン',wave:8,power:1200,title:'ブロンズ上位'}
+];
+
+const RIVAL_NAMES = [
+  '木こりのシン','薬草採りのサクラ','石工のダイチ','スライム好きのモモ','鉄くず拾いのリク',
+  '夜更かし工房のソウタ','見習い鍛冶師ハナ','洞窟探検家カイト','古道具屋のメイ','野良ゴブリン使いユウ'
+];
+
+// 実績リスト
+const ACHS = [
+  {id:'kill10',name:'駆け出しの討伐者',desc:'敵を累計 10 体倒す',check:s=>s.stats.kills>=10,rew:{wood:150,soul:15}},
+  {id:'kill100',name:'百戦錬磨の拾い屋',desc:'敵を累計 100 体倒す',check:s=>s.stats.kills>=100,rew:{ore:100,soul:60}},
+  {id:'kill500',name:'魔物ハンター',desc:'敵を累計 500 体倒す',check:s=>s.stats.kills>=500,rew:{crystal:40,soul:250}},
+  {id:'st1',name:'森の守護者撃破',desc:'ステージ1「はじまりの森」を制覇',check:s=>s.maxStage>=2,rew:{stone:120,herb:100,soul:35}},
+  {id:'st3',name:'古代遺跡の踏破者',desc:'ステージ3「古代の忘れ遺跡」を制覇',check:s=>s.maxStage>=4,rew:{ore:250,crystal:25,soul:140}},
+  {id:'st5',name:'竜王の頂制覇・無限開放',desc:'ステージ5「竜王の頂」を制覇し無限深淵へ到達',check:s=>s.maxStage>=6,rew:{crystal:250,soul:800}},
+  {id:'masterwork1',name:'伝説の鍛冶職人',desc:'★傑作ランクの装備を 1 つ以上完成させる',check:s=>Object.values(s.eqQual).includes(2),rew:{ore:200,crystal:30,soul:120}},
+  {id:'fusion1',name:'禁忌の魔物合成',desc:'魔物合成で変異種を 1 体以上誕生させる',check:s=>MON.some(m=>m.mutant&&(s.mon[m.id]||0)>0),rew:{crystal:60,soul:200}},
+  {id:'cart5',name:'お宝ハンター',desc:'トロッコ・行商人を累計 5 回捕獲する',check:s=>s.stats.carts>=5,rew:{wood:500,crystal:25,soul:90}},
+  {id:'rebirth1',name:'工房の継承者',desc:'転生（工房の継承）を 1 回行う',check:s=>s.rebirths>=1,rew:{crystal:300,soul:1000}}
+];
+
+/* ==========================================================================
+   3. ドット絵スプライト生成（基本7種＋変異種5種＋行商人・トロッコ・敵）
+   ========================================================================== */
+const SPR = {
+  slime:{pal:{k:'#243a33',b:'#5fd08a',l:'#b4f4cd',e:'#ffffff',p:'#1a1a1a'},rows:[
+    '...kkk','..kbbb','.kbllb','.kbbbb','kbepbb','kbbbbb','.kkkkk']},
+  goblin:{pal:{k:'#2a2a1a',g:'#7fae3c',e:'#ffffff',p:'#111111',c:'#8a5a2b'},rows:[
+    '..kkkk','.kgggg','kggggg','kgepgg','kggggg','.kgkkk','.kkccc','..kccc','..kkkk']},
+  bat:{pal:{k:'#2b2040',b:'#7452a8',e:'#ffe14d'},rows:[
+    '..k...','..kk..','k.kbbb','kkkbeb','kkbbbb','k.kbbb','..kkbb','...kkk']},
+  golem:{pal:{k:'#2a2e33',s:'#8c98a3',l:'#bcc6cf',a:'#ffb23f',m:'#5c8a4a'},rows:[
+    '..kkkk','.kssss','ksllss','ksaass','ksssss','kkmmmm','ksssss','kkkkkk']},
+  gargoyle:{pal:{k:'#25262b',g:'#6f7a86',a:'#ff5a4d'},rows:[
+    'k.....','kk..kk','.kkkgg','kgaagg','kgggkk','kkkggg','.kgggg','..kkkk']},
+  wyvern:{pal:{k:'#1e3a2f',d:'#3fb37f',a:'#ffd24a',l:'#cdeab0',w:'#2c8a5f'},rows:[
+    '..k...','..kk..','.kkddd','kddaad','wwdddd','wwdlld','.wkdld','..kkkk']},
+  dragon:{pal:{k:'#3a1520',d:'#d9473f',a:'#ffd24a',l:'#f5c48a',g:'#ffd24a'},rows:[
+    '..g..g','..kddk','.kkddd','kddaad','kddddd','kdllld','kdllld','.kkkkk']},
+  // 変異種5種
+  forest_spirit:{pal:{k:'#1b3624',g:'#5fd46e',l:'#b8ffd0',f:'#ff9ec4',e:'#222'},rows:[
+    '..fkf.','.kgggk','kglglg','kgepeg','kggggg','.kgggk','..kggk','...kk.']},
+  obsidian_garg:{pal:{k:'#161224',b:'#44366b',l:'#8f78d6',a:'#ff4dff'},rows:[
+    'k.....','kk..kk','.kkkbb','kbaabb','kbbbkk','kkkbbb','.kbbbb','..kkkk']},
+  crystal_slime:{pal:{k:'#1c3547',b:'#4fc3f7',l:'#e1f5fe',g:'#ffd54f',e:'#111'},rows:[
+    '..ggg.','..kbbb','.kbllb','kbbebb','kbbbbb','kblbbb','.kkkkk']},
+  mecha_golem:{pal:{k:'#1f242b',s:'#cfd8dc',g:'#ffb300',a:'#ff3d00',l:'#ffffff'},rows:[
+    '.gkkkk','.kssss','ksllss','ksaass','kggggs','kksskk','ksssss','kkkkkk']},
+  rainbow_bahamut:{pal:{k:'#2b1026',d:'#ff5c8d',a:'#ffd54f',l:'#80d8ff',g:'#fff59d'},rows:[
+    '.g.g..','..kddk','.kkddd','kddaad','lldddd','lldlld','.lkdld','..kkkk']},
+  // 主人公・敵・トロッコ・行商人
+  hero:{pal:{k:'#1b222c',h:'#d48c46',f:'#f7cba8',e:'#1a2433',c:'#268068',g:'#f3b83a',b:'#5c3d28'},rows:[
+    '..kkkk','.khhhh','khhhhh','kffeff','kfffff','.kccgk','kccccc','.kbbbk','..k.k.']},
+  enemy1:{pal:{k:'#2d1822',b:'#c94a5a',l:'#f28d99',e:'#ffe64d'},rows:[
+    '...kkk','..kbbb','.kbllb','kbbebb','kbbbbb','kbbbbb','.kkkkk']},
+  enemy2:{pal:{k:'#1f1c2e',b:'#5b4c8a',l:'#9482cc',e:'#ff4d4d',h:'#e6dec8'},rows:[
+    '.h..kk','hhkbbb','.kbbbb','kbbebb','kkbbbb','.kbbbk','..k.k.']},
+  boss:{pal:{k:'#260c14',b:'#9e2438',l:'#e04f67',g:'#ffd24a',e:'#fff066',h:'#f5ebd6'},rows:[
+    'h..ggg','hhkbbb','hkblbb','kkbebb','kbbbbb','kblbbb','kkbbbk','.k..k.']},
+  cart:{pal:{k:'#2b1d12',w:'#a06a32',g:'#ffd24a',c:'#54d8ff',s:'#7a8895'},rows:[
+    '..ggc.','.gcccg','kkkkkk','kwwwwk','kwwwwk','.ksssk','..k.k.']},
+  merchant:{pal:{k:'#24182e',h:'#7d44bf',g:'#ffd24a',f:'#f7cba8',e:'#111',b:'#8a5a2b'},rows:[
+    '..kkkk','.khhhh','kghhhg','kffeff','kfffff','.kbbbk','kbbbbk','..k.k.']}
+};
+
+const sprCache = {}, sprCanvasCache = {};
+function makeSprCanvas(id) {
+  if (sprCanvasCache[id]) return sprCanvasCache[id];
+  const {rows, pal} = SPR[id];
+  const cols = rows[0].length;
+  const c = document.createElement('canvas');
+  c.width = cols * 2; c.height = rows.length;
+  const g = c.getContext('2d');
+  rows.forEach((row, y) => {
+    for (let x = 0; x < cols; x++) {
+      const ch = row[x];
+      if (ch === '.' || !pal[ch]) continue;
+      g.fillStyle = pal[ch];
+      g.fillRect(x, y, 1, 1);
+      g.fillRect(cols * 2 - 1 - x, y, 1, 1);
+    }
+  });
+  return (sprCanvasCache[id] = c);
+}
+function sprURL(id) {
+  if (sprCache[id]) return sprCache[id];
+  return (sprCache[id] = makeSprCanvas(id).toDataURL());
+}
+
+/* ==========================================================================
+   4. 状態管理・セーブ・互換ロード
+   ========================================================================== */
+const big = n => n >= 1e8 ? (n / 1e8).toFixed(2) + '億' : n >= 1e4 ? (n / 1e4).toFixed(1) + '万' : Math.floor(n).toLocaleString('ja-JP');
+const rt = n => n < 10 ? n.toFixed(2) : n < 100 ? n.toFixed(1) : big(n);
+const dur = s => s >= 3600 ? Math.floor(s / 3600) + '時間' + Math.floor(s % 3600 / 60) + '分' : Math.max(1, Math.floor(s / 60)) + '分';
+
+const KEY = 'hiroiya-koubou-dx-v4';
+const OLD_KEYS = ['hiroiya-koubou-v3', 'hiroiya-koubou-v2', 'hiroiya-koubou-v1'];
+const OFFCAP = 8 * 3600;
+
+const fresh = () => ({
+  v: 4,
+  res: {wood: 10, stone: 0, herb: 0, ore: 0, crystal: 0},
+  soul: 0,
+  blueprints: 0,
+  rebirths: 0,
+  own: {},
+  eqQual: {}, // 装備の品質ランク: 0=並, 1=良質(+), 2=傑作(★)
+  fac: {furnace: 0, garden: 0, anvil: 0, altar: 0}, // 工房の4設備レベル
+  mon: {},
+  love: {}, // 魔物ごとのなつき度ポイント
+  cnt: {basic: 0, adv: 0},
+  srGuarantee: false, // 行商人バフ：次回召喚SR以上確定
+  party: [],
+  train: {hp: 0, atk: 0, regen: 0, def: 0, crit: 0},
+  soulUpg: {atk: 0, hp: 0, loot: 0, gather: 0, cart: 0, slot: 0},
+  stage: 1,
+  maxStage: 1,
+  wave: 1,
+  curse: 'none', // 無限深淵の危険度カース
+  bestTotalWave: 1,
+  autoNext: true,
+  fever: 0,
+  feverTime: 0,
+  bestRank: 10000, // 最高順位記録（10,000位スタート）
+  quests: [], // ギルド依頼3枠
+  questTier: 1,
+  achClaimed: {},
+  stats: {kills: 0, bosses: 0, maxDmg: 0, totalSoul: 0, taps: 0, carts: 0},
+  t: Date.now()
+});
+
+function genQuest(tier, seedIdx = 0) {
+  const tpl = QUEST_TEMPLATES[(tier + seedIdx) % QUEST_TEMPLATES.length];
+  const goal = Math.max(1, Math.round(tpl.base * Math.pow(tpl.scale, Math.floor(tier / 2))));
+  return {
+    id: 'q_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    type: tpl.type,
+    label: tpl.label.replace('{n}', big(goal)),
+    prog: 0,
+    goal,
+    rewSoul: Math.round(tpl.rewSoul * Math.pow(1.22, tier - 1)),
+    rewRes: tpl.rewRes,
+    rewAmt: Math.round(tpl.rewAmt * Math.pow(1.25, tier - 1))
+  };
+}
+
+function load() {
+  try {
+    let raw = localStorage.getItem(KEY);
+    if (!raw) {
+      for (const ok of OLD_KEYS) { raw = localStorage.getItem(ok); if (raw) break; }
+    }
+    if (!raw) return null;
+    const o = JSON.parse(raw);
+    if (!o) return null;
+    const f = fresh();
+    for (const r of RES) { const v = o.res && o.res[r.id]; if (Number.isFinite(v) && v >= 0) f.res[r.id] = v; }
+    if (Number.isFinite(o.soul) && o.soul >= 0) f.soul = o.soul;
+    if (Number.isFinite(o.blueprints) && o.blueprints >= 0) f.blueprints = o.blueprints;
+    if (Number.isInteger(o.rebirths) && o.rebirths >= 0) f.rebirths = o.rebirths;
+    for (const e of EQ) {
+      if (o.own && o.own[e.id] === true) {
+        f.own[e.id] = true;
+        f.eqQual[e.id] = (o.eqQual && Number.isInteger(o.eqQual[e.id])) ? o.eqQual[e.id] : 0;
+      }
+    }
+    if (o.fac) for (const fc of FACILITIES) if (Number.isInteger(o.fac[fc.id])) f.fac[fc.id] = Math.max(0, o.fac[fc.id]);
+    for (const m of MON) {
+      const v = o.mon && o.mon[m.id];
+      if (Number.isInteger(v) && v > 0) f.mon[m.id] = v;
+      if (o.love && Number.isFinite(o.love[m.id])) f.love[m.id] = o.love[m.id];
+    }
+    for (const k of ['basic', 'adv']) { const v = o.cnt && o.cnt[k]; if (Number.isInteger(v) && v > 0) f.cnt[k] = v; }
+    if (o.srGuarantee) f.srGuarantee = true;
+    if (Array.isArray(o.party)) f.party = o.party.filter(id => MID[id] && (f.mon[id] || 0) > 0);
+    if (o.train) for (const ts of TRAIN_STATS) if (Number.isInteger(o.train[ts.id])) f.train[ts.id] = Math.max(0, o.train[ts.id]);
+    if (o.soulUpg) for (const u of SOUL_UPG) if (Number.isInteger(o.soulUpg[u.id])) f.soulUpg[u.id] = Math.min(u.max, Math.max(0, o.soulUpg[u.id]));
+    if (Number.isInteger(o.stage) && o.stage >= 1 && o.stage <= STAGES.length) f.stage = o.stage;
+    if (Number.isInteger(o.maxStage) && o.maxStage >= 1 && o.maxStage <= STAGES.length) f.maxStage = o.maxStage;
+    if (Number.isInteger(o.wave) && o.wave >= 1) f.wave = o.wave;
+    if (o.curse && CURSES.some(c => c.id === o.curse)) f.curse = o.curse;
+    if (Number.isInteger(o.bestTotalWave) && o.bestTotalWave >= 1) f.bestTotalWave = o.bestTotalWave;
+    if (Number.isInteger(o.bestRank) && o.bestRank >= 1) f.bestRank = Math.min(10000, o.bestRank);
+    if (typeof o.autoNext === 'boolean') f.autoNext = o.autoNext;
+    if (Array.isArray(o.quests) && o.quests.length === 3) f.quests = o.quests;
+    if (Number.isInteger(o.questTier)) f.questTier = Math.max(1, o.questTier);
+    if (o.achClaimed && typeof o.achClaimed === 'object') f.achClaimed = o.achClaimed;
+    if (o.stats && typeof o.stats === 'object') Object.assign(f.stats, o.stats);
+    if (Number.isFinite(o.t) && o.t <= Date.now()) f.t = o.t;
+    if (f.party.length === 0) {
+      const ownedIds = MON.filter(m => (f.mon[m.id] || 0) > 0).map(m => m.id);
+      f.party = ownedIds.slice(0, 1 + f.soulUpg.slot);
+    }
+    return f;
+  } catch (e) { return null; }
+}
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+let S = load() || fresh();
+if (!S.quests || S.quests.length < 3) {
+  S.quests = [genQuest(1, 0), genQuest(1, 1), genQuest(1, 2)];
+}
+
+let D = {}, curHp = 100, tab = 'gather', note = null, lastPull = null, showStageModal = false;
+const live = [], chips = {};
+
+function addQuestProg(type, amount = 1) {
+  for (const q of S.quests) {
+    if (q.type === type && q.prog < q.goal) {
+      q.prog = Math.min(q.goal, q.prog + amount);
+    }
+  }
+}
+
+/* ==========================================================================
+   5. ステータス＆生産・品質・なつき度計算
+   ========================================================================== */
+const QUAL_MULT = [1.0, 1.2, 1.5];
+const QUAL_NAME = ['並', '＋良質', '★傑作'];
+
+function getLoveLv(id) {
+  const pt = S.love[id] || 0;
+  return Math.min(20, 1 + Math.floor(Math.sqrt(pt / 15)));
+}
+
+function getCurseObj() {
+  if (S.stage !== 6) return CURSES[0];
+  return CURSES.find(c => c.id === S.curse) || CURSES[0];
+}
+
+function calc() {
+  const resMult = {};
+  const unl = new Set(['wood']);
+  let monMult = 1, allMult = 1;
+  let heroAtk = 12, heroHp = 90, heroDef = 2, regen = 1.5;
+  let partyAtkMult = 1, critRate = 0.05, wepRank = 0;
+
+  RES.forEach(r => resMult[r.id] = 1);
+
+  for (const e of EQ) {
+    if (!S.own[e.id]) continue;
+    const qm = QUAL_MULT[S.eqQual[e.id] || 0];
+    if (e.wep && e.wep > wepRank) wepRank = e.wep;
+    for (const f of e.fx) {
+      if (f.k === 'unlock') unl.add(f.id);
+      else if (f.k === 'res') resMult[f.id] *= (1 + (f.x - 1) * qm);
+      else if (f.k === 'mon') monMult *= (1 + (f.x - 1) * qm);
+      else if (f.k === 'all') allMult *= (1 + (f.x - 1) * qm);
+      else if (f.k === 'heroAtk') heroAtk += Math.round(f.v * qm);
+      else if (f.k === 'heroHp') heroHp += Math.round(f.v * qm);
+      else if (f.k === 'heroDef') heroDef += Math.round(f.v * qm);
+      else if (f.k === 'regen') regen += f.v * qm;
+      else if (f.k === 'partyAtk') partyAtkMult *= (1 + (f.x - 1) * qm);
+      else if (f.k === 'crit') critRate += (f.v * qm) / 100;
+    }
+  }
+
+  // 工房の設備レベル反映
+  const facGatherMult = 1 + S.fac.furnace * 0.12;
+  const facRegenMult = 1 + S.fac.garden * 0.15;
+  const masterworkBonus = S.fac.anvil * 0.04;
+  const summonDisc = Math.min(0.45, S.fac.altar * 0.03);
+
+  // 5素材鍛錬
+  const tHp = S.train.hp, tAtk = S.train.atk, tReg = S.train.regen, tDef = S.train.def, tCrit = S.train.crit;
+  heroHp += tHp * 35 + Math.floor(Math.pow(tHp, 1.35) * 6);
+  heroAtk += tAtk * 6 + Math.floor(Math.pow(tAtk, 1.3) * 1.8);
+  regen += tReg * 2.5 + Math.floor(Math.pow(tReg, 1.25) * 0.8);
+  heroDef += tDef * 4 + Math.floor(Math.pow(tDef, 1.25) * 1.2);
+  critRate += tCrit * 0.01;
+  const critTrainMult = 1 + tCrit * 0.05;
+
+  if (S.party.includes('golem')) heroDef += 15 + ((S.mon.golem || 1) - 1) * 8;
+  if (S.party.includes('mecha_golem')) heroDef += 45 + ((S.mon.mecha_golem || 1) - 1) * 20;
+
+  const bpMult = 1 + S.blueprints * 0.25;
+  const league = getLeagueByRank(S.bestRank || 10000);
+  const leagueMult = league.bonus;
+  const soulAtkMult = (1 + S.soulUpg.atk * 0.15) * critTrainMult * bpMult * leagueMult;
+  const soulHpMult = (1 + S.soulUpg.hp * 0.20) * bpMult * leagueMult;
+  const soulDefMult = (1 + S.soulUpg.hp * 0.15) * bpMult;
+  const soulGatherMult = (1 + S.soulUpg.gather * 0.15) * bpMult * facGatherMult * leagueMult;
+  const curse = getCurseObj();
+  const lootMult = (1 + S.soulUpg.loot * 0.20) * (1 + S.blueprints * 0.15) * curse.lootMult;
+
+  critRate = Math.min(0.75, critRate);
+  const critDmg = 2.0 + tCrit * 0.06;
+  const maxSlots = 1 + S.soulUpg.slot;
+  const feverMult = S.feverTime > 0 ? 2.0 : 1.0;
+
+  S.party = S.party.filter(id => (S.mon[id] || 0) > 0).slice(0, maxSlots);
+
+  // 魔物採集（なつき度＆変異種の2種同時採集に対応）
+  const monRate = {};
+  RES.forEach(r => monRate[r.id] = 0);
+  for (const m of MON) {
+    const n = S.mon[m.id] || 0;
+    if (n > 0) {
+      const loveMult = 1 + (getLoveLv(m.id) - 1) * 0.06;
+      const lvBonus = (1 + (n - 1) * 0.15) * loveMult;
+      monRate[m.res] += n * m.rate * lvBonus;
+      if (m.res2) monRate[m.res2] += n * m.rate2 * lvBonus;
+    }
+  }
+
+  const rate = {};
+  for (const r of RES) {
+    rate[r.id] = unl.has(r.id)
+      ? (r.base + monRate[r.id] * monMult) * resMult[r.id] * allMult * soulGatherMult * feverMult
+      : 0;
+  }
+
+  const maxHp = Math.max(50, Math.round(heroHp * soulHpMult));
+  const finalHeroAtk = Math.round(heroAtk * soulAtkMult);
+  const finalDef = Math.round(heroDef * soulDefMult);
+  const finalRegen = regen * soulHpMult * facRegenMult * curse.regenMult * (S.feverTime > 0 ? 1.5 : 1);
+
+  const monAtkMap = {};
+  for (const m of MON) {
+    const n = S.mon[m.id] || 0;
+    const loveMult = 1 + (getLoveLv(m.id) - 1) * 0.08;
+    const lvScale = n > 0 ? (1 + (n - 1) * 0.45) * loveMult : 1;
+    monAtkMap[m.id] = Math.round(m.baseAtk * lvScale * partyAtkMult * soulAtkMult);
+  }
+
+  let totalDps = finalHeroAtk * 1.15 * feverMult;
+  for (const id of S.party) {
+    const m = MID[id];
+    if (m) totalDps += monAtkMap[id] * m.spd * feverMult;
+  }
+
+  const workshopLv = 1 + Object.keys(S.own).length + Object.values(S.fac).reduce((a, b) => a + b, 0);
+  const combatPower = Math.round(totalDps * 4 + maxHp * 0.6 + finalDef * 12);
+
+  D = {
+    unl, resMult, monMult, allMult, rate,
+    maxHp, heroAtk: finalHeroAtk, def: finalDef, regen: finalRegen,
+    monAtkMap, critRate, critDmg, lootMult, maxSlots, wepRank,
+    feverMult, totalDps, combatPower, bpMult,
+    masterworkBonus, summonDisc, facRegenMult, workshopLv
+  };
+
+  if (curHp > D.maxHp) curHp = D.maxHp;
+}
+
+const monOut = m => {
+  const n = S.mon[m.id] || 0;
+  if (!n) return 0;
+  const loveMult = 1 + (getLoveLv(m.id) - 1) * 0.06;
+  const lvBonus = (1 + (n - 1) * 0.15) * loveMult;
+  const gMult = D.monMult * D.resMult[m.res] * D.allMult * (1 + S.soulUpg.gather * 0.15) * D.bpMult * (1 + S.fac.furnace * 0.12) * D.feverMult;
+  return n * m.rate * lvBonus * gMult;
+};
+const monEach = m => m.rate * D.monMult * D.resMult[m.res] * D.allMult * (1 + S.soulUpg.gather * 0.15) * D.bpMult * (1 + S.fac.furnace * 0.12) * D.feverMult;
+const afford = c => { for (const k in c) if ((k === 'soul' ? S.soul : S.res[k]) < c[k]) return false; return true; };
+const pay = c => { for (const k in c) { if (k === 'soul') S.soul -= c[k]; else S.res[k] -= c[k]; } };
+const circCost = k => {
+  const c = CIRC[k], o = {};
+  const disc = 1 - (D.summonDisc || 0);
+  for (const r in c.cost) o[r] = Math.max(1, Math.ceil(c.cost[r] * Math.pow(c.grow, S.cnt[k]) * disc));
+  return o;
+};
+const trainCost = ts => Math.ceil(ts.base * Math.pow(ts.grow, S.train[ts.id]));
+const facCost = fc => Math.ceil(fc.base * Math.pow(fc.grow, S.fac[fc.id]));
+const upgCost = u => Math.ceil(u.base * Math.pow(u.grow, S.soulUpg[u.id]));
+const calcTotalWave = (st, wv) => st < 6 ? (st - 1) * 5 + wv : 25 + wv;
+
+function getLeagueByRank(rank) {
+  for (const lg of LEAGUES) {
+    if (rank >= lg.minRank) return lg;
+  }
+  return LEAGUES[LEAGUES.length - 1];
+}
+
+// 全国10,000人規模の厳格な順位＆ライバル算出
+function getLeaderboard() {
+  const myWave = S.bestTotalWave;
+  const myPow = D.combatPower;
+  // 総合レーティング（到達Waveの重み＋戦力の対数評価）
+  const myScore = myWave * 1000 + Math.log10(myPow + 10) * 180;
+
+  // TOP_RIVALSのスコアと順位から自分の全国順位(10,000位〜1位)を補間算出
+  const anchors = [
+    {rank: 10000, wave: 1, power: 150},
+    ...TOP_RIVALS.slice().reverse(),
+  ].map(a => ({
+    ...a,
+    score: a.wave * 1000 + Math.log10(a.power + 10) * 180
+  }));
+
+  let rank = 10000;
+  for (let i = 0; i < anchors.length - 1; i++) {
+    const low = anchors[i];
+    const high = anchors[i + 1];
+    if (myScore >= low.score && myScore <= high.score) {
+      const t = (myScore - low.score) / Math.max(1, high.score - low.score);
+      rank = Math.round(low.rank - t * (low.rank - high.rank));
+      break;
+    } else if (myScore > high.score && i === anchors.length - 2) {
+      rank = 1;
+    }
+  }
+  rank = Math.max(1, Math.min(10000, rank));
+
+  // 最高順位更新チェック
+  if (rank < (S.bestRank || 10000)) {
+    const oldLg = getLeagueByRank(S.bestRank || 10000);
+    S.bestRank = rank;
+    const newLg = getLeagueByRank(rank);
+    if (newLg.name !== oldLg.name) {
+      toast(`🎊 昇格!!「${newLg.name}」に到達！全能力ボーナス ×${newLg.bonus}倍！`);
+    }
+  }
+
+  const league = getLeagueByRank(rank);
+
+  // 自分の前後にいるライバルを動的に生成（すぐ上のライバル＆下のライバル）
+  const aboveRank = rank > 1 ? rank - 1 : null;
+  const belowRank = rank < 10000 ? rank + 1 : null;
+  const nearRivals = [];
+
+  if (aboveRank && !TOP_RIVALS.some(r => r.rank === aboveRank)) {
+    const rName = RIVAL_NAMES[aboveRank % RIVAL_NAMES.length];
+    const rWave = Math.max(myWave, myWave + (aboveRank % 3 === 0 ? 1 : 0));
+    const rPow = Math.max(myPow + 15, Math.round(myPow * (1.06 + (aboveRank % 5) * 0.02)));
+    nearRivals.push({rank: aboveRank, name: rName, wave: rWave, power: rPow, title: '目の前のライバル', isMe: false});
+  }
+
+  nearRivals.push({
+    rank, name: 'あなた（拾い屋）', wave: myWave, power: myPow, title: league.name, isMe: true
+  });
+
+  if (belowRank && !TOP_RIVALS.some(r => r.rank === belowRank)) {
+    const rName = RIVAL_NAMES[(belowRank + 3) % RIVAL_NAMES.length];
+    const rWave = Math.max(1, myWave - (belowRank % 2));
+    const rPow = Math.max(100, Math.round(myPow * 0.91));
+    nearRivals.push({rank: belowRank, name: rName, wave: rWave, power: rPow, title: '背後に迫る挑戦者', isMe: false});
+  }
+
+  // 上位ランカー抜粋（1位〜5位 ＋ 節目の門番）
+  const topShowcase = TOP_RIVALS.filter(r => r.rank <= 5 || r.rank === 10 || r.rank === 30 || r.rank === 100 || r.rank === 200 || r.rank === 1000 || r.rank === 5000)
+    .map(r => ({...r, isMe: false}));
+
+  const nextMilestone = TOP_RIVALS.slice().reverse().find(r => r.rank < rank) || null;
+  return {rank, league, nearRivals, topShowcase, nextMilestone};
+}
+
+function tick() {
+  const now = Date.now();
+  const dt = (now - S.t) / 1000;
+  S.t = now;
+  if (!(dt > 0)) return;
+
+  if (S.feverTime > 0) {
+    S.feverTime = Math.max(0, S.feverTime - dt);
+    if (S.feverTime === 0) calc();
+  }
+
+  // 出撃中の魔物のなつき度が時間経過で少しずつ上がる
+  for (const id of S.party) {
+    S.love[id] = (S.love[id] || 0) + dt * 0.25;
+  }
+
+  const used = Math.min(dt, OFFCAP);
+  const gains = {};
+  for (const r of RES) {
+    const g = D.rate[r.id] * used;
+    if (g > 0) { S.res[r.id] += g; gains[r.id] = g; }
+  }
+
+  let offSoul = 0;
+  if (dt >= 60) {
+    const stObj = STAGES[S.stage - 1];
+    const estKills = Math.floor((D.totalDps * used) / (stObj.hpBase * 3.8));
+    if (estKills > 0) {
+      offSoul = Math.floor(estKills * stObj.soulBase * D.lootMult * 0.6);
+      S.soul += offSoul;
+      S.stats.kills += estKills;
+      S.stats.totalSoul += offSoul;
+      addQuestProg('kills', estKills);
+    }
+    note = {secs: dt, gains, offSoul, capped: dt > OFFCAP};
+    if (tab === 'gather') renderView();
+  }
+}
+
+/* ==========================================================================
+   6. リアルタイム自動バトルエンジン（敵攻撃・コンボ・トロッコ＆行商人）
+   ========================================================================== */
+const Battle = (() => {
+  const canvas = document.getElementById('battleCanvas');
+  const ctx = canvas.getContext('2d');
+  let W = 600, H = 212;
+
+  let enemy = null;
+  let heroTimer = 0.35, heroLunge = 0, heroHurtFlash = 0;
+  let monTimers = [0.6, 0.9, 1.2, 1.5], monLunges = [0, 0, 0, 0];
+
+  // コンボシステム
+  let combo = 0, comboTimer = 0;
+
+  // お宝トロッコ＆気まぐれ行商人
+  let treasure = null; // {kind:'cart'|'merchant', x, y, vx, hp}
+  let treasureCooldown = 14;
+
+  const floats = [], particles = [], lootOrbs = [], projectiles = [];
+  let shake = 0, flashColor = null, flashAlpha = 0, bgScroll = 0;
+
+  function resize() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    W = Math.max(300, Math.floor(rect.width));
+    H = Math.max(170, Math.floor(rect.height));
+    canvas.width = W; canvas.height = H;
+    ctx.imageSmoothingEnabled = false;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function spawnEnemy() {
+    const st = STAGES[S.stage - 1];
+    const isAbyss = S.stage === 6;
+    const isBoss = isAbyss ? (S.wave % 5 === 0) : (S.wave === 5);
+    const curse = getCurseObj();
+    const scale = isAbyss ? Math.pow(1.24, S.wave - 1) : Math.pow(1.36, S.wave - 1);
+
+    const maxHp = Math.round(st.hpBase * scale * (isBoss ? 4.2 : 1) * curse.enemyHp);
+    const atk = Math.max(2, Math.round(st.atkBase * Math.pow(isAbyss ? 1.19 : 1.26, S.wave - 1) * (isBoss ? 1.85 : 1) * curse.enemyAtk));
+    const name = isBoss
+      ? (isAbyss ? `${st.boss} Lv.${Math.floor(S.wave / 5)}` : st.boss)
+      : (isAbyss ? `${st.enemies[(S.wave - 1) % st.enemies.length]} +${S.wave}` : st.enemies[(S.wave - 1) % st.enemies.length]);
+    const sprId = isBoss ? 'boss' : (S.wave % 2 === 1 ? 'enemy1' : 'enemy2');
+
+    enemy = {
+      name, isBoss, sprId, hp: maxHp, maxHp, atk,
+      atkTimer: 1.45, atkInterval: isBoss ? 2.1 : 1.75,
+      chargeTime: 0, stunTime: 0,
+      x: W + 45, targetX: Math.min(W - 88, W * 0.72),
+      lunge: 0, hitFlash: 0, knock: 0, bob: Math.random() * 6
+    };
+    updateHud();
+  }
+
+  function addFloat(text, x, y, color = '#fff', size = 14) {
+    floats.push({text, x, y, vy: -34, life: 0.95, maxLife: 0.95, color, size});
+  }
+
+  function addParticles(x, y, color, count = 8, speed = 90) {
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = (0.3 + Math.random() * 0.8) * speed;
+      particles.push({x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 20, size: 2 + Math.floor(Math.random() * 3), color, life: 0.35 + Math.random() * 0.25});
+    }
+  }
+
+  function spawnLootOrbs(x, y, stObj, isBoss) {
+    lootOrbs.push({x, y, vx: -40 - Math.random() * 50, vy: -90 - Math.random() * 40, color: '#c67eff', life: 0.85});
+    const cnt = isBoss ? 5 : 2;
+    for (let i = 0; i < cnt; i++) {
+      const rId = stObj.drops[i % stObj.drops.length];
+      lootOrbs.push({x, y, vx: -20 - Math.random() * 80, vy: -70 - Math.random() * 60, color: RID[rId].color, life: 0.75 + Math.random() * 0.2});
+    }
+  }
+
+  function damageEnemy(rawDmg, color = '#fff', isCrit = false, fxX = null, fxY = null) {
+    if (!enemy || enemy.hp <= 0) return;
+    const comboMult = 1 + Math.min(1.5, combo * 0.02); // コンボで最大+150%ダメージ
+    const dmg = Math.max(1, Math.round(rawDmg * comboMult));
+    if (dmg > S.stats.maxDmg) S.stats.maxDmg = dmg;
+    enemy.hp -= dmg;
+    enemy.hitFlash = 0.1;
+    enemy.knock = isCrit ? 11 : 6;
+    const ex = fxX ?? enemy.x;
+    const ey = fxY ?? (H - 60);
+    addParticles(ex + (Math.random() - 0.5) * 18, ey - 10, color, isCrit ? 12 : 6, isCrit ? 120 : 75);
+    addFloat((isCrit ? '💥' : '') + big(dmg), ex + (Math.random() - 0.5) * 24, ey - 28 - Math.random() * 14, isCrit ? '#ffd24a' : color, isCrit ? 17 : 13);
+    Sound.hit(isCrit);
+    if (isCrit) shake = Math.max(shake, 4);
+    if (enemy.hp <= 0) onEnemyDefeated();
+  }
+
+  function damageParty(rawAtk, isHeavy = false) {
+    if (curHp <= 0) return;
+    const mitigated = Math.max(1, Math.round(rawAtk * (isHeavy ? 1.75 : 1) - D.def * 0.75));
+    curHp = Math.max(0, curHp - mitigated);
+    heroHurtFlash = 0.16;
+    const hx = Math.min(115, W * 0.22), hy = H - 62;
+    addParticles(hx, hy, isHeavy ? '#ff4d4d' : '#ff944d', isHeavy ? 14 : 7, 100);
+    addFloat((isHeavy ? '💢強撃 -' : '-') + big(mitigated), hx + (Math.random() - 0.5) * 18, hy - 34, isHeavy ? '#ff4d4d' : '#ff9980', isHeavy ? 16 : 13);
+    Sound.hurt(isHeavy);
+    if (isHeavy) { shake = Math.max(shake, 7); flashColor = 'rgba(255,60,60,'; flashAlpha = 0.24; }
+    if (curHp <= 0) onPartyDefeated();
+  }
+
+  function onPartyDefeated() {
+    Sound.retreat();
+    shake = 8; flashColor = 'rgba(255,40,40,'; flashAlpha = 0.35;
+    projectiles.length = 0;
+    combo = 0;
+    if (S.wave > 1) S.wave = Math.max(1, S.wave - 1);
+    curHp = D.maxHp;
+    toast('⚠️ 体力が尽きた！1つ前のWaveへ撤退して立て直す！');
+    spawnEnemy();
+  }
+
+  function onEnemyDefeated() {
+    const st = STAGES[S.stage - 1];
+    const wasBoss = enemy.isBoss;
+    const curse = getCurseObj();
+    const ex = enemy.x, ey = H - 56;
+    projectiles.length = 0;
+
+    Sound.kill(wasBoss);
+    shake = wasBoss ? 10 : 5;
+    flashColor = 'rgba(255,245,200,'; flashAlpha = wasBoss ? 0.32 : 0.11;
+    addParticles(ex, ey - 15, wasBoss ? '#ffd24a' : '#ff6b5e', wasBoss ? 28 : 14, 150);
+    spawnLootOrbs(ex, ey - 12, st, wasBoss);
+
+    curHp = Math.min(D.maxHp, curHp + D.maxHp * 0.08);
+    for (const id of S.party) S.love[id] = (S.love[id] || 0) + (wasBoss ? 8 : 2);
+
+    const mult = D.lootMult * (wasBoss ? 4.5 : 1) * (S.feverTime > 0 ? 1.5 : 1);
+    const soulGain = Math.max(1, Math.round(st.soulBase * Math.pow(1.13, S.wave - 1) * mult * curse.soulMult));
+    S.soul += soulGain;
+    S.stats.kills++;
+    S.stats.totalSoul += soulGain;
+    if (wasBoss) S.stats.bosses++;
+    addQuestProg('kills', 1);
+
+    const dropResId = st.drops[Math.floor(Math.random() * st.drops.length)];
+    if (D.unl.has(dropResId)) {
+      const resGain = Math.max(1, Math.round((st.hpBase * 0.14 + D.rate[dropResId] * 1.8) * mult));
+      S.res[dropResId] += resGain;
+      addFloat('+' + big(resGain) + RID[dropResId].name, ex - 10, ey - 52, RID[dropResId].color, 12);
+    }
+    addFloat('+' + big(soulGain) + '魔魂', ex + 12, ey - 36, '#d89eff', 13);
+
+    if (S.feverTime <= 0) {
+      S.fever = Math.min(100, S.fever + (wasBoss ? 35 : 10));
+      if (S.fever >= 100) {
+        S.fever = 0; S.feverTime = 18;
+        Sound.fever(); calc();
+        toast('🔥 FEVER TIME突入！ 採集＆攻撃速度 2倍！');
+      }
+    }
+
+    if (S.stage < 6 && wasBoss) {
+      S.maxStage = Math.max(S.maxStage, S.stage + 1);
+      if (S.autoNext) {
+        S.stage++; S.wave = 1;
+        toast(S.stage === 6 ? '🌌 ステージ5制覇！エンドレス「無限深淵」に突入！' : `🎉 ステージ${S.stage}「${STAGES[S.stage - 1].name}」へ進出！`);
+      } else {
+        S.wave = 1;
+      }
+    } else {
+      S.wave++;
+    }
+
+    const tw = calcTotalWave(S.stage, S.wave);
+    if (tw > S.bestTotalWave) S.bestTotalWave = tw;
+
+    updateHud();
+    spawnEnemy();
+  }
+
+  // お宝トロッコ＆気まぐれ行商人捕獲
+  function catchTreasure() {
+    if (!treasure) return;
+    const tx = treasure.x, ty = treasure.y;
+    const isMerchant = treasure.kind === 'merchant';
+    treasure = null;
+    S.stats.carts++;
+    addQuestProg('carts', 1);
+    Sound.treasure();
+    shake = 6; flashColor = 'rgba(255,215,70,'; flashAlpha = 0.25;
+    addParticles(tx, ty - 16, '#ffd24a', 24, 150);
+
+    if (isMerchant) {
+      S.srGuarantee = true;
+      const soulBonus = Math.max(25, Math.round(STAGES[S.stage - 1].soulBase * 5 * D.lootMult));
+      S.soul += soulBonus;
+      addFloat(`🎩 行商人ボーナス！次回召喚SR以上確定＋魔魂${big(soulBonus)}！`, W * 0.5, H * 0.4, '#ffd24a', 14);
+      toast('🎩 気まぐれ行商人から「次回召喚SR以上確定券」＆魔魂を獲得！');
+    } else {
+      const soulBonus = Math.max(15, Math.round(STAGES[S.stage - 1].soulBase * 3.5 * D.lootMult));
+      S.soul += soulBonus;
+      for (const r of RES) {
+        if (D.unl.has(r.id)) S.res[r.id] += Math.max(15, Math.round(D.rate[r.id] * 25));
+      }
+      addFloat(`🛒 お宝トロッコ大当たり！全素材大量＋魔魂${big(soulBonus)}！`, W * 0.5, H * 0.4, '#7ef5d2', 14);
+      toast('🛒 お宝トロッコを捕獲！全素材25秒分＋魔魂を大量獲得！');
+    }
+    update();
+  }
+
+  // 画面タップで雷撃追撃＆コンボ連鎖（10コンボごとに大爆発！）
+  function tapAttack(clientX, clientY) {
+    Sound.unlock();
+    const rect = canvas.getBoundingClientRect();
+    const tx = clientX ? (clientX - rect.left) : (enemy ? enemy.x : W * 0.7);
+    const ty = clientY ? (clientY - rect.top) : (H - 65);
+
+    // トロッコ・行商人判定優先
+    if (treasure && Math.hypot(tx - treasure.x, ty - (treasure.y - 16)) < 46) {
+      catchTreasure();
+      return;
+    }
+
+    if (!enemy || enemy.hp <= 0) return;
+    S.stats.taps++;
+    addQuestProg('taps', 1);
+    combo++;
+    comboTimer = 2.6;
+
+    Sound.zap();
+    for (let i = 0; i < 9; i++) {
+      particles.push({x: enemy.x + (Math.random() - 0.5) * 14, y: (H - 45) * (i / 9), vx: (Math.random() - 0.5) * 40, vy: 10, size: 3, color: '#fff36b', life: 0.22});
+    }
+    enemy.stunTime = Math.max(enemy.stunTime, 0.32);
+
+    // 10コンボごとに「一斉大爆発」発動！
+    if (combo % 10 === 0) {
+      Sound.comboBurst();
+      shake = 8;
+      flashColor = 'rgba(255,180,60,'; flashAlpha = 0.22;
+      addFloat(`🔥 ${combo} COMBO 大爆発!!`, enemy.x, H - 105, '#ff8a50', 16);
+      const burstDmg = Math.max(20, Math.round((D.heroAtk + D.totalDps * 0.8) * 3.0));
+      damageEnemy(burstDmg, '#ff8a50', true, tx, ty);
+      if (S.feverTime <= 0) S.fever = Math.min(100, S.fever + 8);
+    } else {
+      const tapDmg = Math.max(6, Math.round((D.heroAtk + D.totalDps * 0.35) * 1.45));
+      damageEnemy(tapDmg, '#fff36b', true, tx, ty);
+    }
+  }
+
+  function quickHeal() {
+    Sound.unlock();
+    if (!D.unl.has('herb') || S.res.herb < 5 || curHp >= D.maxHp) return;
+    S.res.herb -= 5;
+    const healAmt = Math.round((D.maxHp * 0.35 + D.regen * 6) * D.facRegenMult);
+    curHp = Math.min(D.maxHp, curHp + healAmt);
+    Sound.heal();
+    const hx = Math.min(115, W * 0.22);
+    addParticles(hx, H - 55, '#5fd46e', 14, 90);
+    addFloat('+' + big(healAmt) + ' HP回復', hx, H - 92, '#7ef5a8', 14);
+    update();
+  }
+
+  function step(dt) {
+    if (!enemy) spawnEnemy();
+    const spdMult = D.feverMult;
+    bgScroll += dt * 26 * spdMult;
+
+    if (combo > 0) {
+      comboTimer -= dt;
+      if (comboTimer <= 0) combo = 0;
+    }
+
+    // お宝トロッコ＆気まぐれ行商人の出現管理
+    if (!treasure) {
+      const freqMult = (1 + S.soulUpg.cart * 0.25) * (1 + S.fac.altar * 0.1);
+      treasureCooldown -= dt * freqMult;
+      if (treasureCooldown <= 0) {
+        treasureCooldown = 24 + Math.random() * 14;
+        const isMerchant = Math.random() < 0.35;
+        treasure = {kind: isMerchant ? 'merchant' : 'cart', x: W + 30, y: H - 36, vx: isMerchant ? -52 : -72};
+      }
+    } else {
+      treasure.x += treasure.vx * dt;
+      if (treasure.x < -40) treasure = null;
+    }
+
+    if (curHp > 0 && curHp < D.maxHp) curHp = Math.min(D.maxHp, curHp + D.regen * dt);
+    if (shake > 0) shake = Math.max(0, shake - dt * 28);
+    if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 1.4);
+    if (heroHurtFlash > 0) heroHurtFlash = Math.max(0, heroHurtFlash - dt);
+
+    if (enemy && enemy.hp > 0) {
+      enemy.bob += dt * 4.5;
+      if (enemy.x > enemy.targetX) enemy.x = Math.max(enemy.targetX, enemy.x - dt * 220);
+      if (enemy.hitFlash > 0) enemy.hitFlash = Math.max(0, enemy.hitFlash - dt);
+      if (enemy.knock > 0) enemy.knock = Math.max(0, enemy.knock - dt * 45);
+      enemy.lunge = Math.max(0, enemy.lunge - dt * 65);
+
+      if (enemy.x <= enemy.targetX + 20) {
+        if (enemy.stunTime > 0) {
+          enemy.stunTime = Math.max(0, enemy.stunTime - dt);
+        } else if (enemy.chargeTime > 0) {
+          enemy.chargeTime -= dt;
+          if (enemy.chargeTime <= 0) {
+            enemy.lunge = -22; enemy.atkTimer = enemy.atkInterval;
+            damageParty(enemy.atk, true);
+          }
+        } else {
+          enemy.atkTimer -= dt;
+          if (enemy.atkTimer <= 0) {
+            if (enemy.isBoss && Math.random() < 0.35) {
+              enemy.chargeTime = 0.9;
+              addFloat('⚠️ 強攻撃の気配！', enemy.x, H - 115, '#ff5c5c', 13);
+            } else {
+              enemy.atkTimer = enemy.atkInterval;
+              enemy.lunge = -15;
+              if (S.stage >= 3) {
+                projectiles.push({x: enemy.x - 18, y: H - 56, vx: -360, atk: enemy.atk, color: enemy.isBoss ? '#ff4d4d' : '#b589ff'});
+              } else {
+                damageParty(enemy.atk, false);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    const heroX = Math.min(115, W * 0.22);
+    for (let i = projectiles.length - 1; i >= 0; i--) {
+      const pr = projectiles[i];
+      pr.x += pr.vx * dt;
+      if (pr.x <= heroX + 14) { damageParty(pr.atk, false); projectiles.splice(i, 1); }
+    }
+
+    heroLunge = Math.max(0, heroLunge - dt * 65);
+    heroTimer -= dt * 1.15 * spdMult;
+    if (heroTimer <= 0 && enemy && enemy.x <= enemy.targetX + 35) {
+      heroTimer = 1.0; heroLunge = 16;
+      const isCrit = Math.random() < D.critRate;
+      const dmg = D.heroAtk * (isCrit ? D.critDmg : 1);
+      const wepColors = ['#e0e8f0', '#d4924c', '#7ab8ff', '#5fd46e', '#c07dff', '#ffd24a', '#ff6b5e'];
+      damageEnemy(dmg, wepColors[D.wepRank] || '#fff', isCrit);
+    }
+
+    S.party.forEach((id, idx) => {
+      const m = MID[id];
+      if (!m) return;
+      monLunges[idx] = Math.max(0, (monLunges[idx] || 0) - dt * 60);
+      monTimers[idx] = (monTimers[idx] ?? 0.5) - dt * m.spd * spdMult;
+      if (monTimers[idx] <= 0 && enemy && enemy.x <= enemy.targetX + 35) {
+        monTimers[idx] = 1.0; monLunges[idx] = 13;
+        let base = D.monAtkMap[id] || m.baseAtk;
+        let isCrit = Math.random() < D.critRate;
+        if (m.id === 'slime' && Math.random() < 0.25) base *= 1.8;
+        else if (m.id === 'gargoyle' && Math.random() < 0.30) { base *= 2.4; isCrit = true; }
+        else if (m.id === 'wyvern' && Math.random() < 0.35) { base *= 2.5; isCrit = true; }
+        else if (m.id === 'dragon' && Math.random() < 0.40) { base *= 3.2; isCrit = true; }
+        else if (m.id === 'rainbow_bahamut' && Math.random() < 0.45) { base *= 4.0; isCrit = true; }
+        const critMult = m.id === 'bat' ? (D.critDmg + 0.3) : D.critDmg;
+        damageEnemy(base * (isCrit ? critMult : 1), m.color, isCrit);
+      }
+    });
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 180 * dt; p.life -= dt;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+    for (let i = lootOrbs.length - 1; i >= 0; i--) {
+      const o = lootOrbs[i]; o.x += o.vx * dt; o.y += o.vy * dt; o.vy += 260 * dt; o.life -= dt;
+      if (o.life <= 0) lootOrbs.splice(i, 1);
+    }
+    for (let i = floats.length - 1; i >= 0; i--) {
+      const f = floats[i]; f.y += f.vy * dt; f.life -= dt;
+      if (f.life <= 0) floats.splice(i, 1);
+    }
+  }
+
+  function drawSprite(id, cx, bottomY, scale, flip = false, tintColor = null) {
+    const spr = makeSprCanvas(id);
+    const dw = spr.width * scale, dh = spr.height * scale;
+    ctx.save();
+    ctx.translate(Math.round(cx), Math.round(bottomY));
+    if (flip) ctx.scale(-1, 1);
+    ctx.fillStyle = 'rgba(0,0,0,0.38)';
+    ctx.beginPath(); ctx.ellipse(0, 0, dw * 0.42, 4, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.drawImage(spr, Math.round(-dw / 2), Math.round(-dh), dw, dh);
+    if (tintColor) {
+      ctx.globalCompositeOperation = 'source-atop';
+      ctx.fillStyle = tintColor;
+      ctx.fillRect(Math.round(-dw / 2), Math.round(-dh), dw, dh);
+    }
+    ctx.restore();
+  }
+
+  function render() {
+    const st = STAGES[S.stage - 1];
+    ctx.save();
+    if (shake > 0.2) ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+
+    const grad = ctx.createLinearGradient(0, 0, 0, H - 36);
+    grad.addColorStop(0, st.skyTop); grad.addColorStop(1, st.skyBot);
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = 'rgba(255,255,255,0.14)';
+    for (let i = 0; i < 16; i++) {
+      const sx = ((i * 73 - bgScroll * 0.15) % (W + 40) + (W + 40)) % (W + 40) - 20;
+      const sy = 14 + (i * 29) % 70;
+      ctx.fillRect(Math.floor(sx), sy, 2, 2);
+    }
+    ctx.fillStyle = 'rgba(0,0,0,0.24)';
+    const stepW = 90, off1 = Math.floor(bgScroll * 0.35) % stepW;
+    for (let x = -stepW; x < W + stepW; x += stepW) {
+      const px = x - off1;
+      ctx.beginPath(); ctx.moveTo(px, H - 36); ctx.lineTo(px + stepW * 0.5, H - 92); ctx.lineTo(px + stepW, H - 36); ctx.fill();
+    }
+
+    const groundY = H - 36;
+    ctx.fillStyle = st.ground; ctx.fillRect(0, groundY, W, 36);
+    ctx.fillStyle = st.groundTop; ctx.fillRect(0, groundY, W, 6);
+    const tileOff = Math.floor(bgScroll * 1.4) % 24;
+    ctx.fillStyle = 'rgba(0,0,0,0.18)';
+    for (let x = -24; x < W + 24; x += 24) {
+      ctx.fillRect(x - tileOff, groundY + 10, 10, 3);
+      ctx.fillRect(x - tileOff + 12, groundY + 21, 8, 3);
+    }
+
+    const now = performance.now() / 1000;
+
+    // 味方パーティ描画
+    const baseHeroX = Math.min(115, W * 0.22);
+    const hx = baseHeroX + heroLunge, hy = groundY + 2 - Math.abs(Math.sin(now * 6)) * 3;
+    drawSprite('hero', hx, hy, 4.2, false, heroHurtFlash > 0 ? 'rgba(255,60,60,0.75)' : null);
+
+    if (D.wepRank > 0) {
+      const wepColors = ['#ccc', '#c48a4c', '#a3b2c2', '#64a6ed', '#b589ff', '#5fd46e', '#ffd24a'];
+      ctx.fillStyle = wepColors[D.wepRank] || '#fff';
+      ctx.fillRect(Math.round(hx + 18), Math.round(hy - 26), 5 + D.wepRank, 16);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(Math.round(hx + 19), Math.round(hy - 24), 2, 12);
+    }
+
+    const offsets = [{dx: -42, dy: -6}, {dx: -76, dy: 4}, {dx: -110, dy: -8}, {dx: -142, dy: 3}];
+    S.party.forEach((id, idx) => {
+      const o = offsets[idx] || {dx: -40 * (idx + 1), dy: 0};
+      const mx = Math.max(24, baseHeroX + o.dx + (monLunges[idx] || 0));
+      const my = groundY + o.dy - Math.abs(Math.sin(now * 5 + idx * 1.4)) * 3.5;
+      const sc = (id === 'dragon' || id === 'golem' || id === 'mecha_golem' || id === 'rainbow_bahamut') ? 3.8 : 3.2;
+      drawSprite(id, mx, my, sc, false, heroHurtFlash > 0 ? 'rgba(255,60,60,0.45)' : null);
+    });
+
+    // お宝トロッコ＆気まぐれ行商人描画
+    if (treasure) {
+      const bob = Math.abs(Math.sin(now * 10)) * 3;
+      drawSprite(treasure.kind, treasure.x, groundY + 1 - bob, 4.2, false);
+      ctx.font = 'bold 11px "DotGothic16", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffd24a';
+      ctx.fillText(treasure.kind === 'merchant' ? '🎩行商人タップ!' : '🛒お宝タップ!', Math.round(treasure.x), Math.round(groundY - 42));
+    }
+
+    // 敵モンスター描画
+    if (enemy && enemy.hp > 0) {
+      const ex = enemy.x + enemy.knock + enemy.lunge;
+      const ey = groundY + 2 - Math.abs(Math.sin(enemy.bob)) * (enemy.isBoss ? 2.5 : 4);
+      const esc = enemy.isBoss ? 6.2 : 4.2;
+      const tint = enemy.hitFlash > 0 ? 'rgba(255,255,255,0.82)'
+        : enemy.chargeTime > 0 ? `rgba(255,60,60,${0.35 + Math.sin(now * 30) * 0.25})` : null;
+      drawSprite(enemy.sprId, ex, ey, esc, true, tint);
+
+      if (enemy.chargeTime > 0) {
+        ctx.strokeStyle = '#ff4d4d'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(ex, ey - 28, 26 * (enemy.chargeTime / 0.9) + 8, 0, Math.PI * 2); ctx.stroke();
+      }
+
+      const barW = enemy.isBoss ? 146 : 98;
+      const bx = Math.round(ex - barW / 2), by = Math.round(ey - (enemy.isBoss ? 66 : 48));
+      ctx.font = 'bold 11px "DotGothic16", monospace'; ctx.textAlign = 'center';
+      ctx.fillStyle = enemy.isBoss ? '#ffd24a' : '#eef4fa';
+      ctx.fillText((enemy.isBoss ? '👑 ' : '') + enemy.name, ex, by - 5);
+      ctx.fillStyle = 'rgba(0,0,0,0.78)'; ctx.fillRect(bx - 1, by - 1, barW + 2, 8);
+      ctx.fillStyle = enemy.isBoss ? '#ff4d4d' : '#35d4a8';
+      ctx.fillRect(bx, by, Math.round(barW * Math.max(0, enemy.hp / enemy.maxHp)), 6);
+    }
+
+    // コンボカウンター表示
+    if (combo >= 2) {
+      ctx.font = 'bold 15px "DotGothic16", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#ffd24a';
+      ctx.fillText(`⚡ ${combo} COMBO (+${Math.min(150, combo * 2)}% DMG)`, 12, 22);
+    }
+
+    for (const pr of projectiles) {
+      ctx.fillStyle = pr.color; ctx.beginPath(); ctx.arc(Math.round(pr.x), Math.round(pr.y), 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.fillRect(Math.round(pr.x - 2), Math.round(pr.y - 2), 4, 4);
+    }
+    for (const o of lootOrbs) {
+      ctx.fillStyle = o.color; ctx.fillRect(Math.round(o.x), Math.round(o.y), 5, 5);
+      ctx.fillStyle = '#fff'; ctx.fillRect(Math.round(o.x + 1), Math.round(o.y + 1), 2, 2);
+    }
+    for (const p of particles) { ctx.fillStyle = p.color; ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size); }
+
+    for (const f of floats) {
+      ctx.globalAlpha = Math.min(1, f.life / (f.maxLife * 0.4));
+      ctx.font = `bold ${f.size}px "DotGothic16", monospace`; ctx.textAlign = 'center';
+      ctx.fillStyle = '#000'; ctx.fillText(f.text, Math.round(f.x) + 1, Math.round(f.y) + 1);
+      ctx.fillStyle = f.color; ctx.fillText(f.text, Math.round(f.x), Math.round(f.y));
+    }
+    ctx.globalAlpha = 1;
+
+    if (flashAlpha > 0 && flashColor) { ctx.fillStyle = flashColor + flashAlpha + ')'; ctx.fillRect(0, 0, W, H); }
+    if (S.feverTime > 0) { ctx.strokeStyle = 'rgba(255,210,76,0.55)'; ctx.lineWidth = 4; ctx.strokeRect(2, 2, W - 4, H - 4); }
+    ctx.restore();
+  }
+
+  function updateHud() {
+    const st = STAGES[S.stage - 1];
+    const isAbyss = S.stage === 6;
+    const isBoss = isAbyss ? (S.wave % 5 === 0) : (S.wave === 5);
+    const wrap = document.getElementById('arenaWrap');
+    wrap.classList.toggle('boss-mode', isBoss);
+    wrap.classList.toggle('abyss-mode', isAbyss);
+    wrap.classList.toggle('fever-mode', S.feverTime > 0);
+
+    document.getElementById('stageTitle').textContent = isAbyss ? `無限深淵: Wave ${S.wave}` : `ステージ${st.id}: ${st.name}`;
+    const cTag = document.getElementById('curseTag');
+    if (isAbyss && S.curse !== 'none') {
+      cTag.hidden = false; cTag.textContent = `💀 ${getCurseObj().name}`;
+    } else {
+      cTag.hidden = true;
+    }
+
+    const dots = document.getElementById('waveDots');
+    dots.innerHTML = '';
+    if (!isAbyss) {
+      for (let w = 1; w <= 5; w++) {
+        const d = document.createElement('span');
+        d.className = 'wdot' + (w === 5 ? ' boss' : '') + (w < S.wave ? ' done' : w === S.wave ? ' cur' : '');
+        dots.appendChild(d);
+      }
+    } else {
+      const span = document.createElement('span');
+      span.className = 'sub';
+      span.textContent = isBoss ? '👑 深淵ボス出現中！' : `次のボスまであと ${5 - (S.wave % 5)} Wave`;
+      dots.appendChild(span);
+    }
+    document.getElementById('statSummary').textContent = `DPS ${rt(D.totalDps)} / DEF ${big(D.def)}`;
+  }
+
+  return {
+    step, render, spawnEnemy, tapAttack, quickHeal, updateHud,
+    isBoss: () => S.stage === 6 ? (S.wave % 5 === 0) : (S.wave === 5)
+  };
+})();
+
+/* ==========================================================================
+   7. UIヘルパー＆各タブ画面構築
+   ========================================================================== */
+const $ = s => document.querySelector(s);
+function h(t, a, ...c) {
+  const e = document.createElement(t);
+  if (a) for (const k in a) {
+    const v = a[k];
+    if (k === 'class') e.className = v;
+    else if (k === 'on') { for (const ev in v) e.addEventListener(ev, v[ev]); }
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const x of c.flat()) {
+    if (x == null || x === false) continue;
+    e.append(x.nodeType ? x : document.createTextNode(x));
+  }
+  return e;
+}
+
+const fxText = (f, qm = 1) => {
+  if (f.k === 'unlock') return `新素材「${RID[f.id].name}」が採取可能になる`;
+  if (f.k === 'res') return `${RID[f.id].name}の採集量 ×${(1 + (f.x - 1) * qm).toFixed(2).replace(/\.00$/, '')}`;
+  if (f.k === 'mon') return `魔物の採集量 ×${(1 + (f.x - 1) * qm).toFixed(2).replace(/\.00$/, '')}`;
+  if (f.k === 'all') return `全素材の採集量 ×${(1 + (f.x - 1) * qm).toFixed(2).replace(/\.00$/, '')}`;
+  if (f.k === 'heroAtk') return `主人公の攻撃力 +${Math.round(f.v * qm)}`;
+  if (f.k === 'heroHp') return `パーティ最大HP +${Math.round(f.v * qm)}`;
+  if (f.k === 'heroDef') return `パーティ防御力 +${Math.round(f.v * qm)}`;
+  if (f.k === 'regen') return `毎秒HP自動回復 +${(f.v * qm).toFixed(1).replace(/\.0$/, '')}`;
+  if (f.k === 'partyAtk') return `仲間魔物の攻撃力 ×${(1 + (f.x - 1) * qm).toFixed(2).replace(/\.00$/, '')}`;
+  if (f.k === 'crit') return `会心率 +${(f.v * qm).toFixed(1).replace(/\.0$/, '')}%`;
+  return '';
+};
+
+const sprBox = (id, cls, dim = false) =>
+  h('div', {class: 'sprbox ' + cls}, h('img', {class: 'spr' + (dim ? ' dim' : ''), src: sprURL(id), alt: dim ? '' : (MID[id]?.name || '')}));
+
+let tt;
+function toast(s) {
+  const t = $('#toast'); t.firstElementChild.textContent = s; t.hidden = false;
+  clearTimeout(tt); tt = setTimeout(() => { t.hidden = true; }, 2500);
+}
+
+function costRow(cost) {
+  const w = h('div', {class: 'cost'});
+  for (const k in cost) {
+    const isSoul = k === 'soul';
+    const name = isSoul ? '魔魂' : RID[k].name;
+    const have = h('b');
+    const chip = h('span', {class: 'cc'}, h('i', {class: 'sw ' + k}), name + ' ', have, ' / ' + big(cost[k]));
+    w.append(chip);
+    live.push(() => {
+      const v = isSoul ? S.soul : S.res[k];
+      have.textContent = big(v);
+      chip.classList.toggle('short', v < cost[k]);
+    });
+  }
+  return w;
+}
+
+function buildBar() {
+  const bar = $('#resbar');
+  bar.innerHTML = '';
+  for (const r of RES) {
+    const nm = h('span', null, r.name), n = h('b', {class: 'num'}), rr = h('small');
+    const root = h('div', {class: 'chip'}, h('span', {class: 'cn'}, h('i', {class: 'sw ' + r.id}), nm), n, rr);
+    chips[r.id] = {root, nm, n, r: rr}; bar.append(root);
+  }
+  const sn = h('b', {class: 'num', style: 'color:#e0b0ff'}), sr = h('small', null, '討伐獲得');
+  const sroot = h('div', {class: 'chip soul-chip'}, h('span', {class: 'cn'}, h('i', {class: 'sw soul'}), '魔魂'), sn, sr);
+  chips.soul = {root: sroot, n: sn, r: sr}; bar.append(sroot);
+}
+
+function getWorkshopTitle(lv) {
+  if (lv >= 45) return '星界の大魔導工房';
+  if (lv >= 30) return '王立黄金鍛冶城';
+  if (lv >= 18) return '熟練職人の大工房';
+  if (lv >= 8) return '石造りの拾い屋工房';
+  return '見習いの木造小屋';
+}
+
+function update() {
+  for (const r of RES) {
+    const c = chips[r.id], on = D.unl.has(r.id);
+    c.root.classList.toggle('off', !on);
+    c.nm.textContent = on ? r.name : '？？？';
+    c.n.textContent = on ? big(S.res[r.id]) : '―';
+    c.r.textContent = on ? '+' + rt(D.rate[r.id]) + '/秒' : '未発見';
+  }
+  chips.soul.n.textContent = big(S.soul);
+
+  const hpFill = $('#hpFill'), hpRatio = Math.max(0, Math.min(1, curHp / D.maxHp));
+  hpFill.style.width = (hpRatio * 100) + '%';
+  hpFill.classList.toggle('low', hpRatio < 0.3);
+  $('#hpText').textContent = `${big(curHp)} / ${big(D.maxHp)}`;
+  $('#btnHeal').disabled = !D.unl.has('herb') || S.res.herb < 5 || curHp >= D.maxHp;
+
+  const fFill = $('#feverFill'), fPct = $('#feverPct'), fLbl = $('#feverLabel');
+  if (S.feverTime > 0) {
+    fFill.style.width = (S.feverTime / 18 * 100) + '%';
+    fPct.textContent = S.feverTime.toFixed(1) + '秒';
+    fLbl.textContent = '🔥 FEVER (2倍!)';
+  } else {
+    fFill.style.width = S.fever + '%';
+    fPct.textContent = Math.floor(S.fever) + '%';
+    fLbl.textContent = '🔥 FEVER';
+  }
+
+  const lb = getLeaderboard();
+  $('#headerWorkshop').textContent = `工房Lv.${D.workshopLv} ${getWorkshopTitle(D.workshopLv)}`;
+  $('#headerRank').textContent = `全国 ${lb.rank.toLocaleString()}位 / 10,000人`;
+  $('#headerRank').style.color = lb.league.color;
+  $('#headerRank').style.borderColor = lb.league.color;
+  $('#headerBest').textContent = `最高到達: Wave ${S.bestTotalWave}`;
+
+  const readyQuests = S.quests.filter(q => q.prog >= q.goal).length;
+  const readyAchs = ACHS.filter(a => !S.achClaimed[a.id] && a.check(S)).length;
+  const totalNotif = readyQuests + readyAchs;
+  const rankBtn = $('#tab-rank');
+  const oldBadge = rankBtn.querySelector('.badge');
+  if (totalNotif > 0) {
+    if (!oldBadge) rankBtn.append(h('span', {class: 'badge'}, totalNotif));
+    else oldBadge.textContent = totalNotif;
+  } else if (oldBadge) oldBadge.remove();
+
+  for (const f of live) f();
+}
+
+function setTab(k) { Sound.click(); tab = k; renderView(); }
+
+function renderView() {
+  live.length = 0;
+  document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false'));
+  const view = $('#view');
+  const frag = h('div', {class: 'stack'});
+
+  if (showStageModal) frag.append(vStageSelector());
+
+  if (tab === 'gather') frag.append(vGather());
+  else if (tab === 'battle') frag.append(vBattle());
+  else if (tab === 'train') frag.append(vTrain());
+  else if (tab === 'craft') frag.append(vCraft());
+  else if (tab === 'summon') frag.append(vSummon());
+  else if (tab === 'rank') frag.append(vRank());
+
+  view.replaceChildren(frag);
+  update();
+}
+
+/* ---------- ステージ選択＆無限深淵カース設定 ---------- */
+function vStageSelector() {
+  return h('div', {class: 'panel highlight'},
+    h('div', {class: 'row'},
+      h('h2', {class: 'grow'}, '🗺️ 遠征ステージ選択（全5ステージ＋無限深淵）'),
+      h('button', {class: 'btn ghost sm', type: 'button', on: {click: () => { showStageModal = false; renderView(); }}}, '閉じる')
+    ),
+    h('div', {class: 'grid', style: 'margin-top:.45rem'}, STAGES.map(st => {
+      const unlocked = st.id <= S.maxStage;
+      const current = st.id === S.stage;
+      return h('div', {class: 'panel card', style: unlocked ? '' : 'opacity:.45'},
+        h('div', null,
+          h('div', {class: 'nm'}, st.id === 6 ? `🌌 ${st.name}` : `ステージ${st.id}: ${st.name}`),
+          h('div', {class: 'sub'}, unlocked
+            ? `ドロップ: ${st.drops.map(id => RID[id].name).join('・')} / 魔魂+${st.soulBase}`
+            : '前のステージのボス撃破で解放')
+        ),
+        h('button', {
+          class: current ? 'btn gold sm' : 'btn sm',
+          disabled: !unlocked || current,
+          type: 'button',
+          on: {click: () => {
+            Sound.click(); S.stage = st.id; S.wave = 1; calc(); curHp = D.maxHp; showStageModal = false;
+            Battle.spawnEnemy(); renderView(); toast(`${st.name} へ遠征を開始した！`);
+          }}
+        }, current ? '遠征中' : unlocked ? 'ここへ行く' : '未解放')
+      );
+    })),
+    S.maxStage >= 6 ? h('div', {style: 'margin-top:.65rem;padding-top:.55rem;border-top:1px solid var(--line)'},
+      h('h2', {style: 'color:#ff9e9e'}, '💀 無限深淵・危険度カース選択'),
+      h('div', {class: 'grid', style: 'margin-top:.38rem'}, CURSES.map(c => {
+        const active = S.curse === c.id;
+        return h('div', {class: 'panel card', style: active ? 'border-color:#ff6b6b' : ''},
+          h('div', null, h('div', {class: 'nm'}, c.name), h('div', {class: 'sub'}, c.desc)),
+          h('button', {
+            class: active ? 'btn danger sm' : 'btn ghost sm',
+            type: 'button',
+            on: {click: () => {
+              Sound.click(); S.curse = c.id; S.stage = 6; S.wave = 1; calc(); curHp = D.maxHp;
+              Battle.spawnEnemy(); renderView(); toast(`カース「${c.name}」で無限深淵に挑戦！`);
+            }}
+          }, active ? '適用中' : 'この条件で挑む')
+        );
+      }))
+    ) : null
+  );
+}
+
+/* ---------- タブ1: 採取・工房設備 ---------- */
+function upgradeFac(fc) {
+  const cost = facCost(fc);
+  if (!D.unl.has(fc.res) || S.res[fc.res] < cost) return;
+  S.res[fc.res] -= cost;
+  S.fac[fc.id]++;
+  Sound.craft(1); calc(); save(); renderView();
+  toast(`🏠 設備「${fc.name}」が Lv.${S.fac[fc.id]} に成長した！`);
+}
+
+function vGather() {
+  const root = h('div', {class: 'stack'});
+  if (note) {
+    const parts = RES.filter(r => note.gains[r.id]).map(r => r.name + ' +' + big(note.gains[r.id]));
+    if (note.offSoul > 0) parts.push('魔魂 +' + big(note.offSoul));
+    root.append(h('div', {class: 'panel highlight'}, h('div', {class: 'row'},
+      h('div', {class: 'grow'},
+        h('b', null, '🌙 留守のあいだの回収・討伐報告'),
+        h('div', {class: 'sub'}, dur(Math.min(note.secs, OFFCAP)) + 'ぶん' + (note.capped ? '（上限8時間）' : '') + ': ' + parts.join('、'))
+      ),
+      h('button', {class: 'btn ghost sm', type: 'button', on: {click: () => { note = null; renderView(); }}}, '閉じる')
+    )));
+  }
+  // 5素材採取カード（手動採集＆内訳エリア）
+  root.append(h('div', {class: 'panel'},
+    h('h2', null, '⛏️ 手動採集 ＆ 採集内訳'),
+    h('p', {class: 'sub', style: 'margin-bottom:.42rem'}, 'ボタンを押すと即座に素材を拾えます（上部のバーは全タブ共通の現在所持数です）。'),
+    h('div', {class: 'stack'}, RES.map(r => {
+      if (!D.unl.has(r.id)) {
+        return h('div', {class: 'row locked', style: 'padding:.38rem .5rem;border:1px dashed var(--line);border-radius:7px'},
+          h('i', {class: 'sw unk'}),
+          h('div', {class: 'grow'}, h('div', {class: 'nm'}, '？？？'), h('div', {class: 'sub'}, '工房で道具を作ると発見できる'))
+        );
+      }
+      const gain = Math.max(1, D.rate[r.id] * 0.5);
+      const monSub = MON.filter(m => m.res === r.id || m.res2 === r.id).reduce((a, m) => a + monOut(m), 0);
+      return h('div', {class: 'row', style: 'padding:.42rem .55rem;border:1px solid var(--line);border-radius:7px;background:rgba(10,15,22,.55)'},
+        h('i', {class: 'sw ' + r.id}),
+        h('div', {class: 'grow'},
+          h('div', {class: 'nm'}, `${r.name} `, h('span', {class: 'sub num'}, `(+${rt(D.rate[r.id])}/秒)`)),
+          h('div', {class: 'sub'}, `うち魔物採集分: +${rt(monSub)}/秒`)
+        ),
+        h('button', {class: 'btn sm', type: 'button', on: {click: () => { Sound.gather(); S.res[r.id] += gain; update(); }}}, '拾う +' + rt(gain))
+      );
+    }))
+  ));
+
+  // 工房の設備レベルアップグレード
+  root.append(h('div', {class: 'panel'},
+    h('h2', null, `🏠 工房の設備アップグレード（工房Lv.${D.workshopLv}：${getWorkshopTitle(D.workshopLv)}）`),
+    h('p', {class: 'sub', style: 'margin-bottom:.48rem'}, '設備を育てることで工房が豪華になり、採集効率・回復・傑作率・召喚割引が永久強化されます。'),
+    h('div', {class: 'grid'}, FACILITIES.map(fc => {
+      const unlocked = D.unl.has(fc.res);
+      const lv = S.fac[fc.id];
+      const cost = facCost(fc);
+      const btn = h('button', {class: 'btn sm', type: 'button', on: {click: () => upgradeFac(fc)}}, '設備を増築');
+      live.push(() => { btn.disabled = !unlocked || S.res[fc.res] < facCost(fc); });
+      return h('div', {class: 'panel card', style: unlocked ? '' : 'opacity:.5'},
+        h('div', null,
+          h('div', {class: 'row'}, h('span', {class: 'nm grow'}, `${fc.icon} ${fc.name}`), h('span', {class: 'lv-tag'}, `Lv.${lv}`)),
+          h('div', {class: 'sub', style: 'margin-top:.2rem'}, fc.desc),
+          unlocked ? costRow({[fc.res]: cost}) : h('div', {class: 'sub', style: 'color:#ff8a80'}, `※「${RID[fc.res].name}」発見で解放`)
+        ),
+        btn
+      );
+    }))
+  ));
+
+  return root;
+}
+
+/* ---------- タブ2: パーティ編成・魔魂・転生 ---------- */
+function autoBestParty() {
+  Sound.click();
+  const owned = MON.filter(m => (S.mon[m.id] || 0) > 0)
+    .sort((a, b) => (D.monAtkMap[b.id] * b.spd) - (D.monAtkMap[a.id] * a.spd));
+  S.party = owned.slice(0, D.maxSlots).map(m => m.id);
+  calc(); save(); Battle.updateHud(); renderView();
+  toast('最強戦力のパーティを自動編成した！');
+}
+
+function toggleParty(id) {
+  Sound.click();
+  const idx = S.party.indexOf(id);
+  if (idx >= 0) S.party.splice(idx, 1);
+  else {
+    if (S.party.length >= D.maxSlots) { toast(`出撃枠がいっぱいです（最大${D.maxSlots}体）`); return; }
+    S.party.push(id);
+  }
+  calc(); save(); Battle.updateHud(); renderView();
+}
+
+function buySoulUpg(u) {
+  const lv = S.soulUpg[u.id];
+  if (lv >= u.max) return;
+  const cost = upgCost(u);
+  if (S.soul < cost) return;
+  Sound.craft(); S.soul -= cost; S.soulUpg[u.id]++;
+  calc(); save(); Battle.updateHud(); renderView();
+  toast(`${u.name} Lv.${S.soulUpg[u.id]} に強化！`);
+}
+
+function getRebirthGain() {
+  if (S.bestTotalWave < 15) return 0;
+  return Math.max(1, Math.floor(Math.pow(S.bestTotalWave / 10, 1.5) + Math.log10(S.stats.totalSoul + 10)));
+}
+
+function doRebirth() {
+  const gain = getRebirthGain();
+  if (gain <= 0) return;
+  Sound.summon('SSR');
+  const keep = {
+    bp: S.blueprints + gain, reb: S.rebirths + 1, mon: {...S.mon}, love: {...S.love},
+    cnt: {...S.cnt}, party: [...S.party], soulUpg: {...S.soulUpg}, ach: {...S.achClaimed},
+    stats: {...S.stats}, best: S.bestTotalWave
+  };
+  S = fresh();
+  S.blueprints = keep.bp; S.rebirths = keep.reb; S.mon = keep.mon; S.love = keep.love;
+  S.cnt = keep.cnt; S.party = keep.party; S.soulUpg = keep.soulUpg; S.achClaimed = keep.ach;
+  S.stats = keep.stats; S.bestTotalWave = keep.best;
+  S.quests = [genQuest(S.questTier, 0), genQuest(S.questTier, 1), genQuest(S.questTier, 2)];
+
+  calc(); curHp = D.maxHp; save(); Battle.spawnEnemy(); renderView();
+  toast(`✨ 転生完了！古代の設計図 +${gain}pt 獲得（全効率 +${gain * 25}%）！`);
+}
+
+function vBattle() {
+  const root = h('div', {class: 'stack'});
+
+  const slotEls = [];
+  for (let i = 0; i < 4; i++) {
+    if (i >= D.maxSlots) {
+      slotEls.push(h('div', {class: 'slot-card locked'}, h('div', {class: 'nm'}, '🔒 未解放枠'), h('div', {class: 'sub'}, '魔魂強化で解放')));
+    } else if (S.party[i]) {
+      const m = MID[S.party[i]], n = S.mon[m.id] || 1, lv = getLoveLv(m.id);
+      slotEls.push(h('div', {class: 'slot-card filled'},
+        sprBox(m.id, 's6'),
+        h('div', {class: 'nm'}, `${m.name} `, h('span', {class: 'lv-tag'}, `+${n - 1}`)),
+        h('div', {class: 'love-tag'}, `♥ なつきLv.${lv}`),
+        h('div', {class: 'speech-bubble'}, `「${m.quote}」`),
+        h('button', {class: 'btn ghost sm', type: 'button', on: {click: () => toggleParty(m.id)}}, '外す')
+      ));
+    } else {
+      slotEls.push(h('div', {class: 'slot-card'}, h('div', {class: 'sub'}, `出撃枠 ${i + 1}`), h('div', {class: 'sub'}, '下の控えから選択')));
+    }
+  }
+
+  root.append(h('div', {class: 'panel'},
+    h('div', {class: 'row'},
+      h('h2', {class: 'grow'}, `⚔️ 出撃パーティ (${S.party.length}/${D.maxSlots}体) ＆ なつき度`),
+      h('button', {class: 'btn gold sm', type: 'button', on: {click: autoBestParty}}, 'おまかせ最強編成')
+    ),
+    h('p', {class: 'sub'}, '一緒に戦うほど魔物の「♥なつき度」が上昇し、攻撃力と採集量がさらに伸びます！'),
+    h('div', {class: 'party-slots'}, slotEls),
+    h('div', {class: 'roster', style: 'margin-top:.45rem'}, MON.map(m => {
+      const n = S.mon[m.id] || 0, inP = S.party.includes(m.id), lv = getLoveLv(m.id);
+      return h('div', {class: 'tile' + (n > 0 ? ' owned' : '') + (inP ? ' in-party' : '') + (m.mutant ? ' mutant' : '')},
+        h('div', {class: 'row', style: 'gap:.4rem'},
+          sprBox(m.id, 's3', n === 0),
+          h('div', {class: 'grow'},
+            h('div', {class: 'nm'}, n ? m.name : '？？？'),
+            n > 0 ? h('div', {class: 'lv-tag'}, `+${n - 1} / ♥Lv.${lv}`) : h('span', {class: 'rar ' + m.rar}, m.rar)
+          )
+        ),
+        n > 0
+          ? [h('div', {class: 'sub'}, `ATK ${big(D.monAtkMap[m.id])} / ${m.skill}`),
+             h('button', {class: inP ? 'btn ghost sm' : 'btn sm', type: 'button', on: {click: () => toggleParty(m.id)}}, inP ? '出撃中 (外す)' : 'パーティへ')]
+          : h('div', {class: 'sub'}, m.mutant ? '魔物合成で誕生' : '召喚で仲間にできる')
+      );
+    }))
+  ));
+
+  const upgGrid = h('div', {class: 'grid'});
+  for (const u of SOUL_UPG) {
+    const lv = S.soulUpg[u.id], isMax = lv >= u.max, cost = upgCost(u);
+    const btn = h('button', {class: 'btn soul sm', type: 'button', disabled: isMax || S.soul < cost, on: {click: () => buySoulUpg(u)}}, isMax ? 'MAX' : `強化 (${big(cost)} 魔魂)`);
+    live.push(() => { btn.disabled = isMax || S.soul < cost; });
+    upgGrid.append(h('div', {class: 'panel card'},
+      h('div', null, h('div', {class: 'row'}, h('span', {class: 'nm grow'}, u.name), h('span', {class: 'lv-tag'}, `Lv.${lv}/${u.max}`)), h('div', {class: 'sub', style: 'margin-top:.2rem'}, u.desc)),
+      btn
+    ));
+  }
+  root.append(h('div', {class: 'panel'}, h('h2', null, '🔮 魔魂（ソウル）永久強化'), upgGrid));
+
+  const gain = getRebirthGain();
+  root.append(h('div', {class: 'panel rebirth-box'},
+    h('h2', {style: 'color:#e0b0ff'}, `♾️ 転生（工房の継承）｜ 転生回数: ${S.rebirths}回`),
+    h('p', {class: 'sub'}, `現在所持「古代の設計図」: ${S.blueprints} pt（全能力＆全採集 ×${D.bpMult.toFixed(2)}倍）。通算 Wave 15 以上到達で転生可能！`),
+    h('div', {class: 'row', style: 'margin-top:.5rem'},
+      h('div', {class: 'grow nm', style: 'color:#ffd24a'}, gain > 0 ? `今すぐ転生すると：古代の設計図 +${gain} pt 獲得！` : '※通算 Wave 15（ステージ3・Wave 5）到達で解放'),
+      h('button', {class: 'btn soul', type: 'button', disabled: gain <= 0, on: {click: doRebirth}}, gain > 0 ? `転生して継承する (+${gain}pt)` : '未解放')
+    )
+  ));
+  return root;
+}
+
+/* ---------- タブ3: 鍛錬 ---------- */
+function doTrain(ts, times = 1) {
+  let bought = 0;
+  for (let i = 0; i < times; i++) {
+    const cost = trainCost(ts);
+    if (S.res[ts.res] < cost) break;
+    S.res[ts.res] -= cost; S.train[ts.id]++; bought++;
+  }
+  if (bought === 0) return;
+  addQuestProg('train', bought);
+  const oldMax = D.maxHp; calc();
+  if (D.maxHp > oldMax) curHp += (D.maxHp - oldMax);
+  Sound.craft(); save(); Battle.updateHud(); renderView();
+}
+
+function vTrain() {
+  const root = h('div', {class: 'stack'});
+  root.append(h('div', {class: 'panel'},
+    h('h2', null, '💪 5素材によるステータス鍛錬'),
+    h('p', {class: 'sub'}, '集めた5種の素材を消費して、パーティの「最大体力(HP)・攻撃力・自然回復・防御力・会心」を何度でも鍛え上げよう！'),
+    h('div', {class: 'sub', style: 'margin-top:.32rem;color:#8ad8ff'},
+      `現在：最大HP ${big(D.maxHp)} ｜ 攻撃力 ${big(D.heroAtk)} ｜ 防御力 ${big(D.def)} ｜ 自然回復 +${rt(D.regen)}/秒 ｜ 会心率 ${Math.round(D.critRate * 100)}%`
+    )
+  ));
+  const grid = h('div', {class: 'grid'});
+  for (const ts of TRAIN_STATS) {
+    const unlocked = D.unl.has(ts.res), lv = S.train[ts.id], cost = trainCost(ts);
+    const btn1 = h('button', {class: 'btn sm', type: 'button', on: {click: () => doTrain(ts, 1)}}, '1回鍛える');
+    const btn5 = h('button', {class: 'btn gold sm', type: 'button', on: {click: () => doTrain(ts, 5)}}, '最大5回');
+    live.push(() => { const ok = unlocked && S.res[ts.res] >= trainCost(ts); btn1.disabled = !ok; btn5.disabled = !ok; });
+    grid.append(h('div', {class: 'panel card', style: unlocked ? '' : 'opacity:.5'},
+      h('div', null,
+        h('div', {class: 'row'}, h('span', {class: 'nm grow'}, `${ts.icon} ${ts.name}`), h('span', {class: 'lv-tag'}, `Lv.${lv}`)),
+        h('div', {class: 'sub', style: 'margin-top:.2rem'}, ts.desc),
+        unlocked ? costRow({[ts.res]: cost}) : h('div', {class: 'sub', style: 'color:#ff8a80'}, `※「${RID[ts.res].name}」発見で解放`)
+      ),
+      h('div', {class: 'card-actions'}, btn1, btn5)
+    ));
+  }
+  root.append(grid);
+  return root;
+}
+
+/* ---------- タブ4: 工房・傑作ランク＆打ち直し ---------- */
+function rollQuality() {
+  const r = Math.random();
+  const mwChance = Math.min(0.45, 0.08 + (D.masterworkBonus || 0));
+  const goodChance = Math.min(0.85, 0.35 + (D.masterworkBonus || 0) * 1.5);
+  if (r < mwChance) return 2; // ★傑作 (1.5倍)
+  if (r < goodChance) return 1; // ＋良質 (1.2倍)
+  return 0; // 並 (1.0倍)
+}
+
+function craft(e) {
+  if (S.own[e.id] || !afford(e.cost)) return;
+  pay(e.cost);
+  S.own[e.id] = true;
+  const qual = rollQuality();
+  S.eqQual[e.id] = qual;
+  Sound.craft(qual);
+  const oldMax = D.maxHp; calc();
+  if (D.maxHp > oldMax) curHp += (D.maxHp - oldMax);
+  save(); Battle.updateHud(); renderView();
+  toast(qual === 2 ? `✨ 大成功!!「★傑作・${e.name}」が完成した！` : qual === 1 ? `🔨「＋良質・${e.name}」を鍛え上げた！` : `⚒️ ${e.name} を鍛造した！`);
+}
+
+function reforge(e) {
+  const curQ = S.eqQual[e.id] || 0;
+  if (curQ >= 2) return;
+  const reforgeCost = {};
+  for (const k in e.cost) reforgeCost[k] = Math.max(5, Math.ceil(e.cost[k] * 0.6));
+  if (!afford(reforgeCost)) return;
+  pay(reforgeCost);
+  // 打ち直しは必ず1段階以上アップ、または高確率で傑作へ
+  const nextQ = (curQ === 0 && Math.random() < 0.35 + (D.masterworkBonus || 0)) ? 2 : curQ + 1;
+  S.eqQual[e.id] = nextQ;
+  Sound.craft(nextQ);
+  const oldMax = D.maxHp; calc();
+  if (D.maxHp > oldMax) curHp += (D.maxHp - oldMax);
+  save(); Battle.updateHud(); renderView();
+  toast(`🔥 打ち直し成功！「${QUAL_NAME[nextQ]}・${e.name}」になった！`);
+}
+
+function vCraft() {
+  const root = h('div', {class: 'stack'});
+  const avail = EQ.filter(e => !S.own[e.id] && e.req.every(q => S.own[q]));
+  const owned = EQ.filter(e => S.own[e.id]);
+  const locked = EQ.length - avail.length - owned.length;
+
+  const mwPct = Math.round(Math.min(45, 8 + (D.masterworkBonus || 0) * 100));
+  root.append(h('div', {class: 'panel'},
+    h('h2', null, '⚒️ 拾い屋の鍛冶工房（大成功・傑作ランク）'),
+    h('p', {class: 'sub'}, `装備を作ると確率で「＋良質(効果1.2倍)」「★傑作(効果1.5倍)」が誕生！（現在の★傑作率: ${mwPct}%／秘伝の鍛冶床で上昇）。完成後も「打ち直し」で傑作に磨き上げられます。`)
+  ));
+
+  if (avail.length) {
+    const g = h('div', {class: 'grid'});
+    for (const e of avail) {
+      const btn = h('button', {class: 'btn', type: 'button', on: {click: () => craft(e)}}, '鍛造する');
+      live.push(() => { btn.disabled = !afford(e.cost); });
+      g.append(h('div', {class: 'panel card'},
+        h('div', null, h('div', {class: 'nm'}, e.name), h('ul', {class: 'fx'}, e.fx.map(f => h('li', null, fxText(f, 1)))), costRow(e.cost)),
+        btn
+      ));
+    }
+    root.append(g);
+  }
+
+  if (owned.length) {
+    root.append(h('div', {class: 'panel'},
+      h('h2', null, `完成した装備 (${owned.length} / ${EQ.length})`),
+      h('div', {class: 'stack', style: 'margin-top:.4rem'}, owned.map(e => {
+        const q = S.eqQual[e.id] || 0;
+        const qm = QUAL_MULT[q];
+        const reforgeCost = {};
+        for (const k in e.cost) reforgeCost[k] = Math.max(5, Math.ceil(e.cost[k] * 0.6));
+        const rBtn = q < 2 ? h('button', {class: 'btn gold sm', type: 'button', on: {click: () => reforge(e)}}, '打ち直し') : null;
+        if (rBtn) live.push(() => { rBtn.disabled = !afford(reforgeCost); });
+
+        return h('div', {class: 'done-item' + (q === 2 ? ' q2' : '')},
+          h('div', {class: 'grow'},
+            h('div', {class: 'row', style: 'gap:.4rem'},
+              h('span', {class: 'qual-badge qual-' + q}, QUAL_NAME[q]),
+              h('b', null, e.name)
+            ),
+            h('div', {class: 'sub'}, e.fx.map(f => fxText(f, qm)).join(' / ')),
+            q < 2 ? costRow(reforgeCost) : null
+          ),
+          rBtn
+        );
+      }))
+    ));
+  }
+  if (locked > 0) root.append(h('p', {class: 'sub'}, `ほかにも未発見の設計図が ${locked} 件眠っている。`));
+  return root;
+}
+
+/* ---------- タブ5: 召喚・魔物合成（フュージョン） ---------- */
+function doSummon(k, times = 1) {
+  const pool = MON.filter(m => m.circ === k);
+  const pulls = [];
+  let bestRar = 'N';
+  const rarRank = {N: 1, R: 2, SR: 3, SSR: 4, UR: 5};
+
+  for (let i = 0; i < times; i++) {
+    const cost = circCost(k);
+    if (!afford(cost)) break;
+    pay(cost);
+    S.cnt[k]++;
+    addQuestProg('summon', 1);
+
+    let activePool = pool;
+    if (S.srGuarantee) {
+      const highPool = MON.filter(m => !m.mutant && (m.rar === 'SR' || m.rar === 'SSR'));
+      activePool = highPool;
+      S.srGuarantee = false;
+    }
+    const totW = activePool.reduce((a, m) => a + m.w, 0);
+    let x = Math.random() * totW;
+    let pick = activePool[activePool.length - 1];
+    for (const m of activePool) { x -= m.w; if (x < 0) { pick = m; break; } }
+
+    const prev = S.mon[pick.id] || 0;
+    S.mon[pick.id] = prev + 1;
+    if (prev === 0 && S.party.length < (1 + S.soulUpg.slot)) S.party.push(pick.id);
+    pulls.push({id: pick.id, lv: S.mon[pick.id], isNew: prev === 0});
+    if (rarRank[pick.rar] > rarRank[bestRar]) bestRar = pick.rar;
+  }
+
+  if (pulls.length === 0) return;
+  Sound.summon(bestRar);
+  lastPull = pulls;
+  calc(); save(); Battle.updateHud(); renderView();
+}
+
+function doFusion(rec) {
+  if ((S.mon[rec.a] || 0) < rec.ca || (S.mon[rec.b] || 0) < rec.cb || S.soul < rec.soul) return;
+  S.mon[rec.a] -= rec.ca;
+  S.mon[rec.b] -= rec.cb;
+  S.soul -= rec.soul;
+  const prev = S.mon[rec.out] || 0;
+  S.mon[rec.out] = prev + 1;
+  if (prev === 0 && S.party.length < (1 + S.soulUpg.slot)) S.party.push(rec.out);
+
+  const m = MID[rec.out];
+  Sound.summon(m.rar);
+  lastPull = [{id: m.id, lv: S.mon[m.id], isNew: prev === 0}];
+  calc(); save(); Battle.updateHud(); renderView();
+  toast(`🧬 魔物合成成功！変異種「${m.name}」が誕生した！`);
+}
+
+function vSummon() {
+  const root = h('div', {class: 'stack'});
+  root.append(h('div', {class: 'panel'},
+    h('h2', null, '✨ 魔物召喚 ＆ 禁忌の魔物合成'),
+    h('p', {class: 'sub'}, '素材で魔物を召喚！余った魔物同士を掛け合わせる「魔物合成」では、2種類の素材を同時採集する強力な変異種が誕生します。'),
+    S.srGuarantee ? h('div', {class: 'lv-tag', style: 'margin-top:.3rem;color:#ffd24a'}, '🎩 行商人バフ有効中：次の1回は SR以上確定！') : null
+  ));
+
+  if (lastPull && lastPull.length > 0) {
+    const hasSSR = lastPull.some(p => MID[p.id].rar === 'SSR' || MID[p.id].rar === 'UR');
+    const hasSR = lastPull.some(p => MID[p.id].rar === 'SR');
+    const stageCls = 'panel summon-stage' + (hasSSR ? ' ssr-glow' : hasSR ? ' sr-glow' : '');
+    const main = lastPull[lastPull.length - 1], mm = MID[main.id];
+    root.append(h('div', {class: stageCls},
+      h('div', {class: 'magic-ring'}),
+      h('h2', null, lastPull.length > 1 ? `🌟 ${lastPull.length}連召喚の結果！` : '🌟 仲間が応じた！'),
+      lastPull.length === 1
+        ? h('div', {class: 'row', style: 'margin-top:.4rem'},
+            sprBox(mm.id, 's10'),
+            h('div', {class: 'grow'},
+              h('div', {class: 'sub'}, main.isNew ? '✨ 新たな仲間が誕生！' : `🔥 限界突破！ (+${main.lv - 1})`),
+              h('div', {class: 'nm big'}, `${mm.name} `, h('span', {class: 'rar ' + mm.rar}, mm.rar)),
+              h('div', {class: 'sub'}, `${RID[mm.res].name}${mm.res2 ? '・' + RID[mm.res2].name : ''} 採集 ｜ 戦闘ATK ${big(D.monAtkMap[mm.id])}`),
+              h('div', {class: 'speech-bubble'}, `「${mm.quote}」`)
+            )
+          )
+        : h('div', {class: 'result-grid'}, lastPull.map((p, idx) => {
+            const m = MID[p.id];
+            return h('div', {class: 'mini-pull ' + m.rar, style: `animation-delay:${idx * 0.04}s`},
+              sprBox(m.id, 's3'), h('span', {class: 'rar ' + m.rar}, m.rar),
+              h('div', {class: 'nm', style: 'font-size:.74rem'}, m.name),
+              h('div', {class: 'lv-tag'}, p.isNew ? 'NEW!' : `+${p.lv - 1}`)
+            );
+          }))
+    ));
+  }
+
+  const grid = h('div', {class: 'grid'});
+  for (const k of ['basic', 'adv']) {
+    const c = CIRC[k], pool = MON.filter(m => m.circ === k), tot = pool.reduce((a, m) => a + m.w, 0), cost = circCost(k);
+    const btn1 = h('button', {class: 'btn', type: 'button', on: {click: () => doSummon(k, 1)}}, '1回召喚');
+    const btn5 = h('button', {class: 'btn gold', type: 'button', on: {click: () => doSummon(k, 5)}}, '連続召喚 (最大5回)');
+    live.push(() => { const ok = afford(cost); btn1.disabled = !ok; btn5.disabled = !ok; });
+    grid.append(h('div', {class: 'panel card'},
+      h('div', null,
+        h('div', {class: 'nm'}, c.name), h('div', {class: 'sub'}, `${c.desc}（累計 ${S.cnt[k]} 回）`), costRow(cost),
+        h('div', {class: 'odds', style: 'margin-top:.4rem'}, pool.map(m => h('div', null, sprBox(m.id, 's3'), `${m.name} ${Math.round(m.w / tot * 100)}%`)))
+      ),
+      h('div', {class: 'card-actions'}, btn1, btn5)
+    ));
+  }
+  root.append(grid);
+
+  // 魔物合成（フュージョン）セクション
+  root.append(h('div', {class: 'panel'},
+    h('h2', {style: 'color:#ff85b3'}, '🧬 魔物合成（変異種フュージョン）'),
+    h('p', {class: 'sub', style: 'margin-bottom:.45rem'}, '素材となる魔物と魔魂を掛け合わせて、2素材を同時に集める超強力な変異種を生み出そう！'),
+    h('div', {class: 'grid'}, FUSIONS.map(rec => {
+      const outM = MID[rec.out], ma = MID[rec.a], mb = MID[rec.b];
+      const ha = S.mon[rec.a] || 0, hb = S.mon[rec.b] || 0;
+      const can = ha >= rec.ca && hb >= rec.cb && S.soul >= rec.soul;
+      const btn = h('button', {class: 'btn soul sm', type: 'button', disabled: !can, on: {click: () => doFusion(rec)}}, '合成する');
+      live.push(() => { btn.disabled = (S.mon[rec.a] || 0) < rec.ca || (S.mon[rec.b] || 0) < rec.cb || S.soul < rec.soul; });
+      return h('div', {class: 'panel card'},
+        h('div', null,
+          h('div', {class: 'row', style: 'gap:.45rem'},
+            sprBox(outM.id, 's3'),
+            h('div', {class: 'grow'}, h('div', {class: 'nm'}, outM.name, ' ', h('span', {class: 'rar ' + outM.rar}, outM.rar)),
+              h('div', {class: 'sub'}, `${RID[outM.res].name}＆${RID[outM.res2].name} 同時採集`))
+          ),
+          h('div', {class: 'cost', style: 'margin-top:.35rem'},
+            h('span', {class: 'cc' + (ha < rec.ca ? ' short' : '')}, `${ma.name} `, h('b', null, ha), ` / ${rec.ca}`),
+            h('span', {class: 'cc' + (hb < rec.cb ? ' short' : '')}, `${mb.name} `, h('b', null, hb), ` / ${rec.cb}`),
+            h('span', {class: 'cc' + (S.soul < rec.soul ? ' short' : '')}, `魔魂 `, h('b', null, big(S.soul)), ` / ${big(rec.soul)}`)
+          )
+        ),
+        btn
+      );
+    }))
+  ));
+
+  const found = MON.filter(m => (S.mon[m.id] || 0) > 0).length;
+  root.append(h('div', {class: 'panel'},
+    h('h2', null, `📖 魔物図鑑 (${found} / ${MON.length})`),
+    h('div', {class: 'roster'}, MON.map(m => {
+      const n = S.mon[m.id] || 0, lv = getLoveLv(m.id);
+      return h('div', {class: 'tile' + (n > 0 ? ' owned' : '') + (m.mutant ? ' mutant' : '')},
+        sprBox(m.id, 's6', n === 0),
+        h('div', {class: 'top'}, h('span', {class: 'nm'}, n ? m.name : '？？？'), h('span', {class: 'rar ' + m.rar}, m.rar)),
+        h('div', {class: 'lv-tag'}, n ? `所持: ${n}体 (+${n - 1}) / ♥Lv.${lv}` : (m.mutant ? '変異種（未合成）' : '未召喚')),
+        h('div', {class: 'sub'}, n
+          ? `${RID[m.res].name}${m.res2 ? '・' + RID[m.res2].name : ''} +${rt(monOut(m))}/秒`
+          : `${RID[m.res].name}${m.res2 ? '・' + RID[m.res2].name : ''}を集める`
+        ),
+        n > 0 ? h('div', {class: 'speech-bubble'}, `「${m.quote}」`) : null
+      );
+    }))
+  ));
+  return root;
+}
+
+/* ---------- タブ6: ギルド依頼・全国ランキング・実績 ---------- */
+function claimQuest(idx) {
+  const q = S.quests[idx];
+  if (!q || q.prog < q.goal) return;
+  Sound.summon('SR');
+  S.soul += q.rewSoul;
+  S.stats.totalSoul += q.rewSoul;
+  if (D.unl.has(q.rewRes)) S.res[q.rewRes] += q.rewAmt;
+  else S.res.wood += q.rewAmt;
+  S.questTier++;
+  S.quests[idx] = genQuest(S.questTier, idx);
+  calc(); save(); renderView();
+  toast(`📜 ギルド依頼達成！魔魂 +${big(q.rewSoul)} ＆ 素材を獲得！`);
+}
+
+function claimAch(a) {
+  if (S.achClaimed[a.id] || !a.check(S)) return;
+  Sound.summon('SR');
+  S.achClaimed[a.id] = true;
+  for (const k in a.rew) {
+    if (k === 'soul') { S.soul += a.rew[k]; S.stats.totalSoul += a.rew[k]; }
+    else S.res[k] += a.rew[k];
+  }
+  calc(); save(); renderView();
+  toast(`🏆 実績「${a.name}」の報酬を受け取った！`);
+}
+
+function vRank() {
+  const root = h('div', {class: 'stack'});
+
+  // 1. ギルド依頼ボード（常時3枠）
+  root.append(h('div', {class: 'panel'},
+    h('h2', null, `📜 ギルド依頼ボード（依頼ランク Lv.${S.questTier}）`),
+    h('p', {class: 'sub', style: 'margin-bottom:.42rem'}, '達成すると即座に魔魂＆素材を獲得し、次の依頼が補充されます！'),
+    h('div', {class: 'stack'}, S.quests.map((q, idx) => {
+      const done = q.prog >= q.goal;
+      const pct = Math.min(100, Math.round(q.prog / q.goal * 100));
+      const rewName = D.unl.has(q.rewRes) ? RID[q.rewRes].name : '木材';
+      return h('div', {class: 'quest-card' + (done ? ' done' : '')},
+        h('div', {class: 'grow'},
+          h('div', {class: 'nm'}, `${done ? '🎁 ' : '📌 '}${q.label}`),
+          h('div', {class: 'sub'}, `進行: ${big(q.prog)} / ${big(q.goal)} ｜ 報酬: 魔魂 +${big(q.rewSoul)} / ${rewName} +${big(q.rewAmt)}`),
+          h('div', {class: 'q-prog'}, h('div', {class: 'q-prog-fill', style: `width:${pct}%`}))
+        ),
+        h('button', {
+          class: done ? 'btn gold sm' : 'btn ghost sm',
+          disabled: !done,
+          type: 'button',
+          on: {click: () => claimQuest(idx)}
+        }, done ? '報酬を受取る' : `${pct}%`)
+      );
+    }))
+  ));
+
+  // 2. ライバルランキング（全国10,000人規模・厳格評価）
+  const {rank, league, nearRivals, topShowcase, nextMilestone} = getLeaderboard();
+  const nextLg = LEAGUES.slice().reverse().find(l => l.minRank < league.minRank);
+
+  root.append(h('div', {class: 'panel highlight'},
+    h('div', {class: 'row'},
+      h('h2', {class: 'grow'}, `👑 全国拾い屋ギルド順位：${rank.toLocaleString()} 位 / 10,000人中`),
+      h('span', {class: 'league-badge', style: `color:${league.color}`}, `${league.name} (全能力×${league.bonus})`)
+    ),
+    h('p', {class: 'sub', style: 'margin-top:.25rem'},
+      nextMilestone
+        ? `次の節目「${nextMilestone.rank}位：${nextMilestone.name}（Wave ${nextMilestone.wave} / 戦力${big(nextMilestone.power)}）」まで、あと ${(rank - nextMilestone.rank).toLocaleString()} 人抜き！`
+        : '🎉 信じられない……全国10,000人の頂点「全国1位」に君臨しています！'
+    ),
+    nextLg ? h('div', {class: 'sub', style: 'color:#ffd24a;margin-top:.15rem'},
+      `🔥 昇格目標：${(nextLg.minRank === 1 ? 5 : nextLg.minRank === 6 ? 30 : nextLg.minRank === 31 ? 200 : nextLg.minRank === 201 ? 1000 : 5000).toLocaleString()}位以内で「${nextLg.name}（全能力×${nextLg.bonus}倍）」へ昇格！`
+    ) : null,
+
+    // 現在の自分の周辺順位（熾烈な順位争い）
+    h('div', {style: 'margin-top:.55rem'},
+      h('div', {class: 'nm', style: 'font-size:.82rem;color:#7ef5d2;margin-bottom:.25rem'}, '⚔️ 現在の順位帯・接戦ライバル'),
+      h('div', {class: 'lb-list', style: 'margin-top:0'}, nearRivals.map(item =>
+        h('div', {class: 'lb-row' + (item.isMe ? ' me' : '')},
+          h('span', {class: 'lb-rank' + (item.rank <= 3 ? ' r' + item.rank : '')}, `${item.rank.toLocaleString()}位`),
+          h('div', {class: 'grow'},
+            h('div', {class: 'nm'}, item.name),
+            h('div', {class: 'sub'}, item.title)
+          ),
+          h('span', {class: 'lv-tag'}, `Wave ${item.wave}`),
+          h('span', {class: 'sub num'}, `戦力 ${big(item.power)}`)
+        )
+      ))
+    ),
+
+    h('div', {class: 'lb-sep'}, '▲▲▲ 上位の壁（トップランカー＆節目の門番） ▲▲▲'),
+
+    // トップランカー＆節目の門番リスト
+    h('div', {class: 'lb-list', style: 'margin-top:0'}, topShowcase.map(item => {
+      const rCls = item.rank === 1 ? 'r1' : item.rank === 2 ? 'r2' : item.rank === 3 ? 'r3' : '';
+      const beaten = rank <= item.rank;
+      return h('div', {class: 'lb-row', style: beaten ? 'opacity:.55' : ''},
+        h('span', {class: 'lb-rank ' + rCls}, `${item.rank.toLocaleString()}位`),
+        h('div', {class: 'grow'},
+          h('div', {class: 'nm'}, (beaten ? '✅ ' : '🔒 ') + item.name),
+          h('div', {class: 'sub'}, item.title)
+        ),
+        h('span', {class: 'lv-tag'}, `Wave ${item.wave}`),
+        h('span', {class: 'sub num'}, `戦力 ${big(item.power)}`)
+      );
+    }))
+  ));
+
+  // 3. 実績一覧
+  const doneCnt = ACHS.filter(a => S.achClaimed[a.id]).length;
+  root.append(h('div', {class: 'panel'},
+    h('h2', null, `🏆 実績ミッション (${doneCnt} / ${ACHS.length})`),
+    h('div', {class: 'stack', style: 'margin-top:.42rem'}, ACHS.map(a => {
+      const claimed = !!S.achClaimed[a.id], ready = !claimed && a.check(S);
+      const rewText = Object.entries(a.rew).map(([k, v]) => (k === 'soul' ? '魔魂' : RID[k].name) + ' +' + big(v)).join(' / ');
+      return h('div', {class: 'ach-item' + (ready ? ' ready' : claimed ? ' claimed' : '')},
+        h('div', {class: 'grow'},
+          h('div', {class: 'nm'}, (claimed ? '✅ ' : ready ? '🎁 ' : '🔒 ') + a.name),
+          h('div', {class: 'sub'}, `${a.desc} ｜ 報酬: ${rewText}`)
+        ),
+        h('button', {class: ready ? 'btn gold sm' : 'btn ghost sm', disabled: !ready, type: 'button', on: {click: () => claimAch(a)}}, claimed ? '受取済' : ready ? '報酬を受取る' : '未達成')
+      );
+    }))
+  ));
+
+  return root;
+}
+
+/* ==========================================================================
+   8. イベント結線＆メインループ起動
+   ========================================================================== */
+document.querySelectorAll('nav.tabs button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+$('#btnBgm').addEventListener('click', e => {
+  const on = Sound.toggleBgm();
+  e.currentTarget.textContent = `♪ BGM: ${on ? 'ON' : 'OFF'}`;
+  e.currentTarget.classList.toggle('on', on);
+});
+$('#btnSe').addEventListener('click', e => {
+  const on = Sound.toggleSe();
+  e.currentTarget.textContent = `🔊 SE: ${on ? 'ON' : 'OFF'}`;
+  e.currentTarget.classList.toggle('on', on);
+});
+
+const chkAuto = $('#chkAutoNext');
+chkAuto.checked = S.autoNext;
+chkAuto.addEventListener('change', () => { S.autoNext = chkAuto.checked; save(); });
+$('#btnStageSelect').addEventListener('click', () => { Sound.click(); showStageModal = !showStageModal; renderView(); });
+$('#canvasBox').addEventListener('click', e => { if (e.target.id === 'btnHeal') return; Battle.tapAttack(e.clientX, e.clientY); });
+$('#btnHeal').addEventListener('click', e => { e.stopPropagation(); Battle.quickHeal(); });
+
+$('#btnDownload').addEventListener('click', () => {
+  Sound.click();
+  const html = '<!doctype html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([html], {type: 'text/html;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '拾い屋工房DX.html';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast('💾 「拾い屋工房DX.html」をダウンロードしました！');
+});
+
+let resetArmed = false, resetT;
+$('#reset').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (!resetArmed) {
+    resetArmed = true; b.textContent = 'もう一度押すと消えます';
+    resetT = setTimeout(() => { resetArmed = false; b.textContent = '最初からやり直す'; }, 4000);
+    return;
+  }
+  clearTimeout(resetT); resetArmed = false; b.textContent = '最初からやり直す';
+  S = fresh(); S.quests = [genQuest(1, 0), genQuest(1, 1), genQuest(1, 2)];
+  note = null; lastPull = null; tab = 'gather';
+  calc(); curHp = D.maxHp; save(); Battle.spawnEnemy(); renderView();
+  toast('最初からやり直した');
+});
+
+buildBar();
+calc();
+curHp = D.maxHp;
+tick();
+Battle.spawnEnemy();
+renderView();
+
+let lastFrame = performance.now();
+function frameLoop(now) {
+  const dt = Math.min(0.1, (now - lastFrame) / 1000);
+  lastFrame = now;
+  Battle.step(dt);
+  Battle.render();
+  requestAnimationFrame(frameLoop);
+}
+requestAnimationFrame(frameLoop);
+
+setInterval(() => { tick(); update(); }, 200);
+setInterval(save, 5000);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) save();
+  else { tick(); update(); lastFrame = performance.now(); }
+});
+window.addEventListener('pagehide', save);
+})();
+</script>
+</body></html>

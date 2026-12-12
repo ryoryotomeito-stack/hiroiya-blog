@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f6f8"><title>ゲーム一覧 | 拾い屋のブログ</title>
+<style>
+:root{--ink:#252a32;--muted:#747c87;--line:#e4e7eb;--accent:#315f8c}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.75}
+.top{height:4px;background:var(--accent)}header{background:#fff;border-bottom:1px solid var(--line)}.head{max-width:1050px;margin:auto;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:clamp(23px,4vw,33px);font-weight:800}.tag{font-size:12px;color:var(--muted)}.nav{border-top:1px solid #f0f1f3}.navin{max-width:1050px;margin:auto;padding:0 20px;display:flex;gap:22px}.nav a{font-size:13px;color:#5e6874;padding:10px 0;text-decoration:none}
+main{max-width:1050px;margin:26px auto;padding:0 20px}.hero,.game{background:#fff;border:1px solid var(--line);border-radius:10px}.hero{padding:23px 25px;margin-bottom:18px}.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--accent);font-weight:800}.hero h1{font-size:25px;margin:5px 0}.hero p{font-size:13px;color:var(--muted);margin:0}.games{display:grid;grid-template-columns:1fr;gap:18px}.game{overflow:hidden}.gamehead{padding:14px 17px;display:flex;justify-content:space-between;align-items:center;gap:12px}.game h2{font-size:18px;margin:0}.desc{font-size:13px;color:var(--muted);margin:3px 0 0}.open{white-space:nowrap;font-size:12px;color:var(--accent);text-decoration:none;border:1px solid #cbd7e2;border-radius:7px;padding:7px 10px}.game iframe{display:block;width:100%;height: min(82vh,900px);min-height:680px;border:0;border-top:1px solid var(--line);background:#fff}.note{margin-top:18px;padding:15px 18px;background:#fff;border:1px dashed #cbd5df;border-radius:9px;font-size:12px;color:var(--muted)}footer{text-align:center;color:#9299a2;font-size:11px;padding:28px 12px 40px}
+@media(max-width:740px){.head{padding:16px 14px}.navin{padding:0 14px;gap:16px;flex-wrap:wrap}main{margin:16px auto;padding:0 13px}.hero{padding:19px}.hero h1{font-size:21px}.gamehead{align-items:flex-start}.game iframe{height:78vh;min-height:620px}}
+</style></head><body><div class="top"></div>
+<header><div class="head"><div><div class="brand">拾い屋のブログ</div><div class="tag">気になったことを、気ままに拾って記録。</div></div></div><nav class="nav"><div class="navin"><a href="index.html">ホーム</a><a href="index.html#articles">記事一覧</a><a href="games.html">🎮 ゲーム</a><a href="forum.html">💬 掲示板</a></div></nav></header>
+<main><section class="hero"><div class="eyebrow">HIROIYA ARCADE</div><h1>🎮 ゲーム一覧</h1><p>拾い屋が作ったゲームを遊べるコーナー！好きなゲームを選んでプレイしてね。</p></section>
+<div class="games">
+<article class="game">
+      <div class="gamehead"><div><h2>ふさふさクリッカー DX</h2><p class="desc">クリックして髪を増やし、育成を進めよう！</p></div><a class="open" href="games/fusahusa-clicker/index.html" target="_blank" rel="noopener">別タブで遊ぶ ↗</a></div>
+      <iframe src="games/fusahusa-clicker/index.html" title="ふさふさクリッカー DX" loading="lazy" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+    </article>
+<article class="game">
+      <div class="gamehead"><div><h2>宿題ロボ道場</h2><p class="desc">ロボットと一緒に挑戦するゲーム！</p></div><a class="open" href="games/shukudai-robo-dojo/index.html" target="_blank" rel="noopener">別タブで遊ぶ ↗</a></div>
+      <iframe src="games/shukudai-robo-dojo/index.html" title="宿題ロボ道場" loading="lazy" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+    </article>
+<article class="game">
+      <div class="gamehead"><div><h2>拾い屋工房 DX</h2><p class="desc">工房を育てて、魔物たちと冒険しよう！</p></div><a class="open" href="games/hiroiya-koubou/index.html" target="_blank" rel="noopener">別タブで遊ぶ ↗</a></div>
+      <iframe src="games/hiroiya-koubou/index.html" title="拾い屋工房 DX" loading="lazy" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+    </article>
+<article class="game">
+      <div class="gamehead"><div><h2>ドット釣りバトル</h2><p class="desc">魚を釣って仲間にし、ターン制バトルに挑もう！</p></div><a class="open" href="games/dot-fishing-battle/index.html" target="_blank" rel="noopener">別タブで遊ぶ ↗</a></div>
+      <iframe src="games/dot-fishing-battle/index.html" title="ドット釣りバトル" loading="lazy" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+    </article>
+</div><div class="note">ゲームのセーブデータは、各ゲームの仕組みに応じてこのブラウザに保存されます。ゲーム画面が小さい場合や全画面で遊びたい場合は「別タブで遊ぶ」を使ってね。</div>
+</main><footer>© <span id="year"></span> 拾い屋のブログ</footer><script>document.getElementById('year').textContent=new Date().getFullYear();</script></body></html>

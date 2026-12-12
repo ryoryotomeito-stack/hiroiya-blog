@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<title>ふさふさクリッカー DX</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<style>
+:root {
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #e6f0ea;
+  --panel: #f6faf7;
+  --card: #ffffff;
+  --card-poor: #edf3ef;
+  --ink: #142b27;
+  --muted: #587068;
+  --line: #cddcd3;
+  --accent: #18835a;
+  --accent-light: #e2f5ed;
+  --disc: #d3e7dd;
+  --hover: #f0f9f5;
+  --gold: #b87a00;
+  --gold-light: #fff8e6;
+  --blue: #1a6fa8;
+  --blue-light: #e6f2fa;
+  --purple: #6b46c1;
+  --purple-light: #f3ebff;
+  --red: #c53030;
+  --red-light: #fff5f5;
+  --skin: #f3c9a4;
+  --skin2: #dca27a;
+  --hair: #2a1b12;
+  --shirt: #2f5d50;
+  --font-display: 'Dela Gothic One', 'Hiragino Maru Gothic ProN', 'Yu Gothic', sans-serif;
+  --font-body: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', system-ui, sans-serif;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  padding-block: 14px;
+  padding-left: max(12px, env(safe-area-inset-left, 0px));
+  padding-right: max(12px, env(safe-area-inset-right, 0px));
+}
+.app {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* ---- 左ステージ（クリック・育成エリア） ---- */
+.stage {
+  position: sticky;
+  top: 14px;
+  min-width: 0;
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 14px 14px 16px;
+  box-shadow: 0 4px 16px rgba(20, 43, 39, 0.04);
+}
+.stage-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.title-wrap { text-align: left; }
+h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.1rem;
+  margin: 0;
+  letter-spacing: .03em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rebirth-tag {
+  font-family: var(--font-body);
+  font-size: .7rem;
+  font-weight: 900;
+  background: var(--gold);
+  color: #fff;
+  padding: 2px 7px;
+  border-radius: 99px;
+}
+.lead { margin: 1px 0 0; color: var(--muted); font-size: .78rem; }
+
+.audio-controls { display: flex; gap: 5px; flex-shrink: 0; }
+.audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  color: var(--muted);
+  border-radius: 99px;
+  padding: 4px 9px;
+  font: inherit;
+  font-size: .74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .15s;
+}
+.audio-btn:hover { border-color: var(--accent); color: var(--ink); }
+.audio-btn.on { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+
+.count {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 5px;
+}
+#hair {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 6vw, 3.1rem);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.08s ease-out;
+}
+#hair.bump { transform: scale(1.06); color: var(--accent); }
+.unit { color: var(--muted); font-size: .95rem; font-weight: 700; }
+
+.chips {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: .8rem;
+}
+.chip-pill {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 2px 10px;
+}
+.chip-pill.soul {
+  background: var(--gold-light);
+  border-color: #e6c675;
+  color: var(--gold);
+}
+.chips b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.chip-pill.soul b { color: var(--gold); }
+
+.headwrap { position: relative; width: min(100%, 300px); margin: 10px auto 0; }
+.headwrap::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 88%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--disc);
+}
+.head {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 24px;
+}
+.head:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+canvas { display: block; width: 100%; aspect-ratio: 360 / 380; }
+
+.pop {
+  position: absolute;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--accent);
+  white-space: nowrap;
+  text-shadow: 0 2px 6px rgba(255,255,255,0.95), 0 0 2px #fff;
+  animation: rise .85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  z-index: 3;
+}
+.pop.crit {
+  color: #d97706;
+  font-size: 1.55rem;
+  text-shadow: 0 2px 10px rgba(251, 191, 36, 0.6), 0 0 3px #fff;
+}
+@keyframes rise {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.7); }
+  20% { opacity: 1; transform: translate(-50%, -75%) scale(1.12); }
+  100% { opacity: 0; transform: translate(-50%, -160%) scale(0.95); }
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.2);
+  opacity: 0.75;
+  animation: rippleOut 0.55s ease-out forwards;
+  z-index: 2;
+}
+.ripple.crit { border-color: #f59e0b; border-width: 4px; }
+@keyframes rippleOut {
+  to { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+}
+
+.stagebar { margin: 8px auto 0; width: min(100%, 300px); }
+.stagename { font-family: var(--font-display); font-size: 1rem; }
+.track { height: 9px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: 5px; }
+.track i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent), #2bb673);
+  border-radius: 99px;
+  transition: width .2s;
+}
+.next { margin-top: 4px; color: var(--muted); font-size: .78rem; min-height: 1.3em; }
+.toast { margin: 5px 0 0; min-height: 1.4em; color: var(--gold); font-weight: 700; font-size: .88rem; }
+.foot { margin: 3px 0 0; color: var(--muted); font-size: .74rem; font-variant-numeric: tabular-nums; }
+
+/* ---- 右パネル（ショップ・バトル・再生・ランキング） ---- */
+.shop {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 12px 14px 20px;
+  max-height: calc(100vh - 28px);
+  overflow-y: auto;
+  box-shadow: 0 4px 16px rgba(20, 43, 39, 0.04);
+}
+.shop-tabs {
+  position: sticky;
+  top: -12px;
+  z-index: 6;
+  background: var(--panel);
+  padding: 6px 0 9px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+.tab-btn {
+  position: relative;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  color: var(--muted);
+  border-radius: 10px;
+  padding: 6px 2px;
+  font: inherit;
+  font-size: .75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .15s;
+  white-space: nowrap;
+}
+.tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+.tab-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.tab-btn.battle-tab.active { background: var(--red); border-color: var(--red); }
+.tab-btn.rebirth-tab.active { background: var(--gold); border-color: var(--gold); }
+
+.tab-badge {
+  display: inline-block;
+  margin-left: 2px;
+  background: var(--accent);
+  color: #fff;
+  font-size: .65rem;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 99px;
+  vertical-align: middle;
+}
+.tab-badge:empty { display: none; }
+
+/* まとめ買いバー */
+.bulk-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+}
+.bulk-label { font-size: .78rem; font-weight: 700; color: var(--muted); }
+.bulk-btns { display: flex; gap: 4px; }
+.bulk-btn {
+  background: var(--card-poor);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 7px;
+  padding: 3px 9px;
+  font: inherit;
+  font-size: .76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.bulk-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.shop-section { margin-top: 12px; }
+.shop-section:first-of-type { margin-top: 4px; }
+.shop-section[hidden] { display: none !important; }
+
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--accent-light);
+}
+.sec-head.fac-head { background: var(--blue-light); }
+.sec-head.res-head { background: var(--purple-light); }
+.sec-head.battle-head { background: var(--red-light); }
+.sec-head.rebirth-head { background: var(--gold-light); }
+
+.sec-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .92rem;
+  font-weight: 900;
+  margin: 0;
+  color: var(--accent);
+}
+.sec-head.fac-head .sec-title { color: var(--blue); }
+.sec-head.res-head .sec-title { color: var(--purple); }
+.sec-head.battle-head .sec-title { color: var(--red); }
+.sec-head.rebirth-head .sec-title { color: var(--gold); }
+.sec-sub { margin: 0; color: var(--muted); font-size: .75rem; font-weight: 500; }
+
+.item-list { display: flex; flex-direction: column; gap: 7px; }
+
+.item {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  background: var(--card);
+  border: 2px solid var(--accent);
+  border-radius: 13px;
+  padding: 9px 11px;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(24, 131, 90, 0.08);
+  transition: transform .1s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.item.fac-item { border-color: var(--blue); box-shadow: 0 2px 6px rgba(26, 111, 168, 0.08); }
+.item.res-item { border-color: var(--purple); box-shadow: 0 2px 6px rgba(107, 70, 193, 0.08); }
+.item:hover:not(.poor):not(.done) { background: var(--hover); transform: translateY(-1px); }
+.item:active:not(.poor):not(.done) { transform: scale(0.985); }
+
+.item-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+.fac-item .item-icon { background: var(--blue-light); }
+.res-item .item-icon { background: var(--purple-light); }
+
+.item-body { min-width: 0; }
+.item-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.name { font-weight: 900; font-size: .92rem; color: var(--ink); }
+.lvl-badge {
+  display: inline-block;
+  background: var(--ink);
+  color: #fff;
+  font-size: .7rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.desc { display: block; margin-top: 2px; color: var(--accent); font-weight: 700; font-size: .8rem; }
+.fac-item .desc { color: var(--blue); }
+.res-item .desc { color: var(--purple); }
+
+.cost-box { text-align: right; flex-shrink: 0; }
+.cost-pill {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 900;
+  font-size: .84rem;
+  padding: 5px 10px;
+  border-radius: 9px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.fac-item .cost-pill { background: var(--blue); }
+.res-item .cost-pill { background: var(--purple); }
+.cost-pill small { font-weight: 500; font-size: .72rem; margin-left: 1px; }
+.cost-sub { display: block; margin-top: 2px; font-size: .68rem; font-weight: 700; color: var(--accent); }
+.fac-item .cost-sub { color: var(--blue); }
+.res-item .cost-sub { color: var(--purple); }
+
+.item.poor {
+  background: var(--card-poor);
+  border-color: var(--line);
+  border-width: 1.5px;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.item.poor .item-icon { filter: grayscale(0.7); opacity: 0.65; }
+.item.poor .name { color: var(--muted); font-weight: 700; }
+.item.poor .lvl-badge { background: #8fa39b; }
+.item.poor .desc { color: var(--muted); font-weight: 500; }
+.item.poor .cost-pill { background: #dce6e0; color: var(--muted); }
+.item.poor .cost-sub { color: var(--muted); font-weight: 500; }
+
+.item.done {
+  background: var(--gold-light);
+  border-color: #e6c675;
+  border-width: 1.5px;
+  box-shadow: none;
+  cursor: default;
+}
+.item.done .name { color: var(--gold); }
+.item.done .desc { color: #8c620a; }
+.item.done .cost-pill { background: var(--gold); color: #fff; }
+.item.done .cost-sub { color: var(--gold); }
+
+/* ---- ⚔️ 毛根バトルエリア ---- */
+.battle-card {
+  background: var(--card);
+  border: 2px solid #feb2b2;
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.battle-arena {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(135deg, #fff5f5 0%, #f0fff4 100%);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 8px;
+  margin-bottom: 10px;
+}
+.fighter-box { min-width: 0; }
+.fighter-emoji { font-size: 2.3rem; line-height: 1.1; display: inline-block; transition: transform .15s; }
+.fighter-emoji.hit { animation: shake 0.3s ease-in-out; }
+.fighter-emoji.atk { transform: scale(1.25) rotate(8deg); }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px) rotate(-6deg); }
+  75% { transform: translateX(6px) rotate(6deg); }
+}
+.fighter-name { font-weight: 900; font-size: .85rem; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fighter-stat { font-size: .74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.vs-badge {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--red);
+  background: #fff;
+  border: 2px solid #feb2b2;
+  border-radius: 99px;
+  padding: 4px 9px;
+}
+.hp-bar {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 5px;
+}
+.hp-bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width .15s;
+}
+.hp-bar.enemy i { background: var(--red); }
+
+.battle-log {
+  background: #1a202c;
+  color: #f7fafc;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: .78rem;
+  min-height: 54px;
+  max-height: 84px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+  line-height: 1.45;
+}
+.battle-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.btn-battle {
+  border: 0;
+  border-radius: 11px;
+  padding: 10px 8px;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 900;
+  cursor: pointer;
+  color: #fff;
+  background: var(--red);
+  box-shadow: 0 3px 0 #9b2c2c;
+  transition: transform .08s;
+}
+.btn-battle:active { transform: translateY(2px); box-shadow: 0 1px 0 #9b2c2c; }
+.btn-battle.auto-btn { background: var(--ink); box-shadow: 0 3px 0 #000; }
+.btn-battle.auto-btn.on { background: var(--accent); box-shadow: 0 3px 0 #115e40; }
+
+/* ---- ✨ 転生（再生）エリア ---- */
+.rebirth-card {
+  background: linear-gradient(180deg, #fffdf5 0%, #fff6db 100%);
+  border: 2px solid #ecc94b;
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.soul-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #ecc94b;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.soul-num { font-family: var(--font-display); font-size: 1.4rem; color: var(--gold); }
+.btn-rebirth {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px;
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 900;
+  color: #fff;
+  background: linear-gradient(90deg, #d69e2e, #b7791f);
+  cursor: pointer;
+  box-shadow: 0 3px 0 #975a16;
+  margin-bottom: 12px;
+}
+.btn-rebirth:disabled {
+  background: #cbd5e0;
+  color: #718096;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ---- 🏆 友達対戦・ランキングエリア ---- */
+.rank-card {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.name-row { display: flex; gap: 6px; margin-bottom: 10px; }
+.input-box {
+  flex: 1;
+  min-width: 0;
+  border: 1.5px solid var(--line);
+  border-radius: 9px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: .84rem;
+}
+.btn-sm {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 9px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-sm.sec { background: var(--ink); }
+.code-box {
+  width: 100%;
+  height: 54px;
+  border: 1.5px solid var(--line);
+  border-radius: 9px;
+  padding: 6px 8px;
+  font-family: monospace;
+  font-size: .74rem;
+  resize: none;
+  margin-bottom: 6px;
+  background: var(--panel);
+}
+.rank-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .82rem;
+}
+.rank-table th {
+  text-align: left;
+  color: var(--muted);
+  font-size: .74rem;
+  padding: 4px 6px;
+  border-bottom: 1.5px solid var(--line);
+}
+.rank-table td {
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.rank-row.me { background: var(--accent-light); font-weight: 900; }
+.rank-row.friend { background: var(--gold-light); }
+.rank-badge {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  border-radius: 99px;
+  font-weight: 900;
+  font-size: .75rem;
+  background: var(--line);
+}
+.rank-1 { background: #ecc94b; color: #fff; }
+.rank-2 { background: #a0aec0; color: #fff; }
+.rank-3 { background: #dd6b20; color: #fff; }
+
+.reset {
+  margin-top: 20px;
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: .78rem;
+  cursor: pointer;
+}
+.reset:hover { color: var(--ink); border-color: var(--muted); }
+
+@media (max-width: 820px) {
+  .app { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .stage { position: static; }
+  .shop { max-height: none; overflow: visible; }
+  .shop-tabs { position: static; grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop { animation: fade .85s ease-out forwards; }
+  .track i { transition: none; }
+}
+@keyframes fade { from { opacity: 1; } to { opacity: 0; } }
+</style>
+</head>
+<body>
+<main class="app">
+<!-- 左ステージ -->
+<section aria-label="クリックエリア" class="stage">
+<div class="stage-top">
+<div class="title-wrap">
+<h1>ふさふさクリッカー <span class="rebirth-tag" id="rebirth-badge">転生 0回</span></h1>
+<p class="lead">頭をクリックして毛を増やし、強敵に挑め！</p>
+</div>
+<div class="audio-controls">
+<button aria-pressed="true" class="audio-btn on" id="btn-se" type="button">🔊 効果音</button>
+<button aria-pressed="false" class="audio-btn" id="btn-bgm" type="button">🎵 音楽</button>
+</div>
+</div>
+<div class="count"><span id="hair">0</span><span class="unit">本</span></div>
+<div class="chips">
+<div class="chip-pill">毎秒 <b id="ps">0</b>本</div>
+<div class="chip-pill">1クリック <b id="pc">1</b>本</div>
+<div class="chip-pill soul">✨ 毛根魂 <b id="souls">0</b></div>
+</div>
+<div class="headwrap" id="hw">
+<button aria-label="頭をクリックして髪を増やす" class="head" id="head" type="button"><canvas id="cv"></canvas></button>
+</div>
+<div class="stagebar">
+<div class="stagename" id="stagename">つるつる</div>
+<div class="track"><i id="prog"></i></div>
+<div class="next" id="next"></div>
+</div>
+<p aria-live="polite" class="toast" id="toast" role="status"></p>
+<p class="foot" id="foot"></p>
+</section>
+<!-- 右ショップ＆バトル＆転生＆ランキング -->
+<section aria-label="メニュー" class="shop">
+<div class="shop-tabs" role="tablist">
+<button class="tab-btn active" data-tab="click" type="button">👆 強化<span class="tab-badge" id="badge-click"></span></button>
+<button class="tab-btn" data-tab="fac" type="button">🏥 施設<span class="tab-badge" id="badge-fac"></span></button>
+<button class="tab-btn" data-tab="res" type="button">🔬 研究<span class="tab-badge" id="badge-res"></span></button>
+<button class="tab-btn battle-tab" data-tab="battle" type="button">⚔️ 対戦<span class="tab-badge" id="badge-battle"></span></button>
+<button class="tab-btn rebirth-tab" data-tab="rebirth" type="button">✨ 転生<span class="tab-badge" id="badge-rebirth"></span></button>
+<button class="tab-btn" data-tab="rank" type="button">🏆 順位</button>
+</div>
+<!-- まとめ買いバー（強化・施設表示時） -->
+<div class="bulk-bar" id="bulk-bar">
+<span class="bulk-label">まとめ買い単位：</span>
+<div class="bulk-btns">
+<button class="bulk-btn active" data-bulk="1" type="button">1個</button>
+<button class="bulk-btn" data-bulk="10" type="button">10個</button>
+<button class="bulk-btn" data-bulk="100" type="button">100個</button>
+</div>
+</div>
+<!-- 1. クリック強化 -->
+<div class="shop-section" id="sec-click">
+<div class="sec-head">
+<h2 class="sec-title">👆 クリック強化（全8種）</h2>
+<p class="sec-sub">1クリックの発毛量UP</p>
+</div>
+<div class="item-list" id="lc"></div>
+</div>
+<!-- 2. 自動施設 -->
+<div class="shop-section" hidden="" id="sec-fac">
+<div class="sec-head fac-head">
+<h2 class="sec-title">🏥 自動発毛施設（全12種）</h2>
+<p class="sec-sub">宇宙規模まで毛根を拡大</p>
+</div>
+<div class="item-list" id="lf"></div>
+</div>
+<!-- 3. 特殊研究 -->
+<div class="shop-section" hidden="" id="sec-res">
+<div class="sec-head res-head">
+<h2 class="sec-title">🔬 特殊研究（全12種）</h2>
+<p class="sec-sub">一度きりの永続ブースト</p>
+</div>
+<div class="item-list" id="lr"></div>
+</div>
+<!-- 4. ⚔️ 毛根バトル（増やした髪の毛で戦う！） -->
+<div class="shop-section" hidden="" id="sec-battle">
+<div class="sec-head battle-head">
+<h2 class="sec-title">⚔️ 毛髪バトル（Wave <span id="wave-num">1</span>）</h2>
+<p class="sec-sub">総毛量がそのまま戦闘力！</p>
+</div>
+<div class="battle-card">
+<div class="battle-arena">
+<div class="fighter-box">
+<div class="fighter-emoji" id="my-fighter">🦁</div>
+<div class="fighter-name">あなたの毛髪軍</div>
+<div class="fighter-stat">攻撃力: <b id="my-atk">1</b></div>
+<div class="hp-bar"><i id="my-hp-bar" style="width:100%"></i></div>
+<div class="fighter-stat" id="my-hp-txt">100 / 100</div>
+</div>
+<div class="vs-badge">VS</div>
+<div class="fighter-box">
+<div class="fighter-emoji" id="en-fighter">🌬️</div>
+<div class="fighter-name" id="en-name">そよ風小僧</div>
+<div class="fighter-stat">討伐報酬: +<b id="en-reward">50</b>本</div>
+<div class="hp-bar enemy"><i id="en-hp-bar" style="width:100%"></i></div>
+<div class="fighter-stat" id="en-hp-txt">50 / 50</div>
+</div>
+</div>
+<div class="battle-log" id="battle-log">毛髪を束ねて敵をなぎ倒せ！「毛髪アタック」か「自動戦闘」で戦おう！</div>
+<div class="battle-actions">
+<button class="btn-battle" id="btn-attack" type="button">💥 毛髪アタック！</button>
+<button class="btn-battle auto-btn" id="btn-auto-battle" type="button">🤖 自動戦闘: OFF</button>
+</div>
+</div>
+<div class="sec-head battle-head">
+<h2 class="sec-title">🛡️ 必殺ヘアスタイル技</h2>
+<p class="sec-sub">バトル専用ブースト</p>
+</div>
+<div class="item-list" id="lb"></div>
+</div>
+<!-- 5. ✨ 転生（再生システム） -->
+<div class="shop-section" hidden="" id="sec-rebirth">
+<div class="sec-head rebirth-head">
+<h2 class="sec-title">✨ 毛根転生（プレステージ）</h2>
+<p class="sec-sub">髪をリセットして永続倍率UP</p>
+</div>
+<div class="rebirth-card">
+<div class="soul-hero">
+<div>
+<div style="font-size:.78rem;color:var(--muted);font-weight:700;">現在の毛根魂（全生産 +<span id="soul-bonus">0</span>%）</div>
+<div class="soul-num">✨ <span id="soul-cur">0</span> 魂</div>
+</div>
+<div style="text-align:right;">
+<div style="font-size:.78rem;color:var(--muted);font-weight:700;">今転生すると獲得</div>
+<div class="soul-num" style="color:var(--accent);">+<span id="soul-gain">0</span> 魂</div>
+</div>
+</div>
+<p style="font-size:.8rem;color:var(--ink);margin:0 0 10px;">
+          生涯発毛 <b>100万本</b> 以上で転生可能！現在の髪・施設・研究はリセットされますが、<b>「毛根魂」</b>と<b>「魂スキル」</b>は永遠に引き継がれ、次の周回が爆速になります。
+        </p>
+<button class="btn-rebirth" disabled="" id="btn-do-rebirth" type="button">✨ 毛根転生を実行する（100万本必要）</button>
+</div>
+<div class="sec-head rebirth-head">
+<h2 class="sec-title">🔮 魂スキルツリー（永続強化）</h2>
+<p class="sec-sub">転生しても消えない神の力</p>
+</div>
+<div class="item-list" id="ls"></div>
+</div>
+<!-- 6. 🏆 友達対戦＆全国ランキング -->
+<div class="shop-section" hidden="" id="sec-rank">
+<div class="sec-head">
+<h2 class="sec-title">🏆 友達＆全国毛量ランキング</h2>
+<p class="sec-sub">コードを交換して友達と競おう！</p>
+</div>
+<div class="rank-card">
+<div style="font-weight:900;font-size:.86rem;margin-bottom:6px;">👤 プレイヤー名＆戦績コード共有</div>
+<div class="name-row">
+<input class="input-box" id="player-name" maxlength="12" placeholder="あなたの名前（例：ふさお）" type="text"/>
+<button class="btn-sm" id="btn-save-name" type="button">名前保存</button>
+</div>
+<div style="font-size:.76rem;color:var(--muted);margin-bottom:4px;">▼ 自分の戦績コードをコピーしてLINE等で友達に送ろう！</div>
+<textarea class="code-box" id="my-code" readonly=""></textarea>
+<div style="display:flex;gap:6px;margin-bottom:12px;">
+<button class="btn-sm" id="btn-copy-code" type="button">📋 自分のコードをコピー</button>
+</div>
+<div style="font-size:.76rem;color:var(--muted);margin-bottom:4px;">▼ 友達から届いたコードを貼り付けてライバル登録！</div>
+<div class="name-row" style="margin-bottom:0;">
+<input class="input-box" id="friend-code-in" placeholder="友達の戦績コードをここに貼付" type="text"/>
+<button class="btn-sm sec" id="btn-add-friend" type="button">＋ 友達追加</button>
+</div>
+</div>
+<div class="rank-card" style="padding:8px 10px;">
+<table class="rank-table">
+<thead>
+<tr>
+<th>順位</th>
+<th>プレイヤー</th>
+<th>称号 / 転生</th>
+<th style="text-align:right;">生涯毛量</th>
+</tr>
+</thead>
+<tbody id="rank-body"></tbody>
+</table>
+</div>
+</div>
+<button class="reset" id="reset" type="button">セーブデータを完全初期化</button>
+</section>
+</main>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'fusafusa-clicker-dx-v1';
+  var W = 360, H = 380, CX = 180, CY = 205, RX = 105, RY = 125, MAX = 700;
+
+  /* =========================================================
+     Web Audio API サウンドエンジン（ドーパミン効果音＆優しいBGM）
+     ========================================================= */
+  var Sound = (function () {
+    var ctx = null;
+    var seOn = true;
+    var bgmOn = false;
+    var bgmTimer = null;
+    var bgmStep = 0;
+    var combo = 0;
+    var lastClickTime = 0;
+
+    function init() {
+      if (!ctx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) ctx = new AC();
+      }
+      if (ctx && ctx.state === 'suspended') ctx.resume();
+    }
+
+    function tone(freq, type, startTime, duration, peakGain, slideTo) {
+      if (!ctx) return;
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, startTime);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, startTime + duration);
+
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.linearRampToValueAtTime(peakGain, startTime + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.02);
+    }
+
+    function playClick() {
+      if (!seOn) return;
+      init();
+      if (!ctx) return;
+      var now = ctx.currentTime;
+      if (now - lastClickTime < 0.45) combo = Math.min(combo + 1, 14);
+      else combo = 0;
+      lastClickTime = now;
+
+      var scale = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51, 1567.98, 1760.00, 2093.00];
+      var baseFreq = scale[combo % scale.length];
+      tone(baseFreq * 0.65, 'sine', now, 0.07, 0.14, baseFreq * 1.15);
+      tone(baseFreq * 2, 'triangle', now + 0.015, 0.11, 0.06);
+    }
+
+    function playCrit() {
+      if (!seOn) return;
+      init();
+      if (!ctx) return;
+      var now = ctx.currentTime;
+      var notes = [523.25, 659.25, 783.99, 987.77, 1046.50, 1318.51, 1567.98];
+      notes.forEach(function (f, i) {
+        var t = now + i * 0.032;
+        tone(f, 'sine', t, 0.35, 0.13);
+        tone(f * 2, 'triangle', t + 0.01, 0.25, 0.05);
+      });
+    }
+
+    function playBuy(kind) {
+      if (!seOn) return;
+      init();
+      if (!ctx) return;
+      var now = ctx.currentTime;
+      if (kind === 'res' || kind === 'soul') {
+        var chord = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+        chord.forEach(function (f, i) {
+          tone(f, 'sine', now + i * 0.05, 0.5, 0.13);
+          tone(f * 1.5, 'triangle', now + i * 0.05, 0.4, 0.05);
+        });
+      } else {
+        tone(987.77, 'sine', now, 0.11, 0.13);
+        tone(1318.51, 'sine', now + 0.06, 0.28, 0.15);
+        tone(1975.53, 'triangle', now + 0.065, 0.24, 0.05);
+      }
+    }
+
+    function playHit(isKill) {
+      if (!seOn) return;
+      init();
+      if (!ctx) return;
+      var now = ctx.currentTime;
+      if (isKill) {
+        // 撃破時の爽快ファンファーレ
+        [587.33, 783.99, 987.77, 1174.66].forEach(function (f, i) {
+          tone(f, 'triangle', now + i * 0.04, 0.28, 0.12);
+        });
+      } else {
+        // パンッ！と気持ちいい打撃音
+        tone(240, 'triangle', now, 0.09, 0.16, 75);
+        tone(620, 'sine', now, 0.05, 0.08, 300);
+      }
+    }
+
+    function playStageUp() {
+      if (!seOn) return;
+      init();
+      if (!ctx) return;
+      var now = ctx.currentTime;
+      var fanfare = [
+        { f: 523.25, t: 0.00, d: 0.18 },
+        { f: 659.25, t: 0.10, d: 0.18 },
+        { f: 783.99, t: 0.20, d: 0.18 },
+        { f: 1046.50, t: 0.32, d: 0.65 },
+        { f: 1318.51, t: 0.32, d: 0.65 },
+        { f: 1567.98, t: 0.32, d: 0.65 }
+      ];
+      fanfare.forEach(function (n) {
+        tone(n.f, 'sine', now + n.t, n.d, 0.12);
+        tone(n.f * 0.5, 'triangle', now + n.t, n.d, 0.07);
+      });
+    }
+
+    var BGM_CHORDS = [
+      { bass: 174.61, notes: [349.23, 440.00, 523.25, 659.25] },
+      { bass: 164.81, notes: [329.63, 392.00, 493.88, 587.33] },
+      { bass: 146.83, notes: [293.66, 349.23, 440.00, 523.25] },
+      { bass: 130.81, notes: [261.63, 329.63, 392.00, 493.88] }
+    ];
+
+    function playBgmNote() {
+      if (!bgmOn || !ctx || ctx.state !== 'running') return;
+      var now = ctx.currentTime;
+      var bar = Math.floor(bgmStep / 4) % BGM_CHORDS.length;
+      var beat = bgmStep % 4;
+      var chord = BGM_CHORDS[bar];
+      if (beat === 0) tone(chord.bass, 'sine', now, 1.8, 0.045);
+      var noteFreq = chord.notes[beat];
+      tone(noteFreq, 'sine', now, 0.95, 0.036);
+      tone(noteFreq * 2, 'sine', now + 0.02, 0.45, 0.008);
+      bgmStep++;
+    }
+
+    function startBgm() {
+      init();
+      bgmOn = true;
+      if (bgmTimer) clearInterval(bgmTimer);
+      playBgmNote();
+      bgmTimer = setInterval(playBgmNote, 520);
+    }
+
+    function stopBgm() {
+      bgmOn = false;
+      if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+    }
+
+    return {
+      playClick: playClick,
+      playCrit: playCrit,
+      playBuy: playBuy,
+      playHit: playHit,
+      playStageUp: playStageUp,
+      toggleSe: function () { init(); seOn = !seOn; if (seOn) playClick(); return seOn; },
+      toggleBgm: function () { if (bgmOn) stopBgm(); else startBgm(); return bgmOn; }
+    };
+  })();
+
+  /* =========================================================
+     ゲームデータ（大幅拡張！）
+     ========================================================= */
+  var STAGES = [
+    { min: 0, name: 'つるつる' },
+    { min: 10, name: 'うぶ毛' },
+    { min: 100, name: 'まばら' },
+    { min: 1000, name: 'さみしめ' },
+    { min: 1e4, name: 'ふつう' },
+    { min: 1e5, name: 'ふさふさ' },
+    { min: 1e6, name: 'もじゃもじゃ' },
+    { min: 1e8, name: 'ライオン' },
+    { min: 1e10, name: '伝説の大毛量' },
+    { min: 1e13, name: '毛髪銀河' },
+    { min: 1e16, name: '毛根神' }
+  ];
+
+  // クリック強化（全8種）
+  var CLICKS = [
+    { id: 'tonic', icon: '🧴', name: '育毛トニック', base: 15, grow: 1.38, add: 1 },
+    { id: 'massage', icon: '💆', name: '頭皮マッサージ', base: 150, grow: 1.38, add: 6 },
+    { id: 'brush', icon: '🪮', name: 'ブラッシング習慣', base: 1600, grow: 1.38, add: 40 },
+    { id: 'laser', icon: '🔦', name: '低出力レーザー', base: 20000, grow: 1.38, add: 300 },
+    { id: 'gene', icon: '🧬', name: '毛根の遺伝子編集', base: 300000, grow: 1.38, add: 2500 },
+    { id: 'nano', icon: '🤖', name: 'ナノ毛根マシン', base: 5000000, grow: 1.38, add: 22000 },
+    { id: 'plasma', icon: '⚡', name: 'プラズマ発毛照射', base: 90000000, grow: 1.38, add: 200000 },
+    { id: 'bigbang', icon: '💥', name: '毛根ビッグバン', base: 2000000000, grow: 1.38, add: 2000000 }
+  ];
+
+  // 自動施設（全12種：宇宙規模まで大量追加）
+  var FACS = [
+    { id: 'salon', icon: '💇', name: '育毛サロン', base: 60, grow: 1.15, rate: 1 },
+    { id: 'clinic', icon: '🏥', name: '発毛クリニック', base: 700, grow: 1.15, rate: 8 },
+    { id: 'farm', icon: '🌱', name: '毛根農場', base: 6500, grow: 1.15, rate: 50 },
+    { id: 'lab', icon: '🧪', name: 'ヘアラボ', base: 60000, grow: 1.15, rate: 320 },
+    { id: 'plant', icon: '🏭', name: '植毛工場', base: 600000, grow: 1.15, rate: 2000 },
+    { id: 'bio', icon: '🛸', name: '毛髪バイオ工場', base: 7000000, grow: 1.15, rate: 14000 },
+    { id: 'dam', icon: '🌊', name: 'トニック水力発電所', base: 85000000, grow: 1.15, rate: 95000 },
+    { id: 'satellite', icon: '🛰️', name: '軌道発毛衛星', base: 1.1e9, grow: 1.15, rate: 680000 },
+    { id: 'planet', icon: '🪐', name: 'ふさふさ惑星', base: 1.5e10, grow: 1.15, rate: 5000000 },
+    { id: 'dyson', icon: '☀️', name: '毛根ダイソン球', base: 2.2e11, grow: 1.15, rate: 38000000 },
+    { id: 'wormhole', icon: '🌀', name: '異次元毛髪ワームホール', base: 3.5e12, grow: 1.15, rate: 2.9e8 },
+    { id: 'universe', icon: '🌌', name: '大毛量マルチバース', base: 6.0e13, grow: 1.15, rate: 2.4e9 }
+  ];
+
+  // 特殊研究（全12種）
+  var RES = [
+    { id: 'r1', icon: '⚡', name: '毛母細胞の目覚め', desc: 'クリックの発毛量が 2倍', cost: 800, click: 2, fac: 1 },
+    { id: 'r2', icon: '🧢', name: '地肌を温めるキャップ', desc: '全施設の発毛量が 2倍', cost: 5000, click: 1, fac: 2 },
+    { id: 'r3', icon: '💤', name: '睡眠改善プログラム', desc: 'クリックの発毛量が 2倍', cost: 60000, click: 2, fac: 1 },
+    { id: 'r4', icon: '👑', name: '毛根のブランド化', desc: '全施設の発毛量が 2倍', cost: 500000, click: 1, fac: 2 },
+    { id: 'r5', icon: '📜', name: '遺伝子レシピの公開', desc: 'クリックも施設も 2倍', cost: 8000000, click: 2, fac: 2 },
+    { id: 'r6', icon: '✨', name: '神の育毛剤', desc: 'クリックも施設も 3倍', cost: 300000000, click: 3, fac: 3 },
+    { id: 'r7', icon: '🔥', name: '超新星スカルプケア', desc: 'クリックの発毛量が 4倍', cost: 5e9, click: 4, fac: 1 },
+    { id: 'r8', icon: '💎', name: 'ダイヤモンドキューティクル', desc: '全施設の発毛量が 3倍', cost: 8e10, click: 1, fac: 3 },
+    { id: 'r9', icon: '🐉', name: '龍脈ヘアトニック', desc: 'クリックも施設も 3倍', cost: 1.5e12, click: 3, fac: 3 },
+    { id: 'r10', icon: '🌈', name: '七色の毛根共鳴', desc: '全施設の発毛量が 4倍', cost: 3e13, click: 1, fac: 4 },
+    { id: 'r11', icon: '👑', name: '全宇宙毛髪統一法', desc: 'クリックも施設も 4倍', cost: 8e14, click: 4, fac: 4 },
+    { id: 'r12', icon: '♾️', name: '無限発毛の真理', desc: 'クリックも施設も 5倍', cost: 2e16, click: 5, fac: 5 }
+  ];
+
+  // ⚔️ バトル専用技（髪の毛を消費してバトル攻撃力UP）
+  var BATTLE_SKILLS = [
+    { id: 'b1', icon: '🌪️', name: '剛毛トルネード', base: 500, grow: 1.6, mult: 1.5, desc: 'バトル攻撃力 1.5倍' },
+    { id: 'b2', icon: '🛡️', name: 'キューティクル装甲', base: 4000, grow: 1.6, mult: 1.8, desc: 'バトル攻撃力 1.8倍' },
+    { id: 'b3', icon: '⚡', name: '静電気サンダーヘア', base: 45000, grow: 1.6, mult: 2.2, desc: 'バトル攻撃力 2.2倍' },
+    { id: 'b4', icon: '☄️', name: '流星アフロインパクト', base: 600000, grow: 1.6, mult: 3.0, desc: 'バトル攻撃力 3.0倍' }
+  ];
+
+  // ✨ 転生（魂スキルツリー：リセットされない永続強化）
+  var SOUL_SKILLS = [
+    { id: 's1', icon: '🔥', name: '魂の毛根覚醒', base: 1, grow: 2, desc: '基本生産力さらに +50%/Lv' },
+    { id: 's2', icon: '🍀', name: '会心率アップの加護', base: 2, grow: 2.5, desc: '会心率 +3%/Lv（最大35%）' },
+    { id: 's3', icon: '⚔️', name: '戦神のヘアスタイル', base: 2, grow: 2.2, desc: 'バトル攻撃力＆報酬 2倍/Lv' },
+    { id: 's4', icon: '🚀', name: '転生スタートダッシュ', base: 3, grow: 3, desc: '転生直後の初期毛量 10倍/Lv' }
+  ];
+
+  var ENEMIES = [
+    { name: 'そよ風小僧', emoji: '🌬️' },
+    { name: '乾燥注意報スライム', emoji: '🏜️' },
+    { name: '暴走ドライヤー', emoji: '💨' },
+    { name: '夜ふかし魔人', emoji: '🦉' },
+    { name: 'ストレス大魔王', emoji: '💢' },
+    { name: '紫外線ドラゴン', emoji: '☀️' },
+    { name: '重力ブラックホール', emoji: '🕳️' },
+    { name: '虚無のバリカン神', emoji: '✂️' }
+  ];
+
+  var CPU_RIVALS = [
+    { name: '近所のタカシ', total: 1200, stage: 'さみしめ', rebirth: 0 },
+    { name: 'サロン店長ミキ', total: 45000, stage: 'ふつう', rebirth: 0 },
+    { name: '毛根研究者ケンジ', total: 2500000, stage: 'もじゃもじゃ', rebirth: 1 },
+    { name: 'ライオン丸', total: 500000000, stage: 'ライオン', rebirth: 2 },
+    { name: '銀河の毛髪王', total: 5e13, stage: '毛髪銀河', rebirth: 5 }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  function fresh() {
+    return {
+      hair: 0, total: 0, lifetimeTotal: 0, clicks: 0,
+      click: {}, fac: {}, res: {}, bskill: {},
+      rebirths: 0, souls: 0, sskill: {},
+      wave: 1, enemyHp: 50, enemyMaxHp: 50, myHp: 100, myMaxHp: 100,
+      name: 'あなた', friends: [],
+      t: Date.now()
+    };
+  }
+  var S = fresh();
+  var PC = 1, PS = 0, CM = 1, FM = 1, SOUL_MULT = 1, CRIT_RATE = 0.05, BATTLE_ATK = 1, BATTLE_MULT = 1;
+  var bulkAmount = 1;
+  var autoBattle = false;
+
+  function fmt(n) {
+    if (!isFinite(n) || n < 0) return '0';
+    n = Math.floor(n);
+    if (n < 10000) return n.toLocaleString('ja-JP');
+    var units = ['', '万', '億', '兆', '京', '垓', '𥝱', '穣', '溝'];
+    var u = 0, v = n;
+    while (v >= 10000 && u < units.length - 1) { v /= 10000; u++; }
+    return (v >= 1000 ? v.toFixed(0) : v >= 100 ? v.toFixed(1) : v.toFixed(2)) + units[u];
+  }
+  function fmtRate(n) { return n < 10 ? (Math.round(n * 10) / 10).toString() : fmt(n); }
+
+  // まとめ買いコスト計算（等比数列の和）
+  function bulkCost(base, grow, lvl, count) {
+    if (count === 1) return Math.ceil(base * Math.pow(grow, lvl));
+    var sum = base * Math.pow(grow, lvl) * (Math.pow(grow, count) - 1) / (grow - 1);
+    return Math.ceil(sum);
+  }
+
+  function recalc() {
+    CM = 1; FM = 1;
+    RES.forEach(function (r) { if (S.res[r.id]) { CM *= r.click; FM *= r.fac; } });
+
+    var s1 = S.sskill.s1 || 0;
+    var s2 = S.sskill.s2 || 0;
+    var s3 = S.sskill.s3 || 0;
+
+    SOUL_MULT = (1 + S.souls * 0.25) * (1 + s1 * 0.5);
+    CRIT_RATE = Math.min(0.35, 0.05 + s2 * 0.03);
+
+    var add = 0, ps = 0;
+    CLICKS.forEach(function (d) { add += d.add * (S.click[d.id] || 0); });
+    FACS.forEach(function (d) { ps += d.rate * (S.fac[d.id] || 0); });
+
+    PC = (1 + add) * CM * SOUL_MULT;
+    PS = ps * FM * SOUL_MULT;
+
+    var bMult = 1;
+    BATTLE_SKILLS.forEach(function (b) {
+      var lv = S.bskill[b.id] || 0;
+      if (lv > 0) bMult *= Math.pow(b.mult, lv);
+    });
+    BATTLE_MULT = bMult * Math.pow(2, s3);
+    // 現在の毛量と毎秒発毛量から戦闘力を算出
+    var basePower = Math.max(1, Math.sqrt(1 + S.hair) * 2 + PS * 0.5 + PC * 1.5);
+    BATTLE_ATK = Math.floor(basePower * BATTLE_MULT);
+    S.myMaxHp = Math.max(100, Math.floor(100 + Math.log10(1 + S.total) * 80 + S.rebirths * 150));
+    if (S.myHp > S.myMaxHp) S.myHp = S.myMaxHp;
+  }
+
+  function save() {
+    try { S.t = Date.now(); localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  }
+
+  var offlineMsg = '';
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY) || localStorage.getItem('fusafusa-clicker-v1');
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      var f = fresh();
+      for (var k in f) { if (o[k] !== undefined) f[k] = o[k]; }
+      if (!f.lifetimeTotal) f.lifetimeTotal = f.total || 0;
+      S = f;
+      setupWave(S.wave, true);
+      recalc();
+      var sec = Math.min(Math.max((Date.now() - S.t) / 1000, 0), 7200);
+      var gain = PS * sec * 0.5;
+      if (gain >= 1) {
+        S.hair += gain; S.total += gain; S.lifetimeTotal += gain;
+        offlineMsg = '留守のあいだに ' + fmt(gain) + '本 生えました';
+      }
+    } catch (e) { S = fresh(); setupWave(1, false); }
+  }
+
+  /* ---- サウンドボタン ---- */
+  var btnSe = $('btn-se'), btnBgm = $('btn-bgm');
+  btnSe.addEventListener('click', function () {
+    var on = Sound.toggleSe();
+    btnSe.classList.toggle('on', on);
+    btnSe.textContent = on ? '🔊 効果音' : '🔇 効果音';
+  });
+  btnBgm.addEventListener('click', function () {
+    var on = Sound.toggleBgm();
+    btnBgm.classList.toggle('on', on);
+    btnBgm.textContent = on ? '🎵 音楽 ON' : '🎵 音楽';
+  });
+
+  /* ---- タブ＆まとめ買い切り替え ---- */
+  var currentTab = 'click';
+  var tabBtns = document.querySelectorAll('.tab-btn');
+  var sections = {
+    click: $('sec-click'),
+    fac: $('sec-fac'),
+    res: $('sec-res'),
+    battle: $('sec-battle'),
+    rebirth: $('sec-rebirth'),
+    rank: $('sec-rank')
+  };
+  var bulkBar = $('bulk-bar');
+
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      currentTab = btn.getAttribute('data-tab');
+      tabBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      for (var k in sections) sections[k].hidden = (k !== currentTab);
+      bulkBar.hidden = !(currentTab === 'click' || currentTab === 'fac');
+      if (currentTab === 'rank') updateRankUI();
+    });
+  });
+
+  document.querySelectorAll('.bulk-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      bulkAmount = parseInt(btn.getAttribute('data-bulk'), 10) || 1;
+      document.querySelectorAll('.bulk-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      refresh();
+    });
+  });
+
+  /* ---- ショップカード生成 ---- */
+  var refs = [];
+  function mkItem(parent, kind, d) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'item' + (kind === 'fac' ? ' fac-item' : (kind === 'res' || kind === 'soul') ? ' res-item' : '');
+
+    var icon = document.createElement('div');
+    icon.className = 'item-icon';
+    icon.textContent = d.icon;
+    b.appendChild(icon);
+
+    var body = document.createElement('div');
+    body.className = 'item-body';
+    var top = document.createElement('div');
+    top.className = 'item-top';
+    var nm = document.createElement('span');
+    nm.className = 'name';
+    nm.textContent = d.name;
+    top.appendChild(nm);
+
+    var badge = null;
+    if (kind !== 'res') {
+      badge = document.createElement('span');
+      badge.className = 'lvl-badge';
+      top.appendChild(badge);
+    }
+    body.appendChild(top);
+
+    var ds = document.createElement('span');
+    ds.className = 'desc';
+    body.appendChild(ds);
+    b.appendChild(body);
+
+    var costBox = document.createElement('div');
+    costBox.className = 'cost-box';
+    var costPill = document.createElement('span');
+    costPill.className = 'cost-pill';
+    var costSub = document.createElement('span');
+    costSub.className = 'cost-sub';
+    costBox.appendChild(costPill);
+    costBox.appendChild(costSub);
+    b.appendChild(costBox);
+
+    b.addEventListener('click', function () { buy(kind, d); });
+    parent.appendChild(b);
+    refs.push({ kind: kind, d: d, el: b, badge: badge, desc: ds, costPill: costPill, costSub: costSub });
+  }
+
+  CLICKS.forEach(function (d) { mkItem($('lc'), 'click', d); });
+  FACS.forEach(function (d) { mkItem($('lf'), 'fac', d); });
+  RES.forEach(function (d) { mkItem($('lr'), 'res', d); });
+  BATTLE_SKILLS.forEach(function (d) { mkItem($('lb'), 'bskill', d); });
+  SOUL_SKILLS.forEach(function (d) { mkItem($('ls'), 'soul', d); });
+
+  function buy(kind, d) {
+    if (kind === 'res') {
+      if (S.res[d.id] || S.hair < d.cost) return;
+      S.hair -= d.cost; S.res[d.id] = 1;
+    } else if (kind === 'soul') {
+      var lv = S.sskill[d.id] || 0;
+      var c = Math.ceil(d.base * Math.pow(d.grow, lv));
+      if (S.souls < c) return;
+      S.souls -= c; S.sskill[d.id] = lv + 1;
+    } else if (kind === 'bskill') {
+      var lv = S.bskill[d.id] || 0;
+      var c = Math.ceil(d.base * Math.pow(d.grow, lv));
+      if (S.hair < c) return;
+      S.hair -= c; S.bskill[d.id] = lv + 1;
+    } else {
+      var map = kind === 'click' ? S.click : S.fac;
+      var lv = map[d.id] || 0;
+      var c = bulkCost(d.base, d.grow, lv, bulkAmount);
+      if (S.hair < c) return;
+      S.hair -= c; map[d.id] = lv + bulkAmount;
+    }
+    Sound.playBuy(kind);
+    recalc(); refresh(); save();
+  }
+
+  /* =========================================================
+     ⚔️ 毛根バトルシステム
+     ========================================================= */
+  var battleLogEl = $('battle-log');
+  function logBattle(msg) {
+    var line = document.createElement('div');
+    line.textContent = msg;
+    battleLogEl.appendChild(line);
+    while (battleLogEl.children.length > 12) battleLogEl.removeChild(battleLogEl.firstChild);
+    battleLogEl.scrollTop = battleLogEl.scrollHeight;
+  }
+
+  function setupWave(w, keepHp) {
+    S.wave = w;
+    var en = ENEMIES[(w - 1) % ENEMIES.length];
+    var cycle = Math.floor((w - 1) / ENEMIES.length);
+    $('en-fighter').textContent = en.emoji;
+    $('en-name').textContent = (cycle > 0 ? '真・' : '') + en.name + ' Lv.' + w;
+    var maxHp = Math.floor(45 * Math.pow(1.65, w - 1));
+    S.enemyMaxHp = maxHp;
+    if (!keepHp || !S.enemyHp || S.enemyHp > maxHp) S.enemyHp = maxHp;
+    $('en-reward').textContent = fmt(waveReward(w));
+  }
+
+  function waveReward(w) {
+    var s3 = S.sskill.s3 || 0;
+    return Math.floor(60 * Math.pow(1.62, w - 1) * Math.pow(2, s3));
+  }
+
+  function doBattleTurn() {
+    recalc();
+    var myEl = $('my-fighter'), enEl = $('en-fighter');
+    myEl.classList.remove('atk'); enEl.classList.remove('hit');
+    void myEl.offsetWidth;
+    myEl.classList.add('atk'); enEl.classList.add('hit');
+    setTimeout(function () { myEl.classList.remove('atk'); }, 160);
+
+    var isCrit = Math.random() < CRIT_RATE;
+    var dmg = Math.max(1, Math.floor(BATTLE_ATK * (isCrit ? 3 : 1)));
+    S.enemyHp -= dmg;
+
+    if (S.enemyHp <= 0) {
+      var rew = waveReward(S.wave);
+      S.hair += rew;
+      S.total += rew;
+      S.lifetimeTotal += rew;
+      Sound.playHit(true);
+      logBattle('🎉 Wave ' + S.wave + ' 撃破！ 報酬 +' + fmt(rew) + '本 獲得！');
+      setupWave(S.wave + 1, false);
+      S.myHp = S.myMaxHp; // 勝利で全回復
+    } else {
+      Sound.playHit(false);
+      // 敵の反撃
+      var enAtk = Math.max(1, Math.floor(6 * Math.pow(1.38, S.wave - 1)));
+      S.myHp -= enAtk;
+      if (S.myHp <= 0) {
+        S.myHp = S.myMaxHp;
+        logBattle('💦 抜け毛ダメージで一時撤退！体力を回復した（Wave ' + S.wave + '）');
+      } else {
+        logBattle((isCrit ? '⚡会心！' : '💥') + '毛髪アタックで ' + fmt(dmg) + ' ダメージ！（反撃 -' + fmt(enAtk) + '）');
+      }
+    }
+    refresh();
+  }
+
+  $('btn-attack').addEventListener('click', doBattleTurn);
+  $('btn-auto-battle').addEventListener('click', function () {
+    autoBattle = !autoBattle;
+    var btn = $('btn-auto-battle');
+    btn.classList.toggle('on', autoBattle);
+    btn.textContent = autoBattle ? '🤖 自動戦闘: ON' : '🤖 自動戦闘: OFF';
+  });
+
+  /* =========================================================
+     ✨ 毛根転生（再生）システム
+     ========================================================= */
+  function calcSoulGain() {
+    if (S.total < 1e6) return 0;
+    return Math.floor(Math.pow(S.total / 1e6, 0.5));
+  }
+
+  $('btn-do-rebirth').addEventListener('click', function () {
+    var gain = calcSoulGain();
+    if (gain <= 0) return;
+    Sound.playStageUp();
+    S.souls += gain;
+    S.rebirths++;
+    var s4 = S.sskill.s4 || 0;
+    var startHair = s4 > 0 ? Math.pow(10, s4) * 100 : 0;
+    S.hair = startHair;
+    S.total = startHair;
+    S.click = {};
+    S.fac = {};
+    S.res = {};
+    S.bskill = {};
+    setupWave(1, false);
+    S.myHp = S.myMaxHp;
+    recalc();
+    refresh();
+    save();
+    say('✨ 毛根転生完了！ +' + fmt(gain) + ' 魂を獲得しました！');
+  });
+
+  /* =========================================================
+     🏆 友達対戦コード＆ランキング
+     ========================================================= */
+  function encodeCode() {
+    var payload = {
+      n: (S.name || 'あなた').slice(0, 12),
+      t: Math.floor(S.lifetimeTotal),
+      s: STAGES[stageIndex(S.lifetimeTotal)].name,
+      r: S.rebirths
+    };
+    try {
+      return 'FUSA-' + btoa(encodeURIComponent(JSON.stringify(payload)));
+    } catch (e) { return ''; }
+  }
+
+  function decodeCode(str) {
+    str = (str || '').trim();
+    if (!str.startsWith('FUSA-')) return null;
+    try {
+      var json = decodeURIComponent(atob(str.slice(5)));
+      var o = JSON.parse(json);
+      if (!o || typeof o.n !== 'string' || typeof o.t !== 'number') return null;
+      return { name: o.n.slice(0, 12), total: Math.max(0, o.t), stage: o.s || 'つるつる', rebirth: o.r || 0, isFriend: true };
+    } catch (e) { return null; }
+  }
+
+  function updateRankUI() {
+    $('player-name').value = S.name || 'あなた';
+    $('my-code').value = encodeCode();
+
+    var list = CPU_RIVALS.map(function (c) {
+      return { name: c.name, total: c.total, stage: c.stage, rebirth: c.rebirth, type: 'cpu' };
+    });
+    (S.friends || []).forEach(function (f) {
+      list.push({ name: f.name, total: f.total, stage: f.stage, rebirth: f.rebirth, type: 'friend' });
+    });
+    list.push({
+      name: S.name || 'あなた',
+      total: S.lifetimeTotal,
+      stage: STAGES[stageIndex(S.lifetimeTotal)].name,
+      rebirth: S.rebirths,
+      type: 'me'
+    });
+
+    list.sort(function (a, b) { return b.total - a.total; });
+
+    var tbody = $('rank-body');
+    tbody.innerHTML = '';
+    list.forEach(function (row, i) {
+      var tr = document.createElement('tr');
+      tr.className = 'rank-row ' + row.type;
+      var rankCls = i === 0 ? 'rank-1' : i === 1 ? 'rank-2' : i === 2 ? 'rank-3' : '';
+      var tag = row.type === 'me' ? ' (自分)' : row.type === 'friend' ? ' 🌟友達' : '';
+      tr.innerHTML =
+        '<td><span class="rank-badge ' + rankCls + '">' + (i + 1) + '</span></td>' +
+        '<td>' + escapeHtml(row.name) + tag + '</td>' +
+        '<td>' + escapeHtml(row.stage) + ' / 転生' + row.rebirth + '</td>' +
+        '<td style="text-align:right;font-weight:700;">' + fmt(row.total) + '本</td>';
+      tbody.appendChild(tr);
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+
+  $('btn-save-name').addEventListener('click', function () {
+    var val = $('player-name').value.trim();
+    if (val) { S.name = val; save(); updateRankUI(); say('名前を「' + val + '」に変更しました'); }
+  });
+
+  $('btn-copy-code').addEventListener('click', function () {
+    var box = $('my-code');
+    box.select();
+    try {
+      navigator.clipboard.writeText(box.value);
+      say('📋 戦績コードをコピーしました！友達に送ろう！');
+    } catch (e) {
+      document.execCommand('copy');
+      say('📋 戦績コードをコピーしました！');
+    }
+  });
+
+  $('btn-add-friend').addEventListener('click', function () {
+    var raw = $('friend-code-in').value;
+    var f = decodeCode(raw);
+    if (!f) { say('⚠️ コードの形式が正しくありません'); return; }
+    S.friends = (S.friends || []).filter(function (x) { return x.name !== f.name; });
+    S.friends.push(f);
+    $('friend-code-in').value = '';
+    save();
+    updateRankUI();
+    Sound.playBuy('res');
+    say('🎉 ライバル「' + f.name + '」をランキングに登録しました！');
+  });
+
+  /* ---- 画面更新 ---- */
+  var hairEl = $('hair'), psEl = $('ps'), pcEl = $('pc'), soulsEl = $('souls'),
+      nameEl = $('stagename'), progEl = $('prog'), nextEl = $('next'), footEl = $('foot'), toastEl = $('toast');
+  var prevStage = 0, toastTimer = 0;
+
+  function stageIndex(t) {
+    var i = 0;
+    for (var k = 0; k < STAGES.length; k++) if (t >= STAGES[k].min) i = k;
+    return i;
+  }
+  function say(msg) {
+    toastEl.textContent = msg;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.textContent = ''; }, 4000);
+  }
+
+  function refresh() {
+    hairEl.textContent = fmt(S.hair);
+    psEl.textContent = fmtRate(PS);
+    pcEl.textContent = fmt(PC);
+    soulsEl.textContent = fmt(S.souls);
+    $('rebirth-badge').textContent = '転生 ' + S.rebirths + '回';
+
+    var bClick = 0, bFac = 0, bRes = 0;
+
+    refs.forEach(function (r) {
+      var d = r.d, poor, done = false;
+      if (r.kind === 'res') {
+        done = !!S.res[d.id];
+        poor = !done && S.hair < d.cost;
+        r.desc.textContent = d.desc;
+        if (done) { r.costPill.textContent = '習得済'; r.costSub.textContent = '発動中'; }
+        else {
+          r.costPill.innerHTML = fmt(d.cost) + '<small>本</small>';
+          r.costSub.textContent = poor ? 'あと ' + fmt(d.cost - S.hair) + '本' : '購入OK！';
+          if (!poor) bRes++;
+        }
+      } else if (r.kind === 'soul') {
+        var lv = S.sskill[d.id] || 0;
+        var c = Math.ceil(d.base * Math.pow(d.grow, lv));
+        poor = S.souls < c;
+        r.badge.textContent = 'Lv.' + lv;
+        r.desc.textContent = d.desc;
+        r.costPill.innerHTML = fmt(c) + '<small>魂</small>';
+        r.costSub.textContent = poor ? '魂不足' : '強化OK！';
+      } else if (r.kind === 'bskill') {
+        var lv = S.bskill[d.id] || 0;
+        var c = Math.ceil(d.base * Math.pow(d.grow, lv));
+        poor = S.hair < c;
+        r.badge.textContent = 'Lv.' + lv;
+        r.desc.textContent = d.desc;
+        r.costPill.innerHTML = fmt(c) + '<small>本</small>';
+        r.costSub.textContent = poor ? 'あと ' + fmt(c - S.hair) + '本' : '強化OK！';
+      } else {
+        var lv = (r.kind === 'click' ? S.click : S.fac)[d.id] || 0;
+        var c = bulkCost(d.base, d.grow, lv, bulkAmount);
+        poor = S.hair < c;
+        r.badge.textContent = 'Lv.' + lv;
+        r.desc.textContent = r.kind === 'click'
+          ? '1クリック +' + fmt(d.add * CM * SOUL_MULT * bulkAmount) + '本'
+          : '毎秒 +' + fmtRate(d.rate * FM * SOUL_MULT * bulkAmount) + '本';
+        r.costPill.innerHTML = fmt(c) + '<small>本</small>';
+        r.costSub.textContent = poor ? 'あと ' + fmt(c - S.hair) + '本' : bulkAmount + '個購入！';
+        if (!poor) { if (r.kind === 'click') bClick++; else bFac++; }
+      }
+      r.el.classList.toggle('poor', poor);
+      r.el.classList.toggle('done', done);
+    });
+
+    $('badge-click').textContent = bClick > 0 ? bClick : '';
+    $('badge-fac').textContent = bFac > 0 ? bFac : '';
+    $('badge-res').textContent = bRes > 0 ? bRes : '';
+
+    // バトルUI更新
+    $('wave-num').textContent = S.wave;
+    $('my-atk').textContent = fmt(BATTLE_ATK);
+    $('my-hp-bar').style.width = Math.max(0, Math.min(100, (S.myHp / S.myMaxHp) * 100)) + '%';
+    $('my-hp-txt').textContent = fmt(S.myHp) + ' / ' + fmt(S.myMaxHp);
+    $('en-hp-bar').style.width = Math.max(0, Math.min(100, (S.enemyHp / S.enemyMaxHp) * 100)) + '%';
+    $('en-hp-txt').textContent = fmt(Math.max(0, S.enemyHp)) + ' / ' + fmt(S.enemyMaxHp);
+
+    // 転生UI更新
+    var gain = calcSoulGain();
+    $('soul-cur').textContent = fmt(S.souls);
+    $('soul-gain').textContent = fmt(gain);
+    $('soul-bonus').textContent = fmt(Math.round((SOUL_MULT - 1) * 100));
+    $('badge-rebirth').textContent = gain > 0 ? '!' : '';
+    var rBtn = $('btn-do-rebirth');
+    rBtn.disabled = gain <= 0;
+    rBtn.textContent = gain > 0
+      ? '✨ 毛根転生を実行して +' + fmt(gain) + ' 魂を獲得！'
+      : '✨ 毛根転生（今周回の発毛 100万本で解放）';
+
+    // ステージ更新
+    var idx = stageIndex(S.total);
+    nameEl.textContent = STAGES[idx].name;
+    $('my-fighter').textContent = idx >= 7 ? '🦁' : idx >= 5 ? '🧔' : '🙂';
+    if (idx < STAGES.length - 1) {
+      var lo = Math.log10(1 + STAGES[idx].min), hi = Math.log10(1 + STAGES[idx + 1].min);
+      var p = (Math.log10(1 + S.total) - lo) / (hi - lo);
+      progEl.style.width = Math.max(0, Math.min(1, p)) * 100 + '%';
+      nextEl.textContent = '「' + STAGES[idx + 1].name + '」まで あと ' + fmt(Math.max(0, STAGES[idx + 1].min - S.total)) + '本';
+    } else {
+      progEl.style.width = '100%';
+      nextEl.textContent = '宇宙一の毛量に到達！';
+    }
+    if (idx > prevStage) {
+      say('🎉 「' + STAGES[idx].name + '」に進化しました！');
+      Sound.playStageUp();
+    }
+    prevStage = idx;
+    footEl.textContent = '累計発毛 ' + fmt(S.lifetimeTotal) + '本 / クリック ' + S.clicks.toLocaleString('ja-JP') + '回';
+  }
+
+  /* ---- クリック処理 ---- */
+  var hw = $('hw'), head = $('head'), sq = 0, bumpTimer = 0;
+  function pop(txt, x, y, crit) {
+    var d = document.createElement('div');
+    d.className = 'pop' + (crit ? ' crit' : '');
+    d.textContent = txt;
+    d.style.left = x + 'px';
+    d.style.top = y + 'px';
+    hw.appendChild(d);
+    setTimeout(function () { d.remove(); }, 900);
+
+    var rip = document.createElement('div');
+    rip.className = 'ripple' + (crit ? ' crit' : '');
+    rip.style.width = '64px';
+    rip.style.height = '64px';
+    rip.style.left = x + 'px';
+    rip.style.top = y + 'px';
+    hw.appendChild(rip);
+    setTimeout(function () { rip.remove(); }, 600);
+  }
+
+  head.addEventListener('click', function (e) {
+    var r = hw.getBoundingClientRect();
+    var x = e.clientX - r.left, y = e.clientY - r.top;
+    if (!e.clientX && !e.clientY) { x = r.width / 2; y = r.height * 0.3; }
+    x += (Math.random() - 0.5) * 20;
+    var crit = Math.random() < CRIT_RATE;
+    var g = PC * (crit ? 7 : 1);
+    S.hair += g; S.total += g; S.lifetimeTotal += g; S.clicks++;
+    sq = 1;
+
+    if (crit) Sound.playCrit(); else Sound.playClick();
+    hairEl.classList.add('bump');
+    clearTimeout(bumpTimer);
+    bumpTimer = setTimeout(function () { hairEl.classList.remove('bump'); }, 90);
+    pop((crit ? '✨会心！ ' : '') + '+' + fmt(g), x, y - 10, crit);
+  });
+
+  /* ---- キャラクター描画 ---- */
+  var cv = $('cv'), ctx = cv.getContext('2d'), K = 1;
+  var cs = getComputedStyle(document.documentElement);
+  function tok(n) { return cs.getPropertyValue(n).trim(); }
+  var C = { skin: tok('--skin'), skin2: tok('--skin2'), hair: tok('--hair'), shirt: tok('--shirt'), ink: tok('--ink') };
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = cv.clientWidth || W;
+    cv.width = Math.round(w * dpr);
+    cv.height = Math.round(w * dpr * H / W);
+    K = cv.width / W;
+  }
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(cv); else window.addEventListener('resize', resize);
+  resize();
+
+  function rng(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  var R = rng(20261211), seeds = [];
+  while (seeds.length < MAX) {
+    var a = Math.PI * (1.04 + 0.92 * R());
+    var r = 0.5 + 0.5 * Math.sqrt(R());
+    var px = CX + RX * r * Math.cos(a), py = CY + RY * r * Math.sin(a);
+    if (py < CY - 42) seeds.push({ px: px, py: py, a: a, l: 0.6 + 0.8 * R(), o: R() * 6.28, d: (R() - 0.5) * 0.9 });
+  }
+
+  function draw(now) {
+    var c = ctx, idx = stageIndex(S.total), lg = Math.log10(1 + S.total);
+    var n = Math.floor(Math.min(MAX, lg * MAX / 10));
+    var L = 8 + Math.min(70, lg * 7);
+    c.setTransform(K, 0, 0, K, 0, 0);
+    c.clearRect(0, 0, W, H);
+    c.save();
+    c.translate(CX, 360); c.scale(1 + 0.045 * sq, 1 - 0.075 * sq); c.translate(-CX, -360);
+
+    c.fillStyle = C.shirt;
+    c.beginPath(); c.moveTo(40, H); c.quadraticCurveTo(60, 335, CX - 45, 325);
+    c.lineTo(CX + 45, 325); c.quadraticCurveTo(300, 335, 320, H); c.closePath(); c.fill();
+    c.fillStyle = C.skin2; c.fillRect(CX - 32, 300, 64, 40);
+
+    c.fillStyle = C.skin;
+    [-1, 1].forEach(function (s) {
+      c.beginPath(); c.ellipse(CX + s * (RX - 2), CY + 12, 15, 25, 0, 0, 6.2832); c.fill();
+    });
+    var g = c.createRadialGradient(CX - 30, CY - 50, 10, CX, CY, 160);
+    g.addColorStop(0, C.skin); g.addColorStop(1, C.skin2);
+    c.fillStyle = g;
+    c.beginPath(); c.ellipse(CX, CY, RX, RY, 0, 0, 6.2832); c.fill();
+
+    var shine = Math.max(0, 1 - n / 80);
+    if (shine > 0) {
+      c.save(); c.globalAlpha = 0.6 * shine; c.fillStyle = '#ffffff';
+      c.beginPath(); c.ellipse(CX - 34, CY - 88, 36, 13, -0.45, 0, 6.2832); c.fill();
+      c.beginPath(); c.ellipse(CX + 14, CY - 106, 8, 4, -0.2, 0, 6.2832); c.fill();
+      c.restore();
+    }
+
+    var blink = (now % 4200) < 130;
+    c.fillStyle = C.ink; c.strokeStyle = C.ink; c.lineCap = 'round'; c.lineWidth = 4;
+    [-1, 1].forEach(function (s) {
+      c.beginPath(); c.ellipse(CX + s * 38, CY + 8, 5.5, blink ? 1 : 6.5, 0, 0, 6.2832); c.fill();
+      c.beginPath();
+      if (idx <= 1) { c.moveTo(CX + s * 54, CY - 6); c.lineTo(CX + s * 26, CY - 20); }
+      else if (idx <= 3) { c.moveTo(CX + s * 52, CY - 14); c.lineTo(CX + s * 26, CY - 14); }
+      else { c.moveTo(CX + s * 52, CY - 12); c.quadraticCurveTo(CX + s * 39, CY - 26, CX + s * 26, CY - 12); }
+      c.stroke();
+    });
+    c.beginPath();
+    if (idx <= 1) { c.moveTo(CX - 24, CY + 64); c.quadraticCurveTo(CX, CY + 46, CX + 24, CY + 64); }
+    else if (idx <= 3) { c.moveTo(CX - 20, CY + 56); c.lineTo(CX + 20, CY + 56); }
+    else { c.moveTo(CX - 28, CY + 50); c.quadraticCurveTo(CX, CY + 82, CX + 28, CY + 50); }
+    c.stroke();
+
+    var cap = Math.max(0, Math.min(1, (n - 350) / 350));
+    var col = idx >= 8 ? 'hsl(' + ((now / 30) % 360).toFixed(0) + ' 75% 45%)' : idx === 7 ? '#b5791c' : C.hair;
+    if (cap > 0) {
+      c.save(); c.globalAlpha = cap * 0.9; c.fillStyle = col;
+      c.beginPath(); c.ellipse(CX, CY - 25, RX + 10, RY - 10, 0, Math.PI * 1.07, Math.PI * 1.93);
+      c.closePath(); c.fill(); c.restore();
+    }
+    if (n > 0) {
+      c.strokeStyle = col; c.lineWidth = 1.3 + idx * 0.25;
+      c.beginPath();
+      for (var i = 0; i < n; i++) {
+        var s = seeds[i], ang = s.a + s.d, len = L * s.l;
+        var sway = Math.sin(now / 900 + s.o) * (2 + len / 30);
+        var x2 = s.px + Math.cos(ang) * len + sway;
+        var y2 = s.py + Math.sin(ang) * len + Math.max(0, len - 40) * 0.5 * Math.abs(Math.cos(ang));
+        c.moveTo(s.px, s.py);
+        c.quadraticCurveTo(s.px + Math.cos(ang) * len * 0.5 + sway * 0.5, s.py + Math.sin(ang) * len * 0.5, x2, y2);
+      }
+      c.stroke();
+    }
+    c.restore();
+  }
+
+  /* ---- メインループ ---- */
+  var last = performance.now(), uiAcc = 0, saveAcc = 0, battleAcc = 0;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function frame(now) {
+    var dt = Math.min((now - last) / 1000, 1);
+    last = now;
+    if (PS > 0) {
+      var g = PS * dt;
+      S.hair += g; S.total += g; S.lifetimeTotal += g;
+    }
+    if (autoBattle) {
+      battleAcc += dt;
+      if (battleAcc >= 0.8) { battleAcc = 0; doBattleTurn(); }
+    }
+    sq = reduce ? 0 : Math.max(0, sq - dt * 5);
+    uiAcc += dt;
+    if (uiAcc >= 0.12) { uiAcc = 0; recalc(); refresh(); }
+    saveAcc += dt;
+    if (saveAcc >= 5) { saveAcc = 0; save(); }
+    draw(now);
+    requestAnimationFrame(frame);
+  }
+
+  /* ---- リセット ---- */
+  var resetBtn = $('reset'), armed = false;
+  resetBtn.addEventListener('click', function () {
+    if (!armed) {
+      armed = true;
+      resetBtn.textContent = 'もう一度押すと転生データも含め全て消えます';
+      setTimeout(function () { armed = false; resetBtn.textContent = 'セーブデータを完全初期化'; }, 4000);
+      return;
+    }
+    armed = false;
+    resetBtn.textContent = 'セーブデータを完全初期化';
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    S = fresh(); setupWave(1, false); prevStage = 0; recalc(); refresh();
+    say('完全初期化しました');
+  });
+
+  document.addEventListener('visibilitychange', function () { if (document.hidden) save(); });
+  window.addEventListener('pagehide', save);
+
+  load();
+  setupWave(S.wave || 1, true);
+  recalc();
+  prevStage = stageIndex(S.total);
+  refresh();
+  updateRankUI();
+  if (offlineMsg) say(offlineMsg);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
